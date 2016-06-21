@@ -1,8 +1,8 @@
 # Toolkit development blog
 
-[[Validating an XDM package|xdm_validation.md]] - 4/27/2016
+[[Validating an XDM package|xdm_validation]] - 4/27/2016
 
-[[Proposal for new Validation System|validation_system.md]] - 3/30/2016
+[[Proposal for new Validation System|validation_system]] - 3/30/2016
 
 [Stages of XDS development](xds_development_stages.md) - 3/22/2016
 
