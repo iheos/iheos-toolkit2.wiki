@@ -1,5 +1,5 @@
 # XDS Toolkit
 
-[[Developer's blog|blog/Home]]
+[[Developer's blog|Toolkit development blog]]
 
 [Release Notes](http://ihexds.nist.gov/XdsDocs/site/releasenotes/index.html)
