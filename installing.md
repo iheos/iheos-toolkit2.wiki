@@ -2,7 +2,7 @@
 
 ## Download
 
-The downloads are found [here](http://ihexds.nist.gov/downloads.html). Grab the most recent.
+The downloads are found [here](https://github.com/usnistgov/iheos-toolkit2/releases). Grab the most recent.
 
 ## System set up
 
@@ -11,6 +11,10 @@ You will need Java version 7 or later and Tomcat version 7 or later.
 ## Install the WAR
 
 The above download is for the WAR file for toolkit.  This should be installed in Tomcat by copying it to the webapps directory. Tomcat should open it immediately.  If not then restart Tomcat.
+
+Multiple versions of toolkit can be run at the same time from the same instance of Tomcat.  If you name the downloaded WAR file xdstools2.war then it will run from that name (http://host:port/xdstools2).  Change the filename (before you move it to Tomcat's webapps directory) and the URL will follow. Technically this name is the App Context. 
+
+If you run multiple copies they must each have their own private external cache.
 
 ## Create the External Cache
 
@@ -22,6 +26,8 @@ If you just installed Tomcat for the first time and are running it on your deskt
 
     http://localhost:8080/xdstools2
 
+assuming the WAR file for toolkit was xdstools2.war when you moved it to Tomcat's webapps directory.
+
 Host name and port may have to be adjusted if you have done something more elaborate.
 
 When toolkit is opened it will complain about not finding the External Cache.  That gets configured next.
@@ -30,10 +36,12 @@ When toolkit is opened it will complain about not finding the External Cache.  T
 
 At the top of the window is a link labeled Toolkit Configuration.  Open it.  It will challenge you for a password.  It is easy.  At a minimum you need to enter your local value for the path to the External Cache. If you type it wrong the Save button will verify so you will get feedback.
 
+If the External Cache directory is empty at this point, toolkit will initialize it.
+
 Other things you may want to configure...
 
 If you are going to use simulators then you will need to enter a real hostname and port number where toolkit is running.  These get configured into the endpoints for simulators.
 
-If you are going to use a Registry or Recipient simulator then you will need to allocate a few ports for Patient Identity Feed listener to use.  These are listed as Listener Port Range.
+If you are going to use a Registry simulator then you will need to allocate a few ports for Patient Identity Feed listener to use.  These are listed as Listener Port Range. Each Registry simulator allocates a port so make sure to supply enough.
 
 TLS configuration will be discussed separately.  It is a little more involved.
