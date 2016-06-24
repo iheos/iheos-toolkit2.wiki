@@ -6,7 +6,7 @@ These instructions were developed and are used on Mac OS/X 10.10.
 
 Java (we develop on Java 8, Java 7 is also acceptable)
 
-Mercurial (to pull the sources off Bitbucket) or they can be downloaded in tar or zip format instead
+Git (to pull the sources off GitHub) or they can be downloaded in tar or zip format instead
 
 Maven build system
 
@@ -16,25 +16,25 @@ Tomcat for running toolkit.
 
 You will need the full JDK.  On a Mac by typing java at the command prompt it will open a dialog leading you to download and install Java.  On other systems...
 
-## Installing Mercurial (or not)
+## Installing Git (or not)
 
-Google download mercurial and follow the instructions to install. If you don't want to install Mercurial I'll cover that below.
+[https://git-scm.com/book/en/v2/Getting-Started-Installing-Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) offers good instruction on the installation. If you don't want to install Git I'll cover that below.
 
-## Getting the sources via Mercurial
+## Getting the sources via Git
 
 From a *nix command line:
 
-    hg clone https://bmajur@bitbucket.org/bmajur/toolkit2 toolkit
+    git clone https://github.com/usnistgov/iheos-toolkit2.git toolkit
 
 where toolkit is a local directory that will be created on your machine. 
 
-## Getting the sources without using Mercurial
+## Getting the sources without using Git
 
-If you just want the sources without all the fuss the raw sources can be downloaded from [Here](https://bitbucket.org/bmajur/toolkit2/downloads).  All releases are off the default branch.  If you need the sources for a particular release, look at the tags tab on the downloads page.  As of March 2016 all releases are marked with tags on the default branch.
+If you just want the sources without all the fuss the raw sources can be downloaded from the releases section of the GitHub project [here](https://github.com/usnistgov/iheos-toolkit2/releases). The latest release is highlighted in bright green.
 
 ## Installing maven
 
-Google install maven and follow the directions for your machine type.
+Google install maven and follow the directions for your machine type. You need version 3.3.1 or later.
 
 ## Installing Tomcat
 
