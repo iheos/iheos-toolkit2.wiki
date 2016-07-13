@@ -16,7 +16,7 @@ Gazelle Nexus server has a cert issued by Let's Encrypt which is updated frequen
     export JRE_LIB=$JAVA_HOME/jre
     
     # grab the Let's Encrypt intermediate certificate
-    curl https://letsencrypt.org/certs/lets-encrypt-x1-cross-signed.pem > gazelle.pem
+    curl https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem > gazelle.pem
     #keytool -printcert -rfc -sslserver gazelle.ihe.net > gazelle.pem
     
     # insert it in the Java trust store
