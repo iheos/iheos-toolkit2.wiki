@@ -18,7 +18,7 @@ tomcat7/webapps/ROOT/index.html - this is the server home page.  It resides at h
 
 ## Configure network
 
-This VM is Ubuntu Linux so there are many online guides for managing the system.  The network configuration is kept in the file /etc/network/interfaces.  As delivered it is configured with a static IP address which is appropriate given that it is a server. After network configuration changes the system should be rebooted to make changes take affect (sudo shutdown -R now)
+This VM is Ubuntu Linux so there are many online guides for managing the system.  The network configuration is kept in the file /etc/network/interfaces.  As delivered it is configured with a static IP address which is appropriate given that it is a server. After network configuration changes the system should be rebooted to make changes take affect (sudo shutdown -r now)
 
 ## Start server
 
