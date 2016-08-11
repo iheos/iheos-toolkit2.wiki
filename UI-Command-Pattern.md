@@ -1,0 +1,5 @@
+I have introduced the Command Pattern into the interface between the GWT UI and the server.  This offers several benefits:
+
+* Requests can include values that keep the UI and the server in sync.  The key values are current environment selection and current test session.  When the user is not focused on the toolkit UI the web session with the server can timeout.  The server looses context but the UI does not know this.  The next request made to server assumes an intact session.  The typical error message to see is Environment Not Selected.  This is very confusing since the UI still displays the correct value but the server has "forgotten" the value.  Using the command pattern, these values are included in every request to the server.
+
+* Centralized error handling - each server call coded in a tool has its own error handling.  This makes it very hard to have a consistent UI style.
