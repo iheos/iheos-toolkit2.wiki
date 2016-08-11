@@ -1,5 +1,7 @@
 # Toolkit development blog
 
+[[UI Command Pattern|UI-Command-Pattern]] - 8/11/2016
+
 [[Public Registry Virtual Machine|Public-Registry-Virtual-Machine]] - 8/11/2016
 
 [[Validating an XDM package|xdm_validation]] - 4/27/2016
