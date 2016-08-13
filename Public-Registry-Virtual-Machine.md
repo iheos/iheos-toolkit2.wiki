@@ -4,7 +4,7 @@ At Connectathons I bring a small server running VMWare.  Under VMWare is three v
 
 ## Download
 
-The download is found [[here|http://ihexds.nist.gov/XdsDocs/vmware/].
+The download is found [[here|http://ihexds.nist.gov/XdsDocs/vmware/]].
 
 The primary account name on the VM is bill (password is gaithersburg) and the home directory for this user holds many useful items:
 
