@@ -46,3 +46,15 @@ As delivered it is configured with a static IP address which is appropriate give
     cd ~/bin
     ./prup
 
+## Launch the home page
+
+The home page is found at
+
+    http://localhost:9080
+
+which has the system configuration and pointers to various services.  Before this page is useful you must edit the IP address to match your network configuration.  I usually do this with vim and the :1,$s/oldip/newip/ command. After the edit reload the page in your browser.
+
+You should be able to bring up XDS Toolkit from its link at the top of the page.  Open Toolkit Configuration (found at the top of the home page).  The default password is history. Update toolkit host to match your configuration.  
+
+    I use raw IP address at Connectathons instead of DNS names because there are some who do not configure their DNS.
+
