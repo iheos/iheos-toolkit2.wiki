@@ -2,6 +2,10 @@ This document describes how to setup and use the copy of the Public Registry tha
 
 At Connectathons I bring a small server running VMWare.  Under VMWare is three virtual machines called Red, Green, and Blue.  These are identical VMs that contain the Public Registry code and a current copy of XDS Toolkit. When I say identical I mean that Green and Blue were created by cloning Red which is always the master copy. 
 
+## Download
+
+The download is found [[here|http://ihexds.nist.gov/XdsDocs/vmware/].
+
 The primary account name on the VM is bill (password is gaithersburg) and the home directory for this user holds many useful items:
 
 bin - collection of shell scripts for starting/terminating key services
