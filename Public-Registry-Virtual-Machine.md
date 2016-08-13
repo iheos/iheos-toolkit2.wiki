@@ -24,11 +24,15 @@ tomcat2 - tomcat which runs the back half of the Public Registry.
 
 tmp/toolkit2 - external cache (supports Toolkit)
 
-tomcat7/webapps/ROOT/index.html - this is the server home page.  It resides at http://localhost:9080.  I will need to be updated for local events.  
+tomcat7/webapps/ROOT/index.html - this is the server home page.  It resides at http://localhost:9080.  It will need to be updated for local events.  
 
 ## Configure network
 
-This VM is Ubuntu Linux so there are many online guides for managing the system.  The network configuration is kept in the file /etc/network/interfaces.  As delivered it is configured with a static IP address which is appropriate given that it is a server. After network configuration changes the system should be rebooted to make changes take affect
+This VM is Ubuntu Linux so there are many online guides for managing the system.  The network configuration is kept in the file 
+
+    /etc/network/interfaces  
+
+As delivered it is configured with a static IP address which is appropriate given that it is a server. After network configuration changes the system should be rebooted to make changes take affect
 
     sudo shutdown -r now
 
