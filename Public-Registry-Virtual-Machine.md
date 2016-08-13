@@ -6,6 +6,12 @@ At Connectathons I bring a small server running VMWare.  Under VMWare is three v
 
 The download is found [[here|http://ihexds.nist.gov/XdsDocs/vmware/]].
 
+For now the only format offered is a raw copy (zipped) of the VMWare Fusion version 8.1 virtual machine.
+
+## Installation
+
+Unzip the download on your MAC.  Go VMWare Fusion, open the File menu -> Open  and select the PubReg.vmwarevm file.  You should be able to start the VM from the VMWare management window.
+
 The primary account name on the VM is bill (password is gaithersburg) and the home directory for this user holds many useful items:
 
 bin - collection of shell scripts for starting/terminating key services
