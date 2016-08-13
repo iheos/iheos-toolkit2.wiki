@@ -56,5 +56,6 @@ which has the system configuration and pointers to various services.  Before thi
 
 You should be able to bring up XDS Toolkit from its link at the top of the page.  Open Toolkit Configuration (found at the top of the home page).  The default password is history. Update toolkit host to match your configuration.  
 
-    I use raw IP address at Connectathons instead of DNS names because there are some who do not configure their DNS.
+    I use raw IP address at Connectathons instead of DNS names because 
+    there are some who do not configure their DNS.
 
