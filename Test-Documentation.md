@@ -93,3 +93,32 @@ Step documentation is placed in the testplan.  A testplan contains one or more <
 ![](12360.png)
 
 
+The test documentation comes from readme.txt:
+
+    # Repository handling of mimeType
+
+    ## Overview
+
+    Verify that the Repository accepts, stores, and returns the mimeType present
+    in the Provide and Register transaction.
+
+    Before running, configure Repository to forward Register.b transactions to the Public
+    Registry.
+
+This is using Markdown syntax.  This syntax should be used for all tests because later a consolidated set of documentation for all tests will be generated and the formatting should be consistent. 
+
+The Test short description in the first line should be formatted as H1 (single # sign).  Next should be a H2 titled overview.  What follows is the details of the documentation.
+
+The step documentation is shown in the example.
+
+# Step documentation contents
+
+The two basic kinds of steps/transaction are submit and query.  For submit type transactions I suggest the following items in the documentation:
+
+Transaction - Provide and Register (for example)
+
+Metadata pattern -  Single Document submission (for example)
+
+Metadata contents - The phony mimeType text/goofy (what is special or important about the metadata)
+
+Evaluation - Transaction is successful (how is the step evaluated for success)
