@@ -1,5 +1,7 @@
 # Toolkit development blog
 
+[[Test Documentation]] - 8/24/2016
+
 [[UI Command Pattern|UI-Command-Pattern]] - 8/11/2016
 
 [[Public Registry Virtual Machine|Public-Registry-Virtual-Machine]] - 8/11/2016
