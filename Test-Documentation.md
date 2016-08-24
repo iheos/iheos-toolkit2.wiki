@@ -20,7 +20,7 @@ A test is made up of sections which contain one or more steps.  The following ru
 
 A part of toolkit called the testkit contains the test definitions.  A test is a directory with proscribed content.  An example:
 
-    12121/
+    12360/
         readme.txt
         index.idx
         collections.txt
@@ -31,8 +31,11 @@ A part of toolkit called the testkit contains the test definitions.  A test is a
         query/
             testplan.xml
             query.xml
+        retrieve/
+            testplan.xml
+            query.xml
 
-The directory 12121 is a test definition.  Its ID is 12121.
+The directory 12360 is a test definition.  Its ID is 12121.
 
 **readme.txt** - contains two things.  The first line is the short description of the test.  The rest of the file is the long description of the test.
 
@@ -42,6 +45,7 @@ The directory 12121 is a test definition.  Its ID is 12121.
 
     submit
     query
+    retrieve
 
 Note that directories within a test definition that are not listed in index.idx are not sections. They are ignored.
 
@@ -83,3 +87,9 @@ Test documentation is placed in the readme.txt file.  The first line is a summar
 Test documentation can be written as plain text, HTML, or a subset of Markdown formats. Note that the file extension does not reflect the format.  The format is detected based on the content.
 
 Step documentation is placed in the testplan.  A testplan contains one or more <TestStep/> elements. Each TestStep should have a <Goal/> element as shown above.  This Goal element contains the documentation of the test. The Goal element contains pre-formatted text.  This content is presented exactly as entered without HTML or Markdown formatting.
+
+
+
+
+
+
