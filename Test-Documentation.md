@@ -77,3 +77,9 @@ A testplan looks like
 ## Test documentation
 
 Tests and steps have documentation.  Sections are just groups of steps so they have no documentation.
+
+Test documentation is placed in the readme.txt file.  The first line is a summary and the rest of the file is the details.  This should describe the overall goals of the test and the environment the test runs in. It should not describe the sections/steps of the test.
+
+Test documentation can be written as plain text, HTML, or a subset of Markdown formats. Note that the file extension does not reflect the format.  The format is detected based on the content.
+
+Step documentation is placed in the testplan.  A testplan contains one or more <TestStep/> elements. Each TestStep should have a <Goal/> element as shown above.  This Goal element contains the documentation of the test. The Goal element contains pre-formatted text.  This content is presented exactly as entered without HTML or Markdown formatting.
