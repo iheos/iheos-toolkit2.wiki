@@ -34,7 +34,7 @@ A part of toolkit called the testkit contains the test definitions.  A test is a
 
 The directory 12121 is a test definition.  Its ID is 12121.
 
-##readme.txt## - contains two things.  The first line is the short description of the test.  The rest of the file is the long description of the test.
+**readme.txt** - contains two things.  The first line is the short description of the test.  The rest of the file is the long description of the test.
 
 ## Test documentation
 
