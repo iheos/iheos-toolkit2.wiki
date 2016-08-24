@@ -16,6 +16,26 @@ A test is made up of sections which contain one or more steps.  The following ru
 * Sections run in a proscribed order.
 * When a test is run, all of it sections are run in order.
 
+## Test directory structure
+
+A part of toolkit called the testkit contains the test definitions.  A test is a directory with proscribed content.  An example:
+
+    12121/
+        readme.txt
+        index.idx
+        collections.txt
+        submit/
+            testplan.xml
+            single_doc.xml
+            my_document.xml
+        query/
+            testplan.xml
+            query.xml
+
+The directory 12121 is a test definition.  Its ID is 12121.
+
+##readme.txt## - contains two things.  The first line is the short description of the test.  The rest of the file is the long description of the test.
+
 ## Test documentation
 
 Tests and steps have documentation.  Sections are just groups of steps so they have no documentation.
