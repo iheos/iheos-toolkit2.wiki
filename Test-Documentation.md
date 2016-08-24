@@ -36,6 +36,44 @@ The directory 12121 is a test definition.  Its ID is 12121.
 
 **readme.txt** - contains two things.  The first line is the short description of the test.  The rest of the file is the long description of the test.
 
+**sections** - the directories submit and query are sections. They are identified as sections because they are directories and they are listed in index.idx.
+
+**index.idx** - list of section names in order of execution.  Each section name is placed alone on a line.  In this example the contents are:
+
+    submit
+    query
+
+Note that directories within a test definition that are not listed in index.idx are not sections. They are ignored.
+
+**section structure** - each section has a testplan.xml that controls the execution of the section. There may be other files in the section directory that are reference from the testplan.xml file.
+
+A testplan looks like
+
+    <?xml version="1.0" encoding="UTF-8"?><TestPlan>
+    <Test>12360/query</Test>
+      <Rule>Retrieve metadata to get access to XDSDocumentEntry.repositoryUniqueId and XDSDocumentEntry.uniqueId</Rule>
+      <TestStep id="by_uid">
+        <Goal>
+          Transaction - GetDocuments Stored Query
+          Target - DocumentEntry just submitted
+          Evaluation - Transaction is successful
+        </Goal>
+        <ExpectedStatus>Success</ExpectedStatus>
+        <StoredQueryTransaction>
+          <XDSb/>
+          <UseId testdir="../submit" id="Document01" symbol="$docuid$" step="submit" section="AssignedUids"/>
+          <MetadataFile>query.xml</MetadataFile>
+          <Report name="repuid" section="Result">
+                //*[local-name()='ExtrinsicObject']/*[local-name()='Slot'][@name='repositoryUniqueId']/*[local-name()='ValueList']/*[local-name()='Value']
+          </Report>
+          <ExpectedContents>
+            <Documents count="1"/>
+          </ExpectedContents>
+        </StoredQueryTransaction>
+      </TestStep>
+    </TestPlan>
+
+
 ## Test documentation
 
 Tests and steps have documentation.  Sections are just groups of steps so they have no documentation.
