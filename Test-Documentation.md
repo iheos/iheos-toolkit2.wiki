@@ -90,6 +90,6 @@ Step documentation is placed in the testplan.  A testplan contains one or more <
 
 
 
-
+![](12360.png)
 
 
