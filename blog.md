@@ -1,5 +1,7 @@
 # Toolkit development blog
 
+[[Integration of Orchestration and new Conformance Test tool]] - 8/25/2016
+
 [[Test Documentation]] - 8/24/2016
 
 [[UI Command Pattern|UI-Command-Pattern]] - 8/11/2016
