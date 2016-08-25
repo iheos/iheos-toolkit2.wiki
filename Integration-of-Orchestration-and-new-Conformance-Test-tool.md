@@ -13,3 +13,6 @@ There a collection of use cases driving this work:
 
 The definition we started with half a year ago when developing the XCA test suite was a UI driven script that composed simulators and preloaded them with test data.  This was used to establish a test environment for an SUT that required a complex testing environment.  We have successfully built tests for XCA and On-Demand in this way.
 
+I know wish to extend this definition of orchestration to include some of the use cases listed above, specifically the state-full UI and launch from URL.
+
+The design of the new conformance test tool has established the need for an expanded definition of Test Session.  Currently it is used for two things: container for simulators and container for test results. This expanded definition brings in the linkage between a test session and an environment (cert and codes) and site. The environment linkage is needed because the test kit is linked to the codes - tests can be updated to use a specified codes definition. The site linkage is called for because producing a set of test results run across multiple sites is meaningless - some of these tests are run against my development system and other against my product.  Totally meaningless.
