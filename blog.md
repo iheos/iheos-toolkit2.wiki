@@ -1,5 +1,7 @@
 # Toolkit development blog
 
+[[Expanded definition of Test Session]] - 8/26/2016
+
 [[Integration of Orchestration and new Conformance Test tool]] - 8/25/2016
 
 [[Test Documentation]] - 8/24/2016
