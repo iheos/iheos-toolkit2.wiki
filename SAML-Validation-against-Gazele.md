@@ -24,5 +24,13 @@ If a SAML header type is specified, then:
 
 If a SAML header is received in the SOAP header of a transaction the STS service will be called to validate it.  If the validation fails then the transaction fails.  We need to look up whether a failure is reported in a SOAP Fault or a RegistryResponse (I think it is a SOAP Fault).
 
-All Simulators corresponding to SOAP messages will have added a new configuration parameter, SAML_Required.  If true and no SAML header is present then an error is returned. The default value of this configuration parameter is false.
+All Simulators corresponding to SOAP messages will have added a new configuration parameter, _SAML_Required_.  If true and no SAML header is present then an error is returned. The default value of this configuration parameter is false.
+
+## Communicating with Gazelle
+
+Gazelle offers a Web Service (SOAP) interface for requesting/validating SAML Assertions.  We will not be using Axis2 for this.  Instead we will use raw HTTP but include the necessary SOAP stuff as content in the HTTP request. 
+
+There is currently in the test client a HttpTransaction class that can be configured in a test plan.  An example of its use can be found in <a href="https://github.com/usnistgov/iheos-toolkit2/tree/master/xdstools2/src/main/webapp/toolkitx/testkit/tests/PnrNoXop/submit">https://github.com/usnistgov/iheos-toolkit2/tree/master/xdstools2/src/main/webapp/toolkitx/testkit/tests/PnrNoXop/submit</a>.
+
+This should be used to initiate the request to Gazelle from the test client.  When making the request from the simulator we should look to the ProvideAndRegister simulator and how it generates the Register transaction for guidance. 
 
