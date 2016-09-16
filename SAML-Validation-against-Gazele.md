@@ -34,3 +34,8 @@ There is currently in the test client a HttpTransaction class that can be config
 
 This should be used to initiate the request to Gazelle from the test client.  When making the request from the simulator we should look to the ProvideAndRegister simulator and how it generates the Register transaction for guidance. 
 
+## Additional Gazelle Documentation
+
+<a href="https://gazelle.ihe.net/content/sts">https://gazelle.ihe.net/content/sts</a>
+
+<a href="https://docs.google.com/spreadsheets/d/18dG9yKJizxOBQl8JKiTr2_OPHGhgRd-4Ue0NBNHWC60/edit#gid=0">https://docs.google.com/spreadsheets/d/18dG9yKJizxOBQl8JKiTr2_OPHGhgRd-4Ue0NBNHWC60/edit#gid=0</a>
