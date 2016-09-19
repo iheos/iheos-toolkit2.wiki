@@ -1,5 +1,7 @@
 # Toolkit development blog
 
+[[Launching Conformance Tool from Gazelle]] - 9/19/2016
+
 [[SAML Validation against Gazele]] - 9/16/2016
 
 [[Expanded definition of Test Session]] - 8/26/2016
