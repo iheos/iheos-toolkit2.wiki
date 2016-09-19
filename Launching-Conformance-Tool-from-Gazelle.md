@@ -65,3 +65,8 @@ EC/TestLogCache/42/orchestration/rep/orchestration.properties - contains state i
     pid=P20160918162635.4^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
 
 which is the Patient ID used by the orchestration module to test this Repository.
+
+## Retrieving test status via the Toolkit API
+
+This function has not yet been built but it will be a small extension to the existing API that is documented at
+https://github.com/usnistgov/iheos-toolkit2/wiki/toolkit_api.
