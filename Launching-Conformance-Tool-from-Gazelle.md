@@ -29,30 +29,19 @@ The values for Actor Type, taken from ActorType.java in toolkit are:
 * idc - XDS-I Imaging Document Consumer
 
 
+When this URL is used Toolkit is launched and instead of the Home Tab being presented the Conformance Test Tool is displayed. The Environment and Test Session are selected according to the URL parameters. If this Test Session has been used in this way before then it knows the system (site) under test and that is selected. If this is the first time then the system can be chosen from a pop-up that will be displayed.  Once the System Under Test has been chosen for a Test Session it is stored and will not be asked for again. One implication is that the system must be configured into toolkit before this launch.
 
-Toolkit is launched and instead of the Home Tab being presented the Conformance Test Tool is displayed.  
+## URL Syntax
+The URL looks like
 
-What is left is the selection of the site/system under test.  I am assuming that its configurations have been loaded into toolkit so the issue is selection.
-
-There are two approaches possible:
-
-1) When the tool launch occurs, first time testing with this test session, no test session has been selected so the tool will prompt for it.  You can select it and continue.
-
-2) Gazelle is instructed to tell toolkit via a REST call ahead of time what the system under test is for this test session.
-
-I am tempted to do #1 for now and see if anyone complains. The REST thing just seems too ugly to use now that I'm this close.
-
-Any opinions?
-
-BTW, the syntax for the conformance tool launch is:
-
-http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep
+    http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep
 
 Every thing before the # is the location of toolkit.
 
-ConfActor is a keyword telling toolkit to launch the Conformance test tool and organize the test display by Actor (all tests for that actor are displayed.  None are selected. This was the closest thing to consensus last week.)
+**ConfActor** is a keyword telling toolkit to launch the Conformance test tool and organize the test display by Actor (all tests for that actor are displayed.  None are selected.)
 
-default is the Environment selection - must be configured into toolkit
+**default** is the Environment selection - must be pre-configured into toolkit
 
-42 is the Test Session which maps to the Gazelle Test Session per discussion last week.
-rep is the code word for Document Repository.  This comes from ActorType.java of course.
+**42** is the Test Session which maps to the Gazelle Test Session per discussion last week.
+
+**rep** is the code word for Document Repository.  The applicable codes are listed above.
