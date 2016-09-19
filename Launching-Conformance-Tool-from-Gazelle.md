@@ -45,3 +45,23 @@ Every thing before the # is the location of toolkit.
 **42** is the Test Session which maps to the Gazelle Test Session per discussion last week.
 
 **rep** is the code word for Document Repository.  The applicable codes are listed above.
+
+## Supporting details in toolkit
+
+All of the above state is maintained in the External Cache in toolkit. In the directory specs below EC represents the location of the External Cache.
+
+EC/TestLogCache/  - directory holding the test logs, organized by Test Session
+
+EC/TestLogCache/42 - location of the test logs for Test Session 42
+
+EC/TestLogCache/42/site.txt - contains the site name of the System Under Test.  This is formatted as
+
+    42__rep_sut
+
+where 42 is the Test Session and rep_sut is the Gazelle system name.  Note that the Gazelle system name may not contain a double underscore "__" as that is used as a delimiter here. It may not contain white space characters.
+
+EC/TestLogCache/42/orchestration/rep/orchestration.properties - contains state information about the test orchestration of the testing of the Repository (rep) in the system being tested in test session 42.  In this example of a Repository under test, the contents of this file are
+
+    pid=P20160918162635.4^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
+
+which is the Patient ID used by the orchestration module to test this Repository.
