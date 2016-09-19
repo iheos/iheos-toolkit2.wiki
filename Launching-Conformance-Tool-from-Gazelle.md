@@ -70,3 +70,5 @@ which is the Patient ID used by the orchestration module to test this Repository
 
 This function has not yet been built but it will be a small extension to the existing API that is documented at
 https://github.com/usnistgov/iheos-toolkit2/wiki/toolkit_api.
+
+The primary parameter will be the Test Session ID and it will return a list of test statuses.  The list will contain an entry for each test that has been attempted.  Each entry will contain a boolean indicating success or failure and a list of Strings holding any error messages that have been recorded.  Tests that have not been attempted will not be included. At test with multiple sections where not all sections have been attempted will be returned as a failure.
