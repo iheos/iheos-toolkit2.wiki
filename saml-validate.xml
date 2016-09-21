@@ -1,0 +1,79 @@
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+   <soap:Header>
+      <Action xmlns="http://www.w3.org/2005/08/addressing" soap:mustUnderstand="true">http://docs.oasis-open.org/ws-sx/ws-trust/200512/RST/Issue</Action>
+      <MessageID xmlns="http://www.w3.org/2005/08/addressing" soap:mustUnderstand="true">urn:uuid:9901f17a-14c4-4dc0-a639-132b96d5fd0d</MessageID>
+      <To xmlns="http://www.w3.org/2005/08/addressing" soap:mustUnderstand="true">https://gazelle.ihe.net/picketlink-sts</To>
+      <ReplyTo xmlns="http://www.w3.org/2005/08/addressing" soap:mustUnderstand="true">
+         <Address>http://www.w3.org/2005/08/addressing/anonymous</Address>
+      </ReplyTo>
+   </soap:Header>
+   <soap:Body>
+      <wst:RequestSecurityToken xmlns:wst="http://docs.oasis-open.org/ws-sx/ws-trust/200512">
+         <wst:RequestType>http://docs.oasis-open.org/ws-sx/ws-trust/200512/Validate</wst:RequestType>       
+         <wst:TokenType>http://docs.oasis-open.org/wss/oasis-wss-saml-token-profile-1.1#SAMLV2.0</wst:TokenType>       
+         <wst:ValidateTarget>        
+               <saml2:Assertion ID="ID_a6b9af1b-8cc3-4b8d-a10a-5bd0002804cf" IssueInstant="2015-06-12T07:45:55.985Z" Version="2.0" xmlns:saml2="urn:oasis:names:tc:SAML:2.0:assertion">
+                  <saml2:Issuer>urn:ihe-europe:sts</saml2:Issuer>
+                  <ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+                     <ds:SignedInfo>
+                        <ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+                        <ds:SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+                        <ds:Reference URI="#ID_a6b9af1b-8cc3-4b8d-a10a-5bd0002804cf">
+                           <ds:Transforms>
+                              <ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
+                              <ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+                           </ds:Transforms>
+                           <ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+                           <ds:DigestValue>6Et5ZPuwSvQHEtMHnwtHa/+VgBY=</ds:DigestValue>
+                        </ds:Reference>
+                     </ds:SignedInfo>
+                     <ds:SignatureValue>Aizyfvzlc0Qyb3o1TZbY5TPsnhfCKGmTw90NafBuFZb2udga3eI16EQnPWDD0Ldv3CGmYtwxtjby56u+1sZR7OyiKB+3WKD8DdFkwdijQGhBl3HXtn8fiyPVKYqFo23qViT4VHw/DIneWW64Sm4kxUjX5vpXIvXc69/G60yOiCY=</ds:SignatureValue>
+                     <ds:KeyInfo>
+                        <ds:X509Data>
+                           <ds:X509Certificate>MIICOTCCAaKgAwIBAgICAc0wDQYJKoZIhvcNAQENBQAwOjELMAkGA1UEBhMCRlIxEzARBgNVBAoMCklIRSBFdXJvcGUxFjAUBgNVBAMMDUlIRSBFdXJvcGUgQ0EwHhcNMTUwMzEzMTAwODE1WhcNMjUwMzEzMTAwODE1WjCBiTELMAkGA1UEBhMCRlIxEzARBgNVBAoMCklIRSBFdXJvcGUxHjAcBgNVBAMMFUlIRSBFdXJvcGUgU1RTIFNlcnZlcjENMAsGA1UEKgwERXJpYzEQMA4GA1UEBRMHUG9pc2VhdTEkMCIGCSqGSIb3DQEJARYVZXJpYy5wb2lzZWF1QGlucmlhLmZyMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCbNKoBlfKB95nmJ4ZvUVBgww/sfrIcUNXU8B8huYsGSKY0SlgZ/eLBqV/IdJ2gyk53EqhQAYipUHGw1Nx/iFMyClHnzNIfol58OZPi4te3tYp5OowAwWJLO8qnD9Kepihd+7QMu54B2QnobBsCHDwKF8wDF7LIZS+1tlYU2KVOuQIDAQABMA0GCSqGSIb3DQEBDQUAA4GBADm38LtOCQAPfqcNMofmRiByEe4YBDFj3y8QJYcmjfD0uAagZqxwSUoN58h4O3Z6ui9FSZ8ykhnLIiIZIV1672YZbntwaZr9Bil2szUjSEZWc/Xke5qjjga+GDQJYW5dU9kOhXjlA8WR+/Iz3fvWVRWqlOd8t2f3eJ4clonhAqUr</ds:X509Certificate>
+                        </ds:X509Data>
+                     </ds:KeyInfo>
+                  </ds:Signature>
+                  <saml2:Subject>
+                     <saml2:NameID NameQualifier="urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified">Xuagood</saml2:NameID>
+                     <saml2:SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer"/>
+                  </saml2:Subject>
+                  <saml2:Conditions NotBefore="2015-06-12T07:45:55.985Z" NotOnOrAfter="2015-06-12T10:45:59.985Z">
+                     <saml2:AudienceRestriction>
+                        <saml2:Audience>http://ihe.connectathon.XUA/X-ServiceProvider-IHE-Connectathon</saml2:Audience>
+                     </saml2:AudienceRestriction>
+                  </saml2:Conditions>
+                  <saml2:AuthnStatement AuthnInstant="2015-06-12T07:45:55.985Z">
+                     <saml2:AuthnContext>
+                        <saml2:AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:Password</saml2:AuthnContextClassRef>
+                     </saml2:AuthnContext>
+                  </saml2:AuthnStatement>
+                  <saml2:AttributeStatement>
+                     <saml2:Attribute FriendlyName="XSPA Subject" Name="urn:oasis:names:tc:xacml:1.0:subject:subject-id" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+                        <saml2:AttributeValue xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">admin</saml2:AttributeValue>
+                     </saml2:Attribute>
+                     <saml2:Attribute FriendlyName="XSPA Organization" Name="urn:oasis:names:tc:xspa:1.0:subject:organization" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+                        <saml2:AttributeValue xsi:type="xs:string" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">IHE-Europe</saml2:AttributeValue>
+                     </saml2:Attribute>
+                     <saml2:Attribute FriendlyName="XSPA Organization ID" Name="urn:oasis:names:tc:xspa:1.0:subject:organization-id" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+                        <saml2:AttributeValue xsi:type="xs:anyURI" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">urn:oid:1.2.3</saml2:AttributeValue>
+                     </saml2:Attribute>
+                     <saml2:Attribute FriendlyName="XCA Home Community ID" Name="urn:ihe:iti:xca:2010:homeCommunityId" NameFormat="urn:oasis:names:tc:SAML:2.0:attrname-format:uri">
+                        <saml2:AttributeValue xsi:type="xs:anyURI" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">urn:oid:1.2.3.4.5</saml2:AttributeValue>
+                     </saml2:Attribute>
+                     <saml2:Attribute Name="urn:oasis:names:tc:xacml:2.0:subject:role">
+                        <saml2:AttributeValue>
+                           <Role code="112247003" codeSystem="2.16.840.1.113883.6.96" codeSystemName="SNOMED_CT" displayName="Medical Doctor" xsi:type="CE" xmlns="urn:hl7-org:v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+                        </saml2:AttributeValue>
+                     </saml2:Attribute>
+                     <saml2:Attribute Name="urn:oasis:names:tc:xspa:1.0:subject:purposeofuse">
+                        <saml2:AttributeValue>
+                           <PurposeOfUse code="99-101" codeSystem="1.3.6.1.4.1.21367.3000.4.1" codeSystemName="connectathon PurposeOfUse codes" displayName="TREATMENT" xsi:type="CE" xmlns="urn:hl7-org:v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+                        </saml2:AttributeValue>
+                     </saml2:Attribute>
+                  </saml2:AttributeStatement>
+               </saml2:Assertion>
+         </wst:ValidateTarget>
+      </wst:RequestSecurityToken>
+   </soap:Body>
+</soap:Envelope>
