@@ -1,6 +1,6 @@
 # Quick local installation #
 
-First thing, Sonarqube requires a **database** to work. It is mostly used to stored to UI configuration for sonar. Here we are using MySQL, so you need to install a **MySQL Server** on your local machine. You can among other other options install [***MySQL Workbench***](http://www.mysql.com/products/workbench/) that provides MySQL Server and a visual tool for database management. 
+First thing, Sonarqube requires a **database** to work. It is mostly used to stored to UI configuration for sonarqube web interface. Here we are using MySQL, so you need to install a **MySQL Server** on your local machine. You can among other other options install [***MySQL Workbench***](http://www.mysql.com/products/workbench/) that provides MySQL Server and a visual tool for database management. 
 
 ### Install mysql on MacOSX ###
 
