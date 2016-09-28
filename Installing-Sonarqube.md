@@ -1,6 +1,6 @@
 # Quick local installation #
 
-First thing, Sonarqube requires a **database** to work. It is mostly used to stored to UI configuration for sonar. Here we are using MySQL, so you need to install a **MySQL Server** on your local machine. You can among other other options install [**MySQL Workbench**](https://dev.mysql.com/get/Downloads/MySQLGUITools/mysql-workbench-community-6.2.5-win32.msi) that provides MySQL Server and a visual tool for database management. 
+First thing, Sonarqube requires a **database** to work. It is mostly used to stored to UI configuration for sonar. Here we are using MySQL, so you need to install a **MySQL Server** on your local machine. You can among other other options install [***MySQL Workbench***](http://www.mysql.com/products/workbench/) that provides MySQL Server and a visual tool for database management. 
 
 ### Install mysql on MacOSX ###
 
@@ -13,6 +13,14 @@ brew install mysql
 # Secure your installation of mysql (optional, but usually recommended) 
 mysql_secure_installation
 
+```
+
+If your mysql server is not running, you can use one of these solutions:
+```
+# To have launchd start mysql now and restart at login:
+brew services start mysql
+# Or, if you don't want/need a background service you can just run:
+mysql.server start
 ```
 
 ***Note*:**  install MySQL Server on port 3306 so that you won't have to change the rest of the pre-configured environment provided here.
