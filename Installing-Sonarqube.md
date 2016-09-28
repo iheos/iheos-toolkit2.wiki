@@ -7,6 +7,7 @@ First thing, Sonarqube requires a **database** to work. It is mostly used to sto
 ```
 # First get the newest version of brew from GitHub 
 brew update
+
 # Then install mysql 
 brew install mysql
 # Secure your installation of mysql (optional, but usually recommended) 
