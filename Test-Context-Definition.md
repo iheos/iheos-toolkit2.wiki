@@ -7,4 +7,16 @@ The Environment manages the codes configurations and client certificates. The co
 
 The testkits area of the environment (ExternalCache:environment/<environment-name>/testkits) contains a copy of the default testkit configured for the environment's codes configuration. (The default testkit always aligns with the codes configuration in the environment '_default_'.) More specifically, the testkits area contains a collection of testkits, each testkit being used by the _Test Session_ of the same name. Said another way, the test kit found at ExternalCache:environment/<environment-name>/testkits/42 (if it exists) is used by Test Session 42. If it does not exist then the internal testkit is used.
 
+If a new codes configuration is created, the corresponding testkit can be generated automatically (which is good since it requires a lot of editing). The tool to generate this testkit is found on the Toolkit Configuration tab of toolkit.
+
 Toolkit can manage multiple environments. There is always a '_current environment_' selected.  By default the environment name is '_default_' which is automatically installed when Toolkit is started. The default environment contains the codes configuration used at IHE Connectathons, no client certificates, and no testkits.
+
+### Test Session
+
+The Test Session defines literally a testing session.  More specifically it identifies a repository of test results located at ExternalCache:TestLogCache/<test-session-name>/. Within that directory is a directory containing the test results for each test that has been run.
+
+## Supporting Simulators
+
+## Archiving Test Results
+
+To archive the test results from a testing session we suggest ZIPing and saving the entire External Cache.
