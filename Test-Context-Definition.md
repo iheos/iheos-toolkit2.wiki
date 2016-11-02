@@ -17,7 +17,7 @@ The Environment manages the codes configurations and client certificates. The co
 
 A client certificate, if present, contains a single certificate used by the toolkit test engine to initiate TLS connections. TLS connections received by toolkit (more specifically by simulators in toolkit) are managed by a certificate installed directly in Tomcat.
 
-The testkits area of the environment (ExternalCache:environment/_environment-name_/testkits) optionally contains a copy of the default testkit re-configured for the specific environment's codes configuration. (The default testkit always aligns with the codes configuration in the environment '_default_'.) More specifically, the testkits area contains a collection of testkits, each testkit being used by the _Test Session_ of the same name. Said another way, the test kit found at ExternalCache:environment/_environment-name_/testkits/42 (if it exists) is used by Test Session 42. If it does not exist then the internal testkit is used.
+The testkits area of the environment (ExternalCache:environment/_environment-name_/testkits) optionally contains a copy of the default testkit re-configured for the specific environment's codes configuration. (The default testkit always aligns with the codes configuration in the environment '_default_'.) More specifically, the testkits area contains a collection of testkits, each testkit being used by the _Test Session_ of the same name. Said another way, the test kit found at ExternalCache:environment/_environment-name_/testkits/42 (if it exists) is used by Test Session 42. If ExternalCache:environment/_environment-name_/testkits/42 does not exist then ExternalCache:environment/_environment-name_/testkits/default is used.  If that does not exist then the internal testkit is used.
 
 Note that if toolkit is being used in conjunction with Gazelle for CAS testing, the Toolkit Test Session name aligns with the Gazelle Test Session name.  
 
@@ -27,7 +27,13 @@ Toolkit can manage multiple environments. There is always a '_current environmen
 
 ### Test Session
 
-The Test Session defines literally a testing session.  More specifically it identifies a repository of test results located at ExternalCache:TestLogCache/_test-session-name_/. Within that directory is a directory containing the test results for each test that has been run.
+The Test Session defines a testing session.  More specifically it identifies a repository of test results located at ExternalCache:TestLogCache/_test-session-name_/. Within that directory is found:
+
+* a directory containing the test results for each test that has been run named for the test ID
+* a file site.txt which contains the system under test
+* a directory orchestration which contains a directory named for each actor type tested in this test session.  That directory holds a single file, orchestration.properties, which is used to maintain the state of the testing process for that actor.  
+
+Remember that a test session manages test results for a single system.  In toolkit a system may contain only one instance of an actor type.
 
 ### System
 
