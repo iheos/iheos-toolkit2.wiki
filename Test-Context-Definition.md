@@ -39,7 +39,7 @@ Remember that a test session manages test results for a single system.  In toolk
 
 The system, or System Under Test, is a configuration of endpoints and ids that identify the system being tested. This system definition resides at ExternalCache:actors/_system-name_.xml.
 
-Note: if Toolkit is being used in conjunction with Gazelle for CAS testing then the system in Toolkit aligns in name an content with the system in Gazelle.
+Note: if Toolkit is being used in conjunction with Gazelle for CAS testing then the system in Toolkit maps to a system in Gazelle.
 
 ## Archiving Test Results
 
