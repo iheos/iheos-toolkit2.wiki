@@ -35,6 +35,8 @@ The Test Session defines a testing session.  More specifically it identifies a r
 
 Remember that a test session manages test results for a single system.  In toolkit a system may contain only one instance of an actor type.
 
+Note that there is a second way to create or select test sessions in the control at the top of the tool.  This edits the same information.  This control will be removed from the Conformance Tool in the future and should not be used. The same goes for the Environment selector at the top of the tool.
+
 ### System
 
 The system, or System Under Test, is a configuration of endpoints and ids that identify the system being tested. This system definition resides at ExternalCache:actors/_system-name_.xml.
