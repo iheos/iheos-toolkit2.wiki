@@ -4,9 +4,18 @@ Toolkit incorporates SAML testing by integrating with Gazelle Secure Token Servi
 
 This service is available in the Conformance Tool and specific function tools such as FindDocuments.  These two tool groups offer slightly different services.
 
-Function tools such as FindDocuments and Submit Provide and Register offer a SAML dropdown where the level and type of SAML support can be chosen.  The selections are No SAML or the type of SAML to be included. If something other than No SAML is selected then a SAML header will be sent in the transaction. The selection then controls the type of SAML header that will be sent.  The choices are documented at [[here|https://docs.google.com/spreadsheets/d/18dG9yKJizxOBQl8JKiTr2_OPHGhgRd-4Ue0NBNHWC60/edit#gid=0]].
+Function tools such as FindDocuments and Submit Provide and Register offer a SAML dropdown where the level and type of SAML support can be chosen.  The selections are No SAML or the type of SAML to be included. If something other than No SAML is selected then a SAML header will be sent in the transaction. The selection then controls the type of SAML header that will be sent.  The choices are documented [[here|https://docs.google.com/spreadsheets/d/18dG9yKJizxOBQl8JKiTr2_OPHGhgRd-4Ue0NBNHWC60/edit#gid=0]].
 
 ## Configuration
+
+### Toolkit properties (editable via the tool Toolkit Configuration) contains two properties that control SAML operation.
+
+* Enable SAML (true/false) - if false all SAML controls and operations will be hidden.
+* Gazelle Assertions for Connectathon URL (URL) - link to SAML assertion documentation page (supported by Gazelle developers)
+
+### GazelleSts system
+
+Included with the Toolkit installation is a system configuration (site) named GazelleSts which holds the Gazelle endpoints for operation of the service. At Toolkit startup this system is installed if it is not already present.
 
 ## Operation
 
