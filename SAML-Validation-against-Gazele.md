@@ -39,6 +39,8 @@ When a Toolkit simulator is configured to require SAML and no SAML assertion is 
 
 When a Toolkit simulator receives a SAML assertion it forwards the assertion to Gazelle STS for validation. If validation fails then a SOAP fault is returned to the simulator caller.  If validation does not fail then processing of the transaction proceeds.
 
+![SAML Sim Config](SAMLSimConfig.png)
+
 # Developer Notes
 
 ## Gazelle Endpoint
