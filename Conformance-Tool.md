@@ -41,6 +41,11 @@ The SAML and TLS selections control whether SAML and TLS are used when conductin
 The operation of the SAML system is documented 
 [[here|https://github.com/usnistgov/iheos-toolkit2/wiki/SAML-Validation-against-Gazelle]].
 
+An example of the orchestration output is:
+
+![init](ConfInitialization.png)
+
+
 ## Test Operation
 
 # Supporting Tools
