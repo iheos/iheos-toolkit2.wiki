@@ -38,7 +38,8 @@ If Reset is selected when the orchestration is created via Initialize Testing En
 
 The SAML and TLS selections control whether SAML and TLS are used when conducting the test. They can be set and unset as is needed by the tool user. For example to run a single test without TLS, un-select the TLS selection and run the single test.  To re-run the test with TLS simply set the TLS selection and run the test again.  Same usage follows for SAML.
 
-The operation of the SAML system is documented [[here|]].
+The operation of the SAML system is documented 
+[[here|https://github.com/usnistgov/iheos-toolkit2/wiki/SAML-Validation-against-Gazelle]].
 
 ## Test Operation
 
