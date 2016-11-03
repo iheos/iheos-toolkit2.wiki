@@ -28,7 +28,17 @@ Once the Test Context is established, the button labeled Initialize Testing Envi
 
 As an example of actor specific initialization, this is what happens for testing a Document Repository. A Document Registry simulator is created. A Patient ID is generated an is sent to the Registry in a Patient Identity Feed message. Instructions are then displayed for the user to configure the Repository under test to forward Register transactions to this Registry simulator.  
 
-Initialization of the Testing Environment is different for each actor type. Parts common to all actors are the Reset, SAML, and TLS selections.
+When this initialization is complete, status and details about the initialization is displayed immediately below.
+
+This automatic creation of the necessary supporting state is called Orchestration.
+
+While the orchestration is different for each actor type there are parts common to all actor types.They are the Reset, SAML, and TLS selections.
+
+If Reset is selected when the orchestration is created via Initialize Testing Environment button then the existing state (simulators, Patient IDs etc.) are deleted and re-generated. If Reset is not selected then the stored state of the orchestration is loaded and displayed. Reusing the orchestration is the typical way to use the tool. A reset destroys all existing state and may affect tests not yet completed. But, it is always necessary to have a reset button.
+
+The SAML and TLS selections control whether SAML and TLS are used when conducting the test. They can be set and unset as is needed by the tool user. For example to run a single test without TLS, un-select the TLS selection and run the single test.  To re-run the test with TLS simply set the TLS selection and run the test again.  Same usage follows for SAML.
+
+The operation of the SAML system is documented [[here|]].
 
 ## Test Operation
 
