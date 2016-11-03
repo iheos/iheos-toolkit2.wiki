@@ -24,6 +24,12 @@ Once selected the available profile options that affect the testing of this acto
 Before tests are run the Testing Environment must be initialized. Before this can be done we must indicate the system to be tested, the environment (Toolkit environment, not test environment) to be used and the test session where test results will be stored.  These selections are made using the Test Context editor found in the upper right corner of the tool. This editor is documented separately 
 [[here|https://github.com/usnistgov/iheos-toolkit2/wiki/Test-Context-Definition]].
 
+Once the Test Context is established, the button labeled Initialize Testing Environment can be used to build the testing environment. The initialization that occurs is different for each actor type. 
+
+As an example of actor specific initialization, this is what happens for testing a Document Repository. A Document Registry simulator is created. A Patient ID is generated an is sent to the Registry in a Patient Identity Feed message. Instructions are then displayed for the user to configure the Repository under test to forward Register transactions to this Registry simulator.  
+
+Initialization of the Testing Environment is different for each actor type. Parts common to all actors are the Reset, SAML, and TLS selections.
+
 ## Test Operation
 
 # Supporting Tools
