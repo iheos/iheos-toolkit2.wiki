@@ -10,6 +10,8 @@ Function tools such as FindDocuments and Submit Provide and Register offer a SAM
 
 The Conformance Tool offers a SAML checkbox. If checked a good SAML assertion is obtained from the STS and is included in the message to the system under test.
 
+![SAML Conf Tool](SAMLConfTool.png)
+
 Conformance Tool support for bad SAML assertions is isolated to a separate group of tests offered for each actor type. The group of tests holds a test for each type of bad assertion offered by the STS. (note this feature not available until the 4.1.0 release).
 
 ## Configuration
@@ -20,6 +22,8 @@ Toolkit properties (editable via the tool Toolkit Configuration) contains two pr
 
 * Enable SAML (true/false) - if false all SAML controls and operations will be hidden.
 * Gazelle Assertions for Connectathon URL (URL) - link to SAML assertion documentation page (supported by Gazelle developers)
+
+![SAML config](SAMLConfig.png)
 
 ### GazelleSts system
 
