@@ -8,3 +8,5 @@ Each Document Sharing actor requires a vastly different collection of supporting
 
 The Conformance Test tool is organized into three sections: test environment setup, initialization, and test operation. 
 
+
+![Conf tool top section](ConfToolTop.png)
