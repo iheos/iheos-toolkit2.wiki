@@ -22,7 +22,7 @@ Once selected the available profile options that affect the testing of this acto
 ## Initialization
 
 Before tests are run the Testing Environment must be initialized. Before this can be done we must indicate the system to be tested, the environment (Toolkit environment, not test environment) to be used and the test session where test results will be stored.  These selections are made using the Test Context editor found in the upper right corner of the tool. This editor is documented separately 
-[[here|]].
+[[here|https://github.com/usnistgov/iheos-toolkit2/wiki/Test-Context-Definition]].
 
 ## Test Operation
 
