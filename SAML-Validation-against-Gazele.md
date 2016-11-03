@@ -17,11 +17,17 @@ Toolkit properties (editable via the tool Toolkit Configuration) contains two pr
 
 ### GazelleSts system
 
-Included with the Toolkit installation is a system configuration (site) named GazelleSts which holds the Gazelle endpoints for operation of the service. At Toolkit startup this system is installed if it is not already present.
+Included with the Toolkit installation is a system configuration (site) named GazelleSts which holds the Gazelle endpoints for operation of the service. At Toolkit startup this system is installed if it is not already present. These can be edited to point to a different server. To restore the default settings, delete the system and restart toolkit.
 
-## Operation
+## Operations
 
+Toolkit supports two STS operations: generate and validate.
 
+When sending a transaction that includes a SAML header, Toolkit will first send a transaction to the STS to retrieve a SAML Assertion of the requested type. That assertion is inserted into the Document Sharing transaction.
+
+When a Toolkit simulator is configured to require SAML and no SAML assertion is included then a SOAP Fault is returned.
+
+When a Toolkit simulator receives a SAML assertion it forwards the assertion to Gazelle STS for validation. If validation fails then a SOAP fault is returned to the simulator caller.  If validation does not fail then processing of the transaction proceeds.
 
 # Developer Notes
 
