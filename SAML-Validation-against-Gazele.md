@@ -8,7 +8,9 @@ Function tools such as FindDocuments and Submit Provide and Register offer a SAM
 
 ## Configuration
 
-### Toolkit properties (editable via the tool Toolkit Configuration) contains two properties that control SAML operation.
+### Toolkit properties 
+
+Toolkit properties (editable via the tool Toolkit Configuration) contains two properties that control SAML operation.
 
 * Enable SAML (true/false) - if false all SAML controls and operations will be hidden.
 * Gazelle Assertions for Connectathon URL (URL) - link to SAML assertion documentation page (supported by Gazelle developers)
