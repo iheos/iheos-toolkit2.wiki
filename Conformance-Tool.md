@@ -93,7 +93,7 @@ Messages carrying errors are marked with an X symbol.  The X is colored blue if 
 
 ### Section display
 
-Next in the display is the collection of sections. ([[More about sections|]]).
+Next in the display is the collection of sections. ([[More about sections|Test Organization]]).
 
 ![conf tool section](ConfToolSection.png)
 
