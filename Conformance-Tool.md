@@ -113,5 +113,5 @@ Links and buttons in this tool connect the user to the following tools:
 
 * Simulator configuration tool
 * Simulator log display tool
-* 
+* Test Results Inspector
 
