@@ -53,4 +53,6 @@ Finally an instruction is issued  to configure your Repository SUT.
 
 ## Test Operation
 
+![conf tool test list](ConfToolTestList.png)
+
 # Supporting Tools
