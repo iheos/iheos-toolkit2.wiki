@@ -91,6 +91,10 @@ This diagram shows the messages passed between tools and SUTs. Each message, whe
 
 Messages carrying errors are marked with an X symbol.  The X is colored blue if the error was expected and red if it was not expected.
 
+### Section display
+
+Next in the display is the collection of sections. ([[More about sections|]]).
+
 ![conf tool section](ConfToolSection.png)
 
 # Supporting Tools
