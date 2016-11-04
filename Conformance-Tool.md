@@ -45,6 +45,11 @@ An example of the orchestration output is:
 
 ![init](ConfInitialization.png)
 
+The System Under Test Configuration documents what is known about the SUT.  In this example the SUT is a simulator so links to its configuration and logs are provided.
+
+The Supporting Environment Configuration section documents the elements that were created by orchestration to support the testing process.  In this case a Registry simulator (with links to its configuration and logs as well as a summary of its configuration) and a single Patient ID that will be used.
+
+Finally an instruction is issued  to configure your Repository SUT. 
 
 ## Test Operation
 
