@@ -97,4 +97,16 @@ Next in the display is the collection of sections. ([[More about sections|Test O
 
 ![conf tool section](ConfToolSection.png)
 
+Since a section is independently runnable there is a run button and run date.  
+
+Note that there is no inspect button (eyeball).  At the moment the Inspector tool is test oriented and not section oriented so the ability to launch the inspector to view test logs is only attached to the test display.
+
+A section displays its documentation at the top.  Next is a link to display the testplan.  The testplan is the XML encoded script that actually runs the section execution.  It is viewable because many users are familiar with its format and semantics.
+
+Next is displayed the steps within the section. The header of the step includes the goals of the step, the endpoint used and the expected status (Success or Failure - negative testing is supported so sometimes Failure is the expected outcome).
+
+The generated IDs are displayed.  Two kinds of IDs are generated and documented here: entryUUIDs and uniqueIds.  Every DocumentEntry, Folder, and SubmissionSet contains a uniqueId which is assigned by the Document Source.  They are included here.  The Document Source may allocate UUIDs for those objects.  If they are allocated then they are published here as well.
+
+
+
 # Supporting Tools
