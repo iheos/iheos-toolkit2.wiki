@@ -79,7 +79,17 @@ The rest of this section is the list of tests each shown as a horizontal bar. Ea
 
 Clicking on a test bar will open the test showing its details right below the bar. Any number of tests can be open at once.
 
+### Interaction Sequence Diagram
+
+When a test that has been run is opened the first thing displayed is the interaction sequence diagram.
+
 ![seq diagram](ConfToolSeqDiag.png)
+
+Note: In release 4.0.0 this diagram shows minimal information and does not properly show interactions between more than two actors.  It will be expanded in later releases.
+
+This diagram shows the messages passed between tools and SUTs. Each message, when clicked, will open the Inspector tab showing the details of the transaction (same as the eyeball icon).
+
+Messages carrying errors are marked with an X symbol.  The X is colored blue if the error was expected and red if it was not expected.
 
 ![conf tool section](ConfToolSection.png)
 
