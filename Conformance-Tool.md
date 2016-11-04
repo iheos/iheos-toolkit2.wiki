@@ -65,13 +65,19 @@ There are three color codes used in the display:
 * red - test collection/test/section/step run but with error
 * green - test collection/test/section/step run successfully
 
+Note that along with the red color, errors are also shown with a danger symbol and successes are shown with the check mark symbol.
+
 Back to Test Operation...
 
 The top bar displays an overview of the testing.  In this example the words Document Repository - Required Tests indicate the actor type being tested and the test grouping selected. The bar has a white background since not all tests have been run.
 
 Next is a right-facing arrow which is the run button.  Since this run button is on the overview, it runs all tests in the collection.  The recycle button reloads test status in cases where something changed on disk but is not reflected in the display. The trash can deletes all test logs for this test collection.
 
+Following the top bar is a table of test statistics.  The color codes are documented in this table.
 
+The rest of this section is the list of tests each shown as a horizontal bar. Each is color coded with its status. Tests that have been run (with error or success) show a run date and an eyeball icon which takes you to the test details tab (Toolkit Inspector). 
+
+Clicking on a test bar will open the test showing its details right below the bar. Any number of tests can be open at once.
 
 ![seq diagram](ConfToolSeqDiag.png)
 
