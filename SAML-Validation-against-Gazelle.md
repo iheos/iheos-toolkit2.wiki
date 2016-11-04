@@ -75,7 +75,7 @@ All Simulators corresponding to SOAP messages will have added a new configuratio
 
 Gazelle offers a Web Service (SOAP) interface for requesting/validating SAML Assertions.  We will not be using Axis2 for this.  Instead we will use raw HTTP but include the necessary SOAP stuff as content in the HTTP request. 
 
-There is currently in the test client a StsTransaction, essentially an HttpTransaction, class that can be configured in a test plan.  An example of its use can be found in <a href="https://github.com/usnistgov/iheos-toolkit2/tree/develop/xdstools2/src/main/webapp/toolkitx/testkit/examples/GazelleSts">https://github.com/usnistgov/iheos-toolkit2/tree/develop/xdstools2/src/main/webapp/toolkitx/testkit/examples/GazelleSts</a>.
+There is currently in the test client a StsTransaction test step instruction, essentially a HttpTransaction class under the covers, that can be configured in a test plan.  An example of its use can be found in <a href="https://github.com/usnistgov/iheos-toolkit2/tree/develop/xdstools2/src/main/webapp/toolkitx/testkit/examples/GazelleSts">https://github.com/usnistgov/iheos-toolkit2/tree/develop/xdstools2/src/main/webapp/toolkitx/testkit/examples/GazelleSts</a>.
 
 This test plan contains two sections. The "samlassertion-issue" section should be used to initiate the request to Gazelle from the test client.  To validate an assertion, use the "samlassertion-validate" section. For more guidance, you may refer to the Spock test specification: https://github.com/usnistgov/iheos-toolkit2/blob/develop/it-tests/src/test/groovy/gov/nist/toolkit/itTests/xds/saml/StsSamlAssertionSpec.groovy.
 
