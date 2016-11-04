@@ -110,3 +110,10 @@ The generated IDs are displayed.  Two kinds of IDs are generated and documented 
 Next is the Use Reports and Reports.  They define a publish/subscribe feature that is used by one step to publish a value that can be subscribed to by a later run step. Reports publish IDs that may be used later so they include a name and a value.  Use Reports target a published Report so they include parameters to target the specific Report (Test, Section, Step and Name).  They also include UseAs which indicates the local variable (in the metadata included in the testplan) to be updated.  The reported value is also displayed.
 
 # Supporting Tools
+
+Links and buttons in this tool connect the user to the following tools:
+
+* Simulator configuration tool
+* Simulator log display tool
+* 
+
