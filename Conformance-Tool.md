@@ -51,13 +51,7 @@ The Supporting Environment Configuration section documents the elements that wer
 
 Finally an instruction is issued  to configure your Repository SUT. 
 
-## Test Operation
-
-This shows the top level view of the Test Operation portion of the Conformance tool.
-
-![conf tool test list](ConfToolTestList.png)
-
-### Color codes
+## Color codes
 
 There are three color codes used in the display:
 
@@ -67,7 +61,11 @@ There are three color codes used in the display:
 
 Note that along with the red color, errors are also shown with a danger symbol and successes are shown with the check mark symbol.
 
-Back to Test Operation...
+## Test Operation
+
+This shows the top level view of the Test Operation portion of the Conformance tool.
+
+![conf tool test list](ConfToolTestList.png)
 
 The top bar displays an overview of the testing.  In this example the words Document Repository - Required Tests indicate the actor type being tested and the test grouping selected. The bar has a white background since not all tests have been run.
 
