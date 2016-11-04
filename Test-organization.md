@@ -17,4 +17,10 @@ A test is an identifiable unit of testing that is indexed in Gazelle and assigne
 
 ## Section
 
-A test is comprised of one or more sections.  A section is the smallest run-able element of testing. A section can be run through the Conformance Test Tool.  Sometimes sections depend on other sections within the test. The running of a section generates a single log file in the [[External Cache]].
+A test is comprised of one or more sections.  A section is the smallest independently run-able element of testing. A section can be run through the Conformance Test Tool.  Sometimes sections depend on other sections within the test. A section is defined in a file named testplan.xml within the directory defining a test. The running of a section generates a single log file in the [[External Cache]].
+
+## Step
+
+A step generates a single transaction. A step cannot be run in isolation.  When a section is run, all steps in the section are run in the order they are coded in the testplan.xml file. The execution of the section terminates when it runs out of steps to run or when a step fails.
+
+A step can reference the output of a previously run step, in the same section, a different section of the same test or in a different test. The log file produced by testing, log.xml, is generated at the section level (a section generates a single log.xml file) but it is the step that references or is referenced across tests.
