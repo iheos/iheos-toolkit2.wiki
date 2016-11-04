@@ -53,7 +53,25 @@ Finally an instruction is issued  to configure your Repository SUT.
 
 ## Test Operation
 
+This shows the top level view of the Test Operation portion of the Conformance tool.
+
 ![conf tool test list](ConfToolTestList.png)
+
+### Color codes
+
+There are three color codes used in the display:
+
+* white - test collection/test/section/step not run
+* red - test collection/test/section/step run but with error
+* green - test collection/test/section/step run successfully
+
+Back to Test Operation...
+
+The top bar displays an overview of the testing.  In this example the words Document Repository - Required Tests indicate the actor type being tested and the test grouping selected. The bar has a white background since not all tests have been run.
+
+Next is a right-facing arrow which is the run button.  Since this run button is on the overview, it runs all tests in the collection.  The recycle button reloads test status in cases where something changed on disk but is not reflected in the display. The trash can deletes all test logs for this test collection.
+
+
 
 ![seq diagram](ConfToolSeqDiag.png)
 
