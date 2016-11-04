@@ -107,6 +107,6 @@ Next is displayed the steps within the section. The header of the step includes 
 
 The generated IDs are displayed.  Two kinds of IDs are generated and documented here: entryUUIDs and uniqueIds.  Every DocumentEntry, Folder, and SubmissionSet contains a uniqueId which is assigned by the Document Source.  They are included here.  The Document Source may allocate UUIDs for those objects.  If they are allocated then they are published here as well.
 
-
+Next is the Use Reports and Reports.  They define a publish/subscribe feature that is used by one step to publish a value that can be subscribed to by a later run step. Reports publish IDs that may be used later so they include a name and a value.  Use Reports target a published Report so they include parameters to target the specific Report (Test, Section, Step and Name).  They also include UseAs which indicates the local variable (in the metadata included in the testplan) to be updated.  The reported value is also displayed.
 
 # Supporting Tools
