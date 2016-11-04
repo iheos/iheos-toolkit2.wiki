@@ -17,4 +17,4 @@ A test is an identifiable unit of testing that is indexed in Gazelle and assigne
 
 ## Section
 
-A test is comprised of one or more sections.  A section is the smallest run-able element of testing. A section can be run through the Conformance Test Tool.  Sometimes sections depend on other sections within the test. The running of a section generates a single log file in the External Cache.
+A test is comprised of one or more sections.  A section is the smallest run-able element of testing. A section can be run through the Conformance Test Tool.  Sometimes sections depend on other sections within the test. The running of a section generates a single log file in the [[External Cache]].
