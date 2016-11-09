@@ -20,7 +20,7 @@ If I were to rethink this today I would add these operations into this first sta
 2. Send Register with the most simple content
 3. Verify the registry content with a Stored query using only the simplest query (FindDocuments with minimal parameters).
 
-The next change I would make would be to classify the rest of the tests in to testing stages.  Each stage building upon the previous. This would require a new feature - the ability to declare test dependencies (we actually have that now) and to order the tests based on these dependencies (we don't have this now).  The current order of display is alphabetical which means it is consistent but slightly useless.
+The next change I would make would be to classify the rest of the tests in to further testing stages.  Each stage building upon the previous. This would require a new feature - the ability to declare test dependencies (we actually have that now) and to order the tests based on these dependencies (we don't have this now).  The current order of display is alphabetical which means it is consistent but slightly useless.
 
 This brings up the wider discussion of how should we view conformance testing vs certification.  Certainly a different testing strategy is appropriate for each.  The new tool certainly targets certification and regression testing with its automation.  And, of course, a developer can still operate it manually for more refined operational control.
 
