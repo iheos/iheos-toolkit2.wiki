@@ -19,3 +19,5 @@
 [[Test Organization]]
 
 [[Toolkit API|toolkit_api]]
+
+[[Developer's blog|blog]]
