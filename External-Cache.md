@@ -25,7 +25,7 @@ and a Document Repository they can be configured in a single system.
 Although a site file can be edited by hand it is usually edited with the Site/Actor Configuration tool (recently renamed to Systems Configuration tool).
 
 
-![Cannot display Site/Actor Configuration tool graphic](../images/Site_tool.png)
+![Cannot display Site/Actor Configuration tool graphic](Site_tool.png)
 
 Each system is defined by an XML file. The XML (and not the filename) defines the system name.  For example (see below), this file blue.xml which holds a system definition. The system name is  _OTHER_NIST_BLUE_2016_ and not _blue_.
 
