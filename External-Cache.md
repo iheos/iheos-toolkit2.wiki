@@ -85,20 +85,19 @@ keystore.password are:
 The directory names under the environment directory name the usable environments.  They are chosen at
 the top of the tool pages where they are used.
 
-Starting with Toolkit V4.0.0 an environment can define a separate [[Test Kit]]. This test kit can be a replacement or extension of the internal test kit.
+Starting with Toolkit V4.0.0 an environment can define a separate [[Test Kit|Test Organization]]. This test kit can be a replacement or extension of the internal test kit.
 
 ![Not available](../images/environ_choice.png "Environment Selections")
 
 ## simdb
 
-This is the database of simulator configurations and data. 
-
+This is the database of simulator configurations and data. Simulators are organized by Test Session and based on an Environment. A simulator name is the concatenation of the Test Session name, two underscore characters, and the simulator ID.  Simulators are literally owned by a Test Session and so have the Test Session name embedded in their name.
 
 ### Test Session
 
 To understand simulator naming you must first understand the use of Test Session.  A Test Session is a separate
 collection of data to support a testing situation.  Some think of Test Session as being the same as User.  But
-toolkit does not perform user authentation and does not maintain information about users. Test Session is tied to
+toolkit does not perform user authentication and does not maintain information about users. Test Session is tied to
 what you are testing and not who is doing the testing. For example, if you are testing two Document Registry 
 implementations and you want to keep their test results separate you would use two Test Sessions.
 
