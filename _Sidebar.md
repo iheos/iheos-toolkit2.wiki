@@ -14,7 +14,7 @@
 
 [[External Cache]]
 
-[[Support Tools|Support-Tools/Home]]
+[[Support Tools]]
 
 [[Test Organization]]
 
