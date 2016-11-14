@@ -1,9 +1,16 @@
+Toolkit defines a test as a group of transactions that interact with the system under test (SUT). A transaction is defined as a parameterized template managed by a test-specific control script. 
+
 Tests have a highly organized structure. The key concepts are:
 
+* Test Kit
 * Test Collection
 * Test
 * Section
 * Step
+
+## Test Kit
+
+A Test Kit is a library of tests that can be run in Toolkit.  Toolkit always ships with an internal Test Kit that is located in the WAR file.  Optionally, the External Cache can hold multiple alternative Test Kits. There can be multiple copies of a test. There is a logical search path for finding a test definition.
 
 ## Test Collection
 
