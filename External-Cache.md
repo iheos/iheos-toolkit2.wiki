@@ -165,5 +165,5 @@ The directory GazelleSts holds details of the connection to the Gazelle Secure T
 The directory orchestration hold test context for the [[Conformance Test Tool]].
 
 The file site.txt holds the name of the system being tested in this Test Session by the 
-[[Conformance Test Tool]].
+[[Conformance Test Tool]]. More specifically this is managed by the [[Test Context|Test Context Definition]].
 
