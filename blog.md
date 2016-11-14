@@ -1,5 +1,7 @@
 # Toolkit development blog
 
+Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
+
 [[Flaw in Orchestration Model]] - 11/9/2016
 
 [[External Cache]] - 11/4/2016
