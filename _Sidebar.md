@@ -8,6 +8,8 @@
 
 [[Configuring Toolkit for Imaging Tests]]
 
+[[External Cache]]
+
 [[Test Organization]]
 
 [[Toolkit API|toolkit_api]]
