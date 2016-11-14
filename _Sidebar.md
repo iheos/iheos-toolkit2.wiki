@@ -7,3 +7,5 @@
 [[Installing Toolkit|installing]]
 
 [[Configuring Toolkit for Imaging Tests]]
+
+[[Toolkit API]]
