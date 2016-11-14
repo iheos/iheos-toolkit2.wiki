@@ -1,5 +1,15 @@
 # Toolkit API #
 
+Toolkit API is a Java API for controlling many aspects of Toolkit.  The API (a Jar file to be included in your Java project) talks to an installation of Toolkit using a series of REST calls. Most of this document focuses on the API developer and not the user but for the user there is documentation:
+
+### JavaDocs
+
+I maintain the JavaDocs for the API at [http://ihexds.nist.gov/XdsDocs/api/javadoc/index.html](http://ihexds.nist.gov/XdsDocs/api/javadoc/index.html).
+
+### Managing the Transaction Received notification
+
+See [[here|trans_notification]]
+
 ## Maven ##
 
 I maintain Maven SNAPSHOT versions of the API on the Gazelle Nexus server. The Maven reference is
@@ -28,7 +38,7 @@ The API is initialized with the location of the supporting toolkit installation.
 
     http://hostname:port/xdstools2
 
-## JavaDocs
 
-I maintain the JavaDocs for the API at [http://ihexds.nist.gov/XdsDocs/api/javadoc/index.html](http://ihexds.nist.gov/XdsDocs/api/javadoc/index.html).
+
+
   
