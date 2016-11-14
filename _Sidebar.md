@@ -8,4 +8,4 @@
 
 [[Configuring Toolkit for Imaging Tests]]
 
-[[Toolkit API]]
+[[Toolkit API|toolkit_api]]
