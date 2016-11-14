@@ -8,4 +8,6 @@
 
 [[Configuring Toolkit for Imaging Tests]]
 
+[[Test Organization]]
+
 [[Toolkit API|toolkit_api]]
