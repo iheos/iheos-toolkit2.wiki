@@ -2,14 +2,14 @@ Toolkit is made up of two components: the WAR file which is installed under Tomc
 
 Technically the External Cache is a readable/writable directory on the same system that runs the Tomcat supporting Toolkit. The linkage between Toolkit and the External Cache is an entry in the toolkit.properties file inside Toolkit. If you are running multiple copies or versions of Toolkit they must each have a different directory configured as their External Cache. The path to the External Cache (/home/bill/tmp/ec on my development machine) must not contain white space or special characters. 
 
-These are the main sections of the external cache
+These are the main sections of the external cache (defined by the directory name within the cache)
 
     actors/
     environment/
     simdb/
     TestLogCache/
     
-## actors
+## actors 
 
     actors/
         blue.xml
@@ -17,18 +17,17 @@ These are the main sections of the external cache
 
 
 
-Collection of XML files that define the sites for toolkit.  A site has a name and a collection of IDs and
-endpoints that define the configuration of a site.  A site can hold the configuration for a single actor of each
-type.  So, if you have to Document Registries you need to define two sites. But if you have a Document Registry
-and a Document Repository they can be configured in a single site.
+Collection of XML files that define the configured systems known by toolkit. Earlier versions of Toolkit referred to these as Sites.  We are gradually moving to the name Gazelle uses - system.  A system has a name and a collection of IDs and
+endpoints that define the configuration of a system.  A system can hold the configuration for a single actor of each
+type.  So, if you have two Document Registries you need to define two systems. But if you have a Document Registry
+and a Document Repository they can be configured in a single system.
 
-Although a site file can be edited by hand it is usually edited with the Site/Actor Configuration tool.
+Although a site file can be edited by hand it is usually edited with the Site/Actor Configuration tool (recently renamed to Systems Configuration tool).
 
 
 ![Cannot display Site/Actor Configuration tool graphic](../images/Site_tool.png)
 
-The filename, blue.xml for example, does not define the site name as displayed in toolkit.  In this example, the 
-name of the site and its display name is OTHER_NIST_BLUE_2016.
+Each system is defined by an XML file. The XML (and not the filename) defines the system name.  For example (see below), this file blue.xml which holds a system definition. The system name is  _OTHER_NIST_BLUE_2016_ and not _blue_.
 
     <site name="OTHER_NIST_BLUE_2016">
        <home>urn:oid:1.3.6.1.4.1.21367.2011.2.6.152</home>
@@ -85,6 +84,8 @@ keystore.password are:
 
 The directory names under the environment directory name the usable environments.  They are chosen at
 the top of the tool pages where they are used.
+
+Starting with Toolkit V4.0.0 an environment can define a separate [[Test Kit]]. This test kit can be a replacement or extension of the internal test kit.
 
 ![Not available](../images/environ_choice.png "Environment Selections")
 
