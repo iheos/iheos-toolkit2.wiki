@@ -1,4 +1,6 @@
-# External cache
+Toolkit is made up of two components: the WAR file which is installed under Tomcat and the External Cache.  The WAR is the tool and its static data.  The External Cache is the data store for toolkit where all your test results, simulators, and configurations live. The External Cache persists across installations/updated to the WAR file.
+
+Technically the External Cache is a readable/writable directory on the same system that runs the Tomcat supporting Toolkit. The linkage between Toolkit and the External Cache is an entry in the toolkit.properties file inside Toolkit. If you are running multiple copies or versions of Toolkit they must each have a different directory configured as their External Cache. The path to the External Cache (/home/bill/tmp/ec on my development machine) must not contain white space or special characters. 
 
 These are the main sections of the external cache
 
