@@ -147,6 +147,9 @@ This directory holds the results of conformance tests. The structure of this dir
                                 log.xml
                     eval/
                                 log.xml
+         GazelleSts/
+         orchestration/
+         site.txt
                            
 The directory bill names the Test Session used to run the tests.
 
@@ -156,4 +159,11 @@ The file 11966 is a binary form of the log files used by the Inspector.
 
 patientFeed, submit, eval are test sections - the individual parts of the test.  Each section has its own 
 log file, log.xml.
+
+The directory GazelleSts holds details of the connection to the Gazelle Secure Token Service for getting and validating SAML assertions.
+ 
+The directory orchestration hold test context for the [[Conformance Test Tool]].
+
+The file site.txt holds the name of the system being tested in this Test Session by the 
+[[Conformance Test Tool]].
 
