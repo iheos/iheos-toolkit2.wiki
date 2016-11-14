@@ -1,8 +1,8 @@
 [[Toolkit]]
 
-[[Installing Toolkit|installing]]
-
 [[Release Notes]]
+
+[[Installing Toolkit|installing]]
 
 [[Conformance Test Tool]]
 
