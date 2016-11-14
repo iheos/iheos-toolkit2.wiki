@@ -1,5 +1,7 @@
 [[Toolkit]]
 
+[[Release Notes]]
+
 [[Conformance Test Tool]]
 
 [[Test Context Definition]]
