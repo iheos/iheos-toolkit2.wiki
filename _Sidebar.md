@@ -4,4 +4,4 @@
 
 [[Launching Conformance Tool from Gazelle]]
 
-[[Installing Toolkit]]
+[[Installing Toolkit|installing]]
