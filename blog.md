@@ -2,7 +2,7 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
-[[Adding an XUA Option Tab]] - 11/15/2016
+[[Adding an XUA Option Tab to an Actor]] - 11/15/2016
 
 [[Flaw in Orchestration Model]] - 11/9/2016
 
