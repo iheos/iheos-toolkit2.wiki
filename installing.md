@@ -49,3 +49,7 @@ If you are going to use simulators then you will need to enter a real hostname a
 If you are going to use a Registry simulator then you will need to allocate a few ports for Patient Identity Feed listener to use.  These are listed as Listener Port Range. Each Registry simulator allocates a port so make sure to supply enough.
 
 TLS configuration will be discussed separately.  It is a little more involved.
+
+## Auto-install of codes.xml and certificates
+
+As of Version 4 Toolkit is distributed with the most recent version of codes.xml and its certificate for Pre-Connectathon and Connectathon testing. These are kept in an environment named *default*. This environment will be automatically installed by Toolkit the first time it boots.  It will not over-write an existing environment named *default*.  If you already have an environment named *default* delete or rename it and restart Tomcat. The new *default* environment will be installed.
