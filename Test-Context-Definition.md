@@ -6,7 +6,7 @@ The Test Context looks like this when open for editing.
 
 ![Test Context Example](TestContextExample.png)
 
-All elements of the Test Context are managed in the Toolkit External Cache.  In the documentation that follows the location in the External Cache of the relevant element is labeled as ExternalCache:element (ExternalCache:TestLogCache for example where TestLogCache is a directory in the External Cache). The External Cache itself is a file system directory where Toolkit data and configurations are managed. 
+All elements of the Test Context are managed in the [[External Cache]].  In the documentation that follows the location in the External Cache of the relevant element is labeled as ExternalCache:element (ExternalCache:TestLogCache for example where TestLogCache is a directory in the External Cache). The [[External Cache]] itself is a file system directory where Toolkit data and configurations are managed. 
 
 ## Test Context Structure
 
