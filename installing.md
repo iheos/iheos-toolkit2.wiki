@@ -6,7 +6,9 @@ The downloads are found [here](https://github.com/usnistgov/iheos-toolkit2/relea
 
 ## System set up
 
-You will need Java version 7 or later and Tomcat version 7 or later.
+You will need Java version 7 or later and Tomcat version 7 or later. 
+
+**Version 4**: As of Version 4 our development environment is Oracle Java 8 and Tomcat 7.
 
 ## Install the WAR
 
@@ -15,6 +17,8 @@ The above download is for the WAR file for toolkit.  This should be installed in
 Multiple versions of toolkit can be run at the same time from the same instance of Tomcat.  If you name the downloaded WAR file xdstools2.war then it will run from that name (http://host:port/xdstools2).  Change the filename (before you move it to Tomcat's webapps directory) and the URL will follow. Technically this name is the App Context. 
 
 If you run multiple copies they must each have their own private external cache.
+
+**Version 4**: As of Version 4 the download will be named xdstools4.X.Y.war and should be renamed to xdstools4.war before installing it in Tomcat.  Actually this is only our convention.  It can be installed under any name you like.  See [[Renaming Toolkit]] for details.
 
 ## Create the External Cache
 
