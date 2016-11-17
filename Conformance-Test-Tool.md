@@ -47,6 +47,20 @@ The Supporting Environment Configuration section documents the elements that wer
 
 Finally an instruction is issued  to configure your Repository SUT. 
 
+## Auto Initialization
+
+This tool maintains a great amount of state regarding your testing activities.  Each time you open this tool this state must be loaded into the display. This can be done automatically or manually based on configuration.
+
+In toolkit.properties (edited with the Toolkit Configuration tool) is a property named *Auto init conformance tool*. If set to true then the Conformance Test Tool will initialize the screen, including loading the orchestration results (test environment initialization) automatically when you select an Actor type or option. If this property is set to false then you will have to use the *Initialize Testing Environment* button to load all of the current status.
+
+## Re-initialization
+
+There are times when you want to discard your current test results and start again.  This can be done at two levels.
+
+Within the initialization section of the tool is a check box labeled *Reset - Initialize will delete all supporting simulators and Patient IDs and recreate them*. If set when you press the  *Initialize Testing Environment* button the current test context (orchestration) will be discarded and recreated.  This includes the Patient IDs used. Beware that when this is done the content is really deleted. You must separately delete the test results using the trash can icon.
+
+The other approach is much broader.  The above reset affects the initialization and results for a single option on a single actor.  If you want to a big delete open the Test Context dialog (blue box on the upper right corner of the display), select a Test Session and press *Clear Test Session*. This will delete the orchestration and test results for all actors tested using this test session.  It will even forget which system you were testing.
+
 ## Color codes
 
 There are three color codes used in the display:
