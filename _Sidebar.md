@@ -4,6 +4,8 @@
 
 [[Installing Toolkit|installing]]
 
+[[Renaming Toolkit]]
+
 [[Conformance Test Tool]]
 
 [[Test Context Definition]]
