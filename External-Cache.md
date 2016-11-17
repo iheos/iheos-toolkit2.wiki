@@ -2,6 +2,14 @@ Toolkit is made up of two components: the WAR file which is installed under Tomc
 
 Technically the External Cache is a readable/writable directory on the same system that runs the Tomcat supporting Toolkit. The linkage between Toolkit and the External Cache is an entry in the toolkit.properties file inside Toolkit. If you are running multiple copies or versions of Toolkit they must each have a different directory configured as their External Cache. The path to the External Cache (/home/bill/tmp/ec on my development machine) must not contain white space or special characters. 
 
+# Creation
+
+Toolkit will not run without an External Cache.  The internal file toolkit.properties contains a pointer to this directory.  If the directory configured does not exist or is not writable at toolkit startup an error message will be displayed on the user interface. To use toolkit you must edit toolkit.properties using the tool named Toolkit Configuration.  
+
+If toolkit detects that the External Cache is fresh (readable, writable, but empty) then it will automatically initialize it.  A key part of this initialization is the creation of the default environment which is named **default**. This environment will be initialized with the file codes.xml which contains the XDS Affinity Domain code configuration. As delivered for IHE Connectathons, this will be the required code configuration for the event.
+
+# Structure
+
 These are the main sections of the external cache (defined by the directory name within the cache)
 
     actors/
