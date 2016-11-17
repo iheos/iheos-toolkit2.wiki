@@ -4,13 +4,9 @@ Each Document Sharing actor requires a different collection of supporting actors
 
 There are two types of test initiation: tool initiated and SUT initiated. This indicates whether the test tool or the SUT initiates the first transaction of the test.
 
-
-
 # Organization
 
 The Conformance Test tool is organized into three area: testing environment setup, initialization, and test operation which are discussed in the following sections.
-
-
 
 ## Testing Environment Setup
 
