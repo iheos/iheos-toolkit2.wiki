@@ -11,5 +11,5 @@ The toolkit external cache contains several folders as part of the standard inst
 We add the folder ImageCache to this collection of folders. The ImageCache folder contains image files used by simulators as they respond to retrieve requests. The ImageCache also contains reference data using during validation.
 
 # Installation of ImageCache
-1. Retrieve the ImageCache.zip file from here: [[ftp://ftp.ihe.net/Connectathon/test_data/RAD-profiles/Image_Sharing_data_sets/ImageCache-20161118.zip]]
+1. Retrieve the ImageCache.zip file from here: ftp://ftp.ihe.net/Connectathon/test_data/RAD-profiles/Image_Sharing_data_sets/ImageCache-20161118.zip
 2. Unzip the file in your existing external cache. Make sure that the folder ImageCache appears and that it is not buried as a subfolder under a different entry.
