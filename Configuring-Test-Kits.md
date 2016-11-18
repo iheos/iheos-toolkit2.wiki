@@ -14,4 +14,23 @@ This configuration matches the content of the internal Test Kit, the one located
 
 # Adapting the Test Kit to a different Codes Configuration
 
-If your project uses a different Codes Configuration you can still use Toolkit if you generate a custom Test Kit to match your Codes Configuration.  
+If your project uses a different Codes Configuration you can still use Toolkit if you generate a custom Test Kit to match your Codes Configuration. 
+
+A Test Kit is a collection of tests.  A test contains one or more message templates. Message templates can include Document Sharing metadata and that metadata contains codes out of the default Codes Configuration.  To use these message templates they must be updated to match the Codes Configuration you are using.
+
+A tool is included in Toolkit that does these things:
+
+1. Makes a copy of the internal Test Kit
+2. Updates the codes used in its message templates to match those defined in a selected Environment
+3. Stores the updated Test Kit in the Environment 
+4. This Test Kit is now found in your Test Search Path according to the rules defined in [[Managing Multiple Test Kits]].
+
+More specifically the updated Test Kit is found as the default Test Kit in the selected Environment.
+
+# Using the tool
+
+Open the Toolkit Configuration tool
+
+IMAGE
+
+ 
