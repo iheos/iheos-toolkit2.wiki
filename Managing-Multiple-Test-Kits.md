@@ -8,4 +8,4 @@ A Test Kit is a collection of tests managed by Toolkit.  The internal or primary
 
 Two reasons.  First so you can develop and maintain your own local tests. If you have local tests you don't want to loose them when you update the Toolkit installation.
 
-Second is to support Test Kit reconfiguration which is altering the codes used in the tests to match a local Affinity Domain design. This is covered [[Configuring Test Kits!here]].  
+Second is to support Test Kit reconfiguration which is altering the codes used in the tests to match a local Affinity Domain design. This is covered in [[Configuring Test Kits]].  
