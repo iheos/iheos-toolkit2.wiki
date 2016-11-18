@@ -6,4 +6,4 @@ A Test Session name is a simple string.  It will be used to create a directory o
 
 # What information is kept in a Test Session
 
-A Test Session supports two facets of Toolkit Operation: [[private Test Kits|Configuring-Test-Kits]] and the operation of the [[Conformance Test Tool]].
+A Test Session supports two facets of Toolkit Operation: [[private Test Kits|Configuring-Test-Kits]] and the operation of the [[Conformance Test Tool]]. The details are documented on the pages identified.
