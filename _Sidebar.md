@@ -16,6 +16,8 @@
 
 [[Configuring Toolkit for Imaging Tests]]
 
+[[Inspector]]
+
 [[External Cache]]
 
 [[Support Tools]]
