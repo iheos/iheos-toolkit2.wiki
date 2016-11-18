@@ -4,7 +4,7 @@ Toolkit has updated significantly over the last 18 months. Enough so that it des
 
 As the first release under the V4 banner we have added a lot of architectural support for new features.  Not all of the new features are available in this release.  All subsequent releases will be made to this new architecture.  
 ## New Features
-**New home page** - Toolkit has a new home page for its documentation : https://github.com/usnistgov/iheos-toolkit2/wiki/Toolkit. The project home page at http://ihexds.nist.gov is unchanged, it will point you here for the documentation.
+**New home page** - Toolkit has a new home page for its documentation : [[Toolkit]]. The project home page at http://ihexds.nist.gov is unchanged, it will point you here for the documentation.
 
 
 **New WAR file name** - The WAR file has been renamed to xdstools4.war and so the default URL becomes http://host:port/xdstools4.  Locally you can install toolkit under any name you choose.  See [[Renaming Toolkit]] for details.
