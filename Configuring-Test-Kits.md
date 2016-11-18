@@ -36,3 +36,7 @@ Open the Toolkit Configuration tool
 At the bottom of the page you will find
  
 ![Configure Testkit](Configure-Testkit.png)
+
+Select the Environment you wish to update and hit Run.  This will take a few minutes.  When it is done a list of messages will be displayed about the process.  If there are problems they will be noted in this list.
+
+The *Reindex Test Kits* button updates the indexes used to find tests and associated them with Actors and Options.  If you create a new test in a private/external Test Kit and it does not show up where you expect it to use this button to rebuild the index. Unlike the red button in the movie Men in Black, it is always safe to push this button.
