@@ -2,6 +2,10 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Configuring Test Kits]] - 11/18/2016
+
+[[Managing Multiple Test Kits]] - 11/18/2016
+
 [[Renaming Toolkit]] - 11/17/2016
 
 [[Adding an Option Tab to the Conformance Test Tool]] - 11/15/2016
