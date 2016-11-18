@@ -4,7 +4,9 @@
 
 [[Installing Toolkit|installing]]
 
-[[Renaming Toolkit]]
+[[Environment]]
+
+[[Test Session]]
 
 [[Conformance Test Tool]]
 
@@ -19,6 +21,8 @@
 [[Support Tools]]
 
 [[Test Organization]]
+
+[[Renaming Toolkit]]
 
 [[Toolkit API|toolkit_api]]
 
