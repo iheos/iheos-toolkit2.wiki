@@ -40,7 +40,18 @@ Within the Test Kit is a directory *tests*.  So a locally defined test named *My
 
     environment/default/testkits/default/MyTest/
 
-Within Toolkit there is always a *default* Environment and a *default* Test Session.  They are created when Toolkit initializes. This combination 
+Within Toolkit there is always a *default* Environment and a *default* Test Session.  They are created when Toolkit initializes.
  
+The only Test Kit has has to exist is the one internal to Toolkit but there can be up to three in the search path as follows. Here the name *current* indicates your current Environment or Test Session.
+
+1. Environment = *current*, Test Session = *current*
+2. Environment = *current*, Test Session = *default*
+3. Internal
+
+The second entry should be thought of a follows.  All users of the *current* Environment get access to this Test Kit.  They can refine their test choices by having a Test Kit local to their Test Session.  
+
+The second entry is used by the automated tooling that will reconfigure a test kit for this Environment as define in [[Configuring Test Kits]].
 
 # How to create a Test Kit 
+
+There are two ways.  Use the automation defined in [[Configuring Test Kits]] which builds a copy of the internal Test Kit reconfigured for the codes defined in the selected Environment or build it yourself using file system tools on your machine.
