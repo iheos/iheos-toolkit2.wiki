@@ -24,6 +24,8 @@
 
 [[Test Organization]]
 
+[[Configuring Test Kits]]
+
 [[Renaming Toolkit]]
 
 [[Toolkit API|toolkit_api]]
