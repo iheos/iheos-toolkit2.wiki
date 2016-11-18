@@ -2,5 +2,5 @@
 
 [[Developer's blog|blog]]
 
-[Release Notes](http://ihexds.nist.gov/XdsDocs/site/releasenotes/index.html)
+[Version 2 Release Notes](http://ihexds.nist.gov/XdsDocs/site/releasenotes/index.html)
 
