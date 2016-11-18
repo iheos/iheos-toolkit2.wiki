@@ -28,6 +28,8 @@
 
 [[Managing Multiple Test Kits]]
 
+[[SAML Validation against Gazelle]]
+
 [[Renaming Toolkit]]
 
 [[Toolkit API|toolkit_api]]
