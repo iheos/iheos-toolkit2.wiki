@@ -26,6 +26,8 @@
 
 [[Configuring Test Kits]]
 
+[[Managing Multiple Test Kits]]
+
 [[Renaming Toolkit]]
 
 [[Toolkit API|toolkit_api]]
