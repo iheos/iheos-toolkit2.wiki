@@ -31,6 +31,8 @@ More specifically the updated Test Kit is found as the default Test Kit in the s
 
 Open the Toolkit Configuration tool
 
-IMAGE
+![Menu Toolkit Configuration](Menu-Toolkit-configuration.png)
 
+At the bottom of the page you will find
  
+![Configure Testkit](Configure-testkit.png)
