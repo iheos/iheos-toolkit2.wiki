@@ -35,4 +35,4 @@ Open the Toolkit Configuration tool
 
 At the bottom of the page you will find
  
-![Configure Testkit](Configure-testkit.png)
+![Configure Testkit](Configure-Testkit.png)
