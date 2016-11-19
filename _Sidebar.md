@@ -1,6 +1,6 @@
 [[Toolkit]]
 
-[[Release Notes]]
+[[Version 4 Release Notes]]
 
 [[Installing Toolkit|installing]]
 
