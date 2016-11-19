@@ -16,8 +16,8 @@ As the first release of the new Conformance Test Tool not everything is in place
 * Registry: Required, Metadata Update option, MPQ option, On-Demand option are ok
 * Repository: Required are ok
 * Initiating Gateway: Required are ok
-** Affinity Domain option are not ready - see SUT Initiated Tests above
-** Responding Gateway - Exposed Registry/Repository are ok
+* Affinity Domain option are not ready - see SUT Initiated Tests above
+* Responding Gateway - Exposed Registry/Repository are ok
 * Responding Gateway - uses external Registry/Repository - not ready
 * Document Recipient tests are ok
 
