@@ -6,7 +6,6 @@ As the first release under the V4 banner we have added a lot of architectural su
 
 ## SUT Initiated Tests
 
-
 A new feature of the Conformance Test Tool is the ability to test transactions where the System Under Test (SUT) initiates the transaction.  This feature is not available in this release of Toolkit. Those transactions will still have to be tested against the Public Registry for a little while longer. The notes below indicate which actors/options this applies to.
 
 
@@ -14,13 +13,13 @@ A new feature of the Conformance Test Tool is the ability to test transactions w
 As the first release of the new Conformance Test Tool not everything is in place yet.  Here is a list of what works in this release and what you must look to older versions of the test tools for support.
 
 
-Registry: Required, Metadata Update option, MPQ option, On-Demand option are ok
-Repository: Required are ok
-Initiating Gateway: Required are ok
-    Affinity Domain option are not ready - see SUT Initiated Tests above
-Responding Gateway - Exposed Registry/Repository are ok
-Responding Gateway - uses external Registry/Repository - not ready
-Document Recipient tests are ok
+* Registry: Required, Metadata Update option, MPQ option, On-Demand option are ok
+* Repository: Required are ok
+* Initiating Gateway: Required are ok
+** Affinity Domain option are not ready - see SUT Initiated Tests above
+** Responding Gateway - Exposed Registry/Repository are ok
+* Responding Gateway - uses external Registry/Repository - not ready
+* Document Recipient tests are ok
 
 
 ## New Features
