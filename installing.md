@@ -32,13 +32,15 @@ If you just installed Tomcat for the first time and are running it on your deskt
 
 assuming the WAR file for toolkit was xdstools2.war when you moved it to Tomcat's webapps directory.
 
-Host name and port may have to be adjusted if you have done something more elaborate.
+Version 4 note: Version 4 is delivered as xdstools4.war so the URL will be
+
+    http://localhost:8080/xdstools4
 
 When toolkit is opened it will complain about not finding the External Cache.  That gets configured next.
 
 ## Configure
 
-At the top of the window is a link labeled Toolkit Configuration.  Open it.  It will challenge you for a password.  It is easy.  At a minimum you need to enter your local value for the path to the External Cache. If you type it wrong the Save button will verify so you will get feedback.
+At the top of the window is a link labeled Toolkit Configuration.  Open it.  It will challenge you for a password.  It is *easy*.  At a minimum you need to enter your local value for the path to the External Cache. If you type it wrong the Save button will verify so you will get feedback.
 
 If the External Cache directory is empty at this point, toolkit will initialize it.
 
