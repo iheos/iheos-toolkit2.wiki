@@ -20,7 +20,7 @@ As the first release of the new Conformance Test Tool not everything is in place
 * Responding Gateway - Exposed Registry/Repository are ok
 * Responding Gateway - uses external Registry/Repository - not ready
 * Document Recipient tests are ok
-* TLS and SAML work in all Utilities and in the Conformance Test Tool.  The negative SAML tests will be released in v4.1.0.
+* TLS and SAML work in all Utilities and in the Conformance Test Tool.  The negative SAML tests will be released for the Initiating Gateway and Responding Gateway in v4.1.0 (in a few days).
 
 
 ## New Features
