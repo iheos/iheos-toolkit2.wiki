@@ -27,3 +27,27 @@ Toolkit has started to initialize and location of the (possibly expanded) WAR fi
     Loading toolkit properties from    /Users/bill/Library/Caches/IntelliJIdea2016.2/gwt/toolkit2.f6be686/xdstools2.a2ef4ffe/run/www/WEB-INF/classes/toolkit.properties
 
 Location of toolkit.properties inside the WAR.
+
+    Installation: External Cache set to /Users/bill/tmp/toolkit2a
+
+The toolkit.properties file has been parsed and the location of the External Cache has been extracted.
+
+    Toolkit running at localhost:8888
+
+Based on the the content of toolkit.properties, this is where Toolkit thinks it is running.  This is critical since this location is built into simulator endpoints when they are created.
+
+    Initializing ADT Listeners...
+    Port range is [5000, 5015]
+
+The ports listed in toolkit.properties that Toolkit is authorized to use to setup listeners for ADT messages.  One port is used for each Registry simulator created.
+
+    Loading runtime for sim...
+
+Multiple lines are generate for each simulator configured.  You may not have any simulators defined so this content may not display.
+
+    Collections found:
+    [TestData, hidden, Ret.b, iig, R.b, ASync, idstool, lifecycle, rec, rig, ODContentBundle, PR.b, ig_ad, reg, Registration, rg_xua, rep, ig, iigtool, ResetPid, reg_isr, ig_xua, rgtool, reg_od, rsnaedgetool, folder, SQ.b, rg, ids, reg_mpq, reg_mu, rigtool]
+    Writing /Users/bill/Library/Caches/IntelliJIdea2016.2/gwt/toolkit2.f6be686/xdstools2.a2ef4ffe/run/www/toolkitx/testkit/collections/TestData.tc
+    Writing /Users/bill/Library/Caches/IntelliJIdea2016.2/gwt/toolkit2.f6be686/xdstools2.a2ef4ffe/run/www/toolkitx/testkit/collections/hidden.tc
+    Writing /Users/bill/Library/Caches/IntelliJIdea2016.2/gwt/toolkit2.f6be686/xdstools2.a2ef4ffe/run/www/toolkitx/testkit/collections/Ret.b.tc
+    Writing /Users/bill/Library/Caches/IntelliJIdea2016.2/gwt/toolkit2.f6be686/xdstools2.a2ef4ffe/run/www/toolkitx/testkit/collections/iig.tc
