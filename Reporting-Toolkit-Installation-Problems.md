@@ -51,3 +51,13 @@ Multiple lines are generate for each simulator configured.  You may not have any
     Writing /Users/bill/Library/Caches/IntelliJIdea2016.2/gwt/toolkit2.f6be686/xdstools2.a2ef4ffe/run/www/toolkitx/testkit/collections/hidden.tc
     Writing /Users/bill/Library/Caches/IntelliJIdea2016.2/gwt/toolkit2.f6be686/xdstools2.a2ef4ffe/run/www/toolkitx/testkit/collections/Ret.b.tc
     Writing /Users/bill/Library/Caches/IntelliJIdea2016.2/gwt/toolkit2.f6be686/xdstools2.a2ef4ffe/run/www/toolkitx/testkit/collections/iig.tc
+
+This is Toolkit indexing the Test Kit(s) so that it can find tests that belong to certain collections.
+
+    Reconfiguring Simulator default__reg_sut
+        ok
+    Reconfiguring Simulator default__rep1
+        Register_endpoint:  - does not validate - Do not understand getProtocol , only http and https accepted
+        Register_TLS_endpoint:  - does not validate - Do not understand getProtocol , only http and https accepted
+
+There is a Reconfiguring... message for each simulator in your EC/simdb directory.  Toolkit is scanning simulators and checking that the endpoints configured in the simulators match the current installation of toolkit (host and port).  If they do not match they are updated.  The errors reported above are caused by the simulator configuration not having values for some endpoints.
