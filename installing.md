@@ -48,6 +48,12 @@ If the Toolkit Properties are not displayed and you get another error dialog box
 
 At a minimum you need to enter your local value for the path to the External Cache. If you type it wrong the Save button will verify so you will get feedback.
 
+**Note to Windows users** - the path to your External Cache is probably something like c:\Toolkit.  Here are variants that we have seen work on Window systems:
+
+    /c:/Toolkit
+    c\:\\Toolkit
+
+
 If the External Cache directory is empty at this point, toolkit will initialize it.
 
 Other things you may want to configure...
