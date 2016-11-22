@@ -40,7 +40,13 @@ When toolkit is opened it will complain about not finding the External Cache.  T
 
 ## Configure
 
-At the top of the window is a link labeled Toolkit Configuration.  Open it.  It will challenge you for a password.  It is *easy*.  At a minimum you need to enter your local value for the path to the External Cache. If you type it wrong the Save button will verify so you will get feedback.
+When Toolkit starts for the first time it is likely that the configured External Cache location will not exist on your machine.  The exact error message will vary since it is coming from your system.  Either way the error will be displayed in a dialog box.  Hit *Ok* to get rid of the error and continue below.
+
+At the top of the window is a link labeled Toolkit Configuration.  Open it.  It will challenge you for a password.  It is *easy*.  
+
+If the Toolkit Properties are not displayed and you get another error dialog box instead then there is a problem you need to report.  See [[Reporting Toolkit Installation Problems]].
+
+At a minimum you need to enter your local value for the path to the External Cache. If you type it wrong the Save button will verify so you will get feedback.
 
 If the External Cache directory is empty at this point, toolkit will initialize it.
 
