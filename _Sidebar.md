@@ -4,6 +4,8 @@
 
 [[Installing Toolkit|installing]]
 
+[[Reporting Toolkit Installation Problems]]
+
 [[Environment]]
 
 [[Test Session]]
