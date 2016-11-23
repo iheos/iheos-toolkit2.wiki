@@ -10,7 +10,7 @@ Now that release v4.0.0 is released we have to manage branches and commits a lit
 
 5. Each bug fix and new feature is recorded in the github tracker.  The commit that fixes it should have its comment start with:
 
-    Fixes #234 - comment
+      Fixes #234 - comment
 
 With this format, git will automatically mark the event as completed when this commit is moved to the master branch. Users actually look through the tracker.  
 
