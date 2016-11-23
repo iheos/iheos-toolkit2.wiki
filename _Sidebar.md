@@ -1,6 +1,6 @@
 [[Toolkit]]
 
-[https://github.com/usnistgov/iheos-toolkit2/releases](Downloads)
+[Downloads](https://github.com/usnistgov/iheos-toolkit2/releases)
 
 [[Version 4 Release Notes]]
 
