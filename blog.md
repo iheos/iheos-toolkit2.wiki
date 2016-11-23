@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Branch and Commit Management]] - 11/23/2016
+
 [[Configuring Test Kits]] - 11/18/2016
 
 [[Managing Multiple Test Kits]] - 11/18/2016
