@@ -8,11 +8,9 @@ Now that release v4.0.0 is released we have to manage branches and commits a lit
 
 4. Do not add new features in bug fix branches.  What is the difference? If you are fixing something that is not right, whether it has been reported or not, it is a bug fix - and...  
 
-5. Each bug fix and new feature is recorded in the github tracker.  The commit that fixes it should have its comment start with:
+5. Each bug fix and new feature is recorded in the github tracker.  The commit that fixes it should have its comment start as shown below. With this format, git will automatically mark the event as completed when this commit is moved to the master branch. Users actually look through the tracker.  
 
       Fixes #234 - comment
-
-With this format, git will automatically mark the event as completed when this commit is moved to the master branch. Users actually look through the tracker.  
 
 6. A new feature branch can include bug fixes if they can wait for the next release. Just make sure to document them properly in the commit message.
 
