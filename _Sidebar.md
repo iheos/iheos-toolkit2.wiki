@@ -1,40 +1,21 @@
 [[Toolkit]]<br />
-[Downloads](https://github.com/usnistgov/iheos-toolkit2/releases)
-
-[[Version 4 Release Notes]]
-
-[[Installing Toolkit|installing]]
-
-[[Reporting Toolkit Installation Problems]]
-
-[[Environment]]
-
-[[Test Session]]
-
-[[Conformance Test Tool]]
-
-[[Test Context Definition]]
-
-[[Launching Conformance Tool from Gazelle]]
-
-[[Configuring Toolkit for Imaging Tests]]
-
-[[Inspector]]
-
-[[External Cache]]
-
-[[Support Tools]]
-
-[[Test Organization]]
-
-[[Configuring Test Kits]]
-
-[[Managing Multiple Test Kits]]
-
-[[SAML Validation against Gazelle]]
-
-[[Renaming Toolkit]]
-
-[[Toolkit API|toolkit_api]]
-
+[Downloads](https://github.com/usnistgov/iheos-toolkit2/releases)<br />
+[[Version 4 Release Notes]]<br />
+[[Installing Toolkit|installing]]<br />
+[[Reporting Toolkit Installation Problems]]<br />
+[[Environment]]<br />
+[[Test Session]]<br />
+[[Conformance Test Tool]]<br />
+[[Test Context Definition]]<br />
+[[Launching Conformance Tool from Gazelle]]<br />
+[[Configuring Toolkit for Imaging Tests]]<br />
+[[Inspector]]<br />
+[[External Cache]]<br />
+[[Support Tools]]<br />
+[[Test Organization]]<br />
+[[Configuring Test Kits]]<br />
+[[Managing Multiple Test Kits]]<br />
+[[SAML Validation against Gazelle]]<br />
+[[Renaming Toolkit]]<br />
+[[Toolkit API|toolkit_api]]<br />
 [[Developer's blog|blog]]
