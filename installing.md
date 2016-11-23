@@ -6,9 +6,11 @@ The downloads are found [here](https://github.com/usnistgov/iheos-toolkit2/relea
 
 ## System set up
 
-You will need Java version 7 or later and Tomcat version 7 or later. 
+You will need Java version 7 or later and Tomcat version 7 or later. Java 8 is preferred. 
 
 **Version 4**: As of Version 4 our development environment is Oracle Java 8 and Tomcat 7.
+
+**Version 4**: If you are testing SAML then Java 8 is required. See [[Issue with Java 7 and Toolkit 4]] for details.
 
 ## Install the WAR
 
