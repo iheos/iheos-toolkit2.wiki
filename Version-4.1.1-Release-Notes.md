@@ -1,4 +1,4 @@
-[#147](../../issues/147)
+[#147](../issues/147)
 
 
 Fix #147 Registry response missing AdhocQueryResponse wrapper when returning error
