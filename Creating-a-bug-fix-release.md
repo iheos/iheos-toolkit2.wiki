@@ -4,7 +4,7 @@ We use two types of branches for development work: bugfix and feature.  Branches
 
 So, how do they differ?
 
-New features are developed in feature branches. To get deployed they must be merged onto develop.  From develop they are merged onto master where all live code lives. Every merge from develop to master, in preparation for a release, causes the second number in the version to advance as in 4.4.5 going to 4.5.0.  Because many new feature could have been merged onto develop this type of release requires a lot of regression testing.
+New features are developed in feature branches. To get deployed they must be merged onto develop.  Develop holds the content for the next feature release and is always left in a running state.  No one cares if your feature branch builds correctly.  Everybody cares that develop builds correctly. From develop they are merged, when a release is being formulated, onto master where all released code lives. Every merge from develop to master, in preparation for a release, causes the second number in the version to advance as in 4.4.5 going to 4.5.0.  Because many new feature could have been merged onto develop this type of release requires a lot of regression testing.
 
 Bug fixes are developed in bugfix branches.  They are very focused fixes to known problems.  Every bug fix is registered in the issue tracker and the release notes for a bugfix release is a list of fixes.  No new features are included. If a fix is not surgical but involves a lot of code then it is best to view it as a feature and do the work on a feature branch and postpone the deployment to the next feature release.
 
@@ -22,19 +22,7 @@ Next, fix the problem. This will result in one or more commits.  On the last com
 
 Now that the bug is fixed and the documentation (including the commit message) is complete you are done.  Tell bill the bugfix branch name and he will include it in the next bugfix release. The release notes will be made up of the commit messages that include Fixed #xxx in their title.  Do not hesitate to make this wordy if it helps your users. When your bugfix branch is merged onto master (by bill) this branch will be deleted. This means that the branch name will go away.  The commits of the branch and the content will remain. It is only the name that disappears.
 
-This needs to be formalized, but for now...
-
-This assumes that master is at 4.1.1 and develop is at 4.2.0-SNAPSHOT.  You need to generate a bug fix release.
-
-You created a new branch off master for the bugfix work. Now that you are happy with the fix, update the version to 4.1.2 (master is at 4.1.1) on your bugfix branch. The version update must be a separate isolated commit. You will see why soon. Merge your bugfix branch back onto master, retest and generate the release. 
-
-Things that should have happen along the way...
-
-When you merged back onto master the bugfix branch should have been deleted. 
-
-All of the commits that were made on the bugfix branch should be cherry picked onto develop. This ensures that the fix is propagated into future releases. EXCEPT that the commit containing the version update is not cherry picked to develop. Develop version is still 4.2.0-SNAPSHOT. We are not changing that.
-
-Retest develop to make sure that the bug fixes work here and that they didn't break anything else on develop. 
+When the bugfix release is being built there are two moves made.  First the bugfix branch is merged back onto master so that the fix is part of the release.  Then all the commits on the bugfix branch are cherry picked (copied) onto master.  This is to propagate the fix to later release.  Once both of these copies are complete bill will delete the bugfix branch.
 
 ## Some details
 
