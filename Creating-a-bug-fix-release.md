@@ -4,9 +4,9 @@ We use two types of branches for development work: bugfix and feature.  Branches
 
 So, how do they differ?
 
-Bug fixes are developed in bugfix branches.  They are very focused fixes to known problems.  Every bug fix is registered in the issue tracker and the release notes for a bugfix release is a list of fixes.  No new features are included. If a fix is not surgical but involves a lot of code then it is best to view it as a feature and do the work on a feature branch and postpone the deployment to the next feature release.
+Bugs are fixed in bugfix branches. Each bug if registered in the feature tracker and gets its own branch for the repair work.  These are very focused fixes to known problems. No new features are included. Never fix two identifiable bugs in a single branch. If a fix is not surgical but involves a lot of code then it is best to view it as a feature and do the work on a feature branch and postpone the deployment to the next feature release.
 
-New features are developed in feature branches. To get deployed they must be merged onto develop.  Develop holds the content for the next feature release and is always left in a running state.  No one cares if your feature branch builds correctly.  Everybody cares that develop builds correctly. From develop they are merged, when a release is being formulated, onto master where all released code lives. Every merge from develop to master, in preparation for a release, causes the second number in the version to advance as in 4.4.5 going to 4.5.0.  Because many new feature could have been merged onto develop this type of release requires a lot of regression testing.
+New development work is done in feature branches. To get deployed they must be merged onto develop.  Develop holds the content for the next feature release and is always left in a running state.  No one cares if your feature branch builds correctly.  Everybody cares that develop builds correctly. From develop they are merged, when a release is being formulated, onto master where all released code lives. Every merge from develop to master, in preparation for a release, causes the second number in the version to advance as in 4.4.5 going to 4.5.0.  Because many new feature could have been merged onto develop this type of release requires a lot of regression testing.
 
 ### Creating a bugfix branch
 
