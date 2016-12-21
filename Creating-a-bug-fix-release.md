@@ -1,3 +1,27 @@
+## Bugfix vs feature branch
+
+We use two types of branches for development work: bugfix and feature.  Branches are named for their type as in feature/my-new-work and bugfix/one-last-bug-to-fix.
+
+So, how do they differ?
+
+New features are developed in feature branches. To get deployed they must be merged onto develop.  From develop they are merged onto master where all live code lives. Every merge from develop to master, in preparation for a release, causes the second number in the version to advance as in 4.4.5 going to 4.5.0.  Because many new feature could have been merged onto develop this type of release requires a lot of regression testing.
+
+Bug fixes are developed in bugfix branches.  They are very focused fixes to known problems.  Every bug fix is registered in the issue tracker and the release notes for a bugfix release is a list of fixes.  No new features are included. If a fix is not surgical but involves a lot of code then it is best to view it as a feature and do the work on a feature branch and postpone the deployment to the next feature release.
+
+### Creating a bugfix branch
+
+In Intellij...
+
+Most of the branch management tools are in the lower right corner. Here, select the master branch and in its right click menu choose Checkout. Once checked out use the Update Project button at the top of the screen (VCS with a downward pointing arrow).  This will make sure your local copy of master is up to date with GitHub.  If master is not listed near the top of the list then find origin/master. This will create a local copy.
+
+Once you have a local updated copy of master, click on the bottom right corner branch tool and click on New Branch.  It will prompt you for a name.  The name should start with bugfix/  and then a name for the fix. The only real requirement is that it be unique and you can remember it. The name will live only as long as you are working on the fix.
+
+The branch tool should now display your new branch name.
+
+Next, fix the problem. This will result in one or more commits.  On the last commit, make the commit message start with Fixes #xxx  where xxx is the issue number from the GitHub issue tracker.  This will cause all kinds of magical things to happen. For instance, when this branch is merged back onto master the issue will be automatically closed (the Fixes #xxx is parsed by GitHub).  When this commit message is later copied into the release notes, it will automatically be converted into a link to the issue in the issue tracker.  This makes the issue tracker the best place to put all your documentation about a fix.  The user can navigate there starting from the release notes.
+
+
+
 This needs to be formalized, but for now...
 
 This assumes that master is at 4.1.1 and develop is at 4.2.0-SNAPSHOT.  You need to generate a bug fix release.
