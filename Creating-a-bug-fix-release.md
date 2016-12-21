@@ -20,7 +20,7 @@ The branch tool should now display your new branch name.
 
 Next, fix the problem. This will result in one or more commits.  On the last commit, make the commit message start with Fixes #xxx  where xxx is the issue number from the GitHub issue tracker.  This will cause all kinds of magical things to happen. For instance, when this branch is merged back onto master the issue will be automatically closed (the Fixes #xxx is parsed by GitHub).  When this commit message is later copied into the release notes, it will automatically be converted into a link to the issue in the issue tracker.  This makes the issue tracker the best place to put all your documentation about a fix.  The user can navigate there starting from the release notes.
 
-
+Now that the bug is fixed and the documentation (including the commit message) is complete you are done.  Tell bill the bugfix branch name and he will include it in the next bugfix release. The release notes will be made up of the commit messages that include Fixed #xxx in their title.  Do not hesitate to make this wordy if it helps your users. When your bugfix branch is merged onto master (by bill) this branch will be deleted. This means that the branch name will go away.  The commits of the branch and the content will remain. It is only the name that disappears.
 
 This needs to be formalized, but for now...
 
