@@ -21,7 +21,26 @@ If you have to update your system configuration after the start of Connectathon.
 5. Click the **Reload from Gazelle** button.
 6. Review the log output generated.  If there are errors the fix your configuration in Gazelle and reload again.
 7. If your test partner does not see your updated configuration in his view of toolkit, have him use the **Reload systems from server** button.
-8. Never press the red button.
+8. Never press the _red button_.
 
+Note that both Gazelle and toolkit have their own definition of what goes into a system definition.  Read the next section to see how your Gazelle system configuration will be translated into toolkit.
 
-## What goes into a System Configuration
+## What goes into a System Configuration in toolkit
+
+A Gazelle system definition and a toolkit system definition are different.  A Gazelle system definition at times will generate up to 5 toolkit system definitions.
+
+IHE profiles reuse Transaction definitions.  For example both a Document Repository and a Document Recipient can accept the Provide and Register transaction.  The system manager in toolkit only manages transactions. So if your system (Gazelle) contains both a Document Recipient and a Document Repository then they must be split up into two system definitions for toolkit.  
+
+Gazelle defines the system name for use at Connectathon. When toolkit must split a Gazelle system into multiple toolkit systems it adds a suffix to the name.  Here are the suffixes used:
+
+**- REC** - Document Recipient
+
+**- ROD** - Registry that accepts Register ON Demand transaction
+
+**- IDS** - Imaging Document Source
+
+**- EMBED** - Embedded Repository
+
+**- ODDS** - On Demand Document Source
+
+When configurations are reloaded from Gazelle, choose any of the toolkit configurations that match your Gazelle system name.  The primary toolkit system and all it friends will be updated at the same time.
