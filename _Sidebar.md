@@ -18,5 +18,5 @@
 [[SAML Validation against Gazelle]]<br />
 [[Renaming Toolkit]]<br />
 [[Toolkit API|toolkit_api]]<br />
-[[Updating system configurations at Connectathon]]<br />
+[[Managing system configurations at Connectathon]]<br />
 [[Developer's blog|blog]]
