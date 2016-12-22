@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Updating system configurations at Connectathon]] - 12/22/2016
+
 [[Creating a bug fix release]] - 12/9/2016
 
 [[Branch and Commit Management]] - 11/23/2016
