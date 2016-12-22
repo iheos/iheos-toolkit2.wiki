@@ -45,4 +45,4 @@ Gazelle defines the system name for use at Connectathon. When toolkit must split
 
 The name assigned to your system in Gazelle will be used as a toolkit system name to hold all other configurations.
 
-When configurations are reloaded from Gazelle, choose any of the toolkit configurations that match your Gazelle system name.  The primary toolkit system and all it friends will be updated at the same time.
+When configurations are reloaded from Gazelle, choose any of the toolkit configurations that match your Gazelle system name. The suffix will be ignored. The primary toolkit system (no suffix) and all it friends (with suffix) will be updated at the same time.
