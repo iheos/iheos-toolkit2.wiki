@@ -27,7 +27,7 @@ Note that both Gazelle and toolkit have their own definition of what goes into a
 
 ## What goes into a System Configuration in toolkit
 
-A Gazelle system definition and a toolkit system definition are different.  A Gazelle system definition at times will generate up to 5 toolkit system definitions.
+A Gazelle system definition and a toolkit system definition are different.  A Gazelle system definition at times will generate up to 6 toolkit system definitions.
 
 IHE profiles reuse Transaction definitions.  For example both a Document Repository and a Document Recipient can accept the Provide and Register transaction.  The system manager in toolkit only manages transactions. So if your system (Gazelle) contains both a Document Recipient and a Document Repository then they must be split up into two system definitions for toolkit.  
 
