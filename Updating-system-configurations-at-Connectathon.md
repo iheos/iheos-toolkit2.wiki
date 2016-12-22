@@ -29,7 +29,7 @@ Note that both Gazelle and toolkit have their own definition of what goes into a
 
 A Gazelle system definition and a toolkit system definition are different.  A Gazelle system definition at times will generate up to 6 toolkit system definitions.
 
-IHE profiles reuse Transaction definitions.  For example both a Document Repository and a Document Recipient can accept the Provide and Register transaction.  The system manager in toolkit only manages transactions. So if your system (Gazelle) contains both a Document Recipient and a Document Repository then they must be split up into two system definitions for toolkit.  
+IHE profiles reuse Transaction definitions.  For example both a Document Repository and a Document Recipient can accept the Provide and Register transaction.  The system manager in toolkit only manages transactions. So if your system (Gazelle) contains both a Document Recipient and a Document Repository then they must be split up into two system definitions for toolkit because the Technical Framework does not require they use the same endpoint.
 
 Gazelle defines the system name for use at Connectathon. When toolkit must split a Gazelle system into multiple toolkit systems it adds a suffix to the name.  Here are the suffixes used:
 
