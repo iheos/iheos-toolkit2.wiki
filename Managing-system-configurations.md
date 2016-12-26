@@ -46,3 +46,15 @@ Gazelle defines the system name for use at Connectathon. When toolkit must split
 The name assigned to your system in Gazelle will be used as a toolkit system name to hold all other configurations.
 
 When configurations are reloaded from Gazelle, choose any of the toolkit configurations that match your Gazelle system name. The suffix will be ignored. The primary toolkit system (no suffix) and all it friends (with suffix) will be updated at the same time.
+
+##Configuring for use with Gazelle
+
+To *connect* toolkit to Gazelle, go to the *Toolkit configuration* page and edit the *Gazelle URL* parameter as
+
+     https://gazelle.ihe.net/EU-CAT/systemConfigurations.seam?testingSessionId=35
+
+Where 35 is the event ID assigned by Gazelle.
+
+## Gazelle configurations in toolkit
+
+System configurations are stored in the External Cache in the *actors* directory. Before loading up Gazelle configurations it would be good to know what local configurations exist so can avoid deleting them later when the Gazelle configurations are no longer needed. Where as Gazelle manages system configurations for each test session, toolkit does not.  There is one set of system configurations.
