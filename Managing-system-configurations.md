@@ -58,3 +58,25 @@ Where 35 is the event ID assigned by Gazelle.
 ## Gazelle configurations in toolkit
 
 System configurations are stored in the External Cache in the *actors* directory. Before loading up Gazelle configurations it would be good to know what local configurations exist so can avoid deleting them later when the Gazelle configurations are no longer needed. Where as Gazelle manages system configurations for each test session, toolkit does not.  There is one set of system configurations.
+
+### File names used
+
+Several special files are generated (actually downloaded from Gazelle):
+
+**AllOids.csv** - list of all OIDS defined for this test session<br />
+**V2Resp.csv** - HL7 V2 configurations (contains info about XDS Patient Identity Feed)<br />
+**Configs.csv** - all system configurations.  This is only used to get the list of all known systems. The actual source of system configurations is the individual system files discussed below.
+
+These files are downloaded once and can only be updated by deleting the local file.
+
+Next are the per-system files, labeled *SYSTEMNAME*.csv where *SYSTEMNAME* is the system name assigned by Gazelle.
+
+### Initializing
+
+On the Toolkit configuration tool, below the properties editor, is a button to download all configurations.  When this finishes, a status page will be displayed.  It has very little content.  While this download will grab everything it is mostly useful as a way to initialize toolkit from Gazelle.  All finer operations are done on the System configuration tool.
+
+### System configuration tool
+
+Here is listed all known system for this test session.  The *Update from Gazelle* button is the more useful.  Given a selected system, pressing it will update the configuration from Gazelle and display, in a separate tab, the detailed analysis of the conversion of Gazelle systems to toolkit systems.  As discussed above this is not one-to-one.  Note that with one Gazelle system translating to multiple toolkit systems, selecting any related system and requesting update will all the related toolkit systems from the appropriate Gazelle system.
+
+
