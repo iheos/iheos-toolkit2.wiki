@@ -18,6 +18,11 @@ The second step is to configure your tomcat server to enable both HTTPS and use 
 
 **Define a Java (JSSE) connector:**
 
+    <!-- Enable port redirect from 8080 to 8443 -->
+    <Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8443" />
+
     <!-- Define a SSL/TLS HTTP/1.1 Connector on port 8443
          This connector uses the NIO implementation that requires the JSSE
          style configuration. When using the APR/native implementation, the
@@ -26,6 +31,7 @@ The second step is to configure your tomcat server to enable both HTTPS and use 
     <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
                maxThreads="150" SSLEnabled="true" scheme="https" secure="true"
                clientAuth="false" sslProtocol="TLS" keystoreFile="path/to/your/keystore" keystorePass="changeit"/>
+
 
 Be careful to change the value of keystoreFile and keystorePass attributes accordingly to your configuration.
 
