@@ -1,3 +1,5 @@
+# Configure Application and Tomcat for an HTTPS connection
+
 There is two step in implementing a secured https connection for the application with tomcat, using SSL.
 
 First of all, you need a certificate. The best would be to get a signed certificate from a valid CA (Certificate Authorities) or you can create a self-signed certificate, which are not suited for production purpose.
@@ -77,4 +79,5 @@ For more informations on any of these steps (for example, on how to import a cer
 ### References:
 
 How to configure SSL connector in Tomcat: http://tomcat.apache.org/tomcat-6.0-doc/ssl-howto.html#Configuration
+
 Specifying security constraints in J2EE application: https://docs.oracle.com/cd/E19798-01/821-1841/bncbk/index.html
