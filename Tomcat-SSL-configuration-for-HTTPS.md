@@ -75,6 +75,10 @@ Finally, the last step is to configure the security constraints for the applicat
 
 For more informations on any of these steps (for example, on how to import a certificate from a CA) please check the references.
 
+### Important note:
+
+As long as the security constraints are present in the web.xml, the SuperDevMode does not work (in IntelliJ) and this is a normal behavior. Https is just not supported by the GWT SuperDevMode. There is however a solution that's supposed to work with the regular GWT DevMode. The only solutions for us are to also build the war, to comment out the security-constraint all the time except for deployment, or to change the CONFIDENTIAL transport-guarantee to NONE when we don't intend to deploy to production. Another possible solution might be to create another module that would be using xdstools2 module and adding the security constraints in that module instead of xdstools2.
+
 
 ### References:
 
