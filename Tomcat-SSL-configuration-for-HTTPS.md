@@ -1,4 +1,4 @@
-# Configure Application and Tomcat for an HTTPS connection
+## Configure Application and Tomcat for an HTTPS connection
 
 There is two step in implementing a secured https connection for the application with tomcat, using SSL.
 
