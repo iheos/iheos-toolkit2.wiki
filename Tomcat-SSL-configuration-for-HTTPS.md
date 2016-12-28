@@ -11,6 +11,7 @@ $JAVA_HOME/bin/keytool -genkey -alias tomcat -keyalg RSA
   -keystore /path/to/my/keystore		
 `
 
+
 The second step is to configure your tomcat server to enable both HTTPS and use the certificate mentioned previously. First, uncomment the "SSL HTTP/1.1 Connector" entry in $CATALINA_BASE/conf/server.xml and modify as follow.
 
 **Define a Java (JSSE) connector:**
@@ -22,11 +23,12 @@ The second step is to configure your tomcat server to enable both HTTPS and use 
          documentation -->
     <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
                maxThreads="150" SSLEnabled="true" scheme="https" secure="true"
-               clientAuth="false" sslProtocol="TLS" keystoreFile="conf/keystore" keystorePass="changeit"/>
+               clientAuth="false" sslProtocol="TLS" keystoreFile="path/to/your/keystore" keystorePass="changeit"/>
 
 Be careful to change the value of keystoreFile and keystorePass attributes accordingly to your configuration.
 
-In our case, don't forget to add another connector to handle TLS for the toolkit. As follows for example:
+
+In our case, don't forget to also add another connector to handle TLS for the toolkit. As follows for example:
 
     <Connector port="9443"
            maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
@@ -34,10 +36,13 @@ In our case, don't forget to add another connector to handle TLS for the toolkit
            acceptCount="100" debug="0" scheme="https" secure="true"
            clientAuth="true" sslProtocol="TLS" SSLEnabled="true"
            ciphers="TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA"
-       keystoreFile="/Users/onh2/external_cache/environment/default/keystore/keystore"
+       keystoreFile="/path/to/your/keystore/keystore"
            keystorePass="changeit" 
-       truststoreFile="/Users/onh2/external_cache/environment/default/keystore/keystore"
+       truststoreFile="/path/to/your/keystore/keystore"
            truststorePass="changeit" />
+
+Note that the certificates (keystore) for these two connectors can be but are not necessarily the same.
+
 
 Finally, the last step is to configure the security constraints for the application (toolkit) in the web.xml file to create an auto-redirect from http to https.
 
@@ -65,3 +70,11 @@ Finally, the last step is to configure the security constraints for the applicat
             <transport-guarantee>NONE</transport-guarantee>
         </user-data-constraint>
     </security-constraint>
+
+For more informations on any of these steps (for example, on how to import a certificate from a CA) please check the references.
+
+
+### References:
+
+How to configure SSL connector in Tomcat: http://tomcat.apache.org/tomcat-6.0-doc/ssl-howto.html#Configuration
+Specifying security constraints in J2EE application: https://docs.oracle.com/cd/E19798-01/821-1841/bncbk/index.html
