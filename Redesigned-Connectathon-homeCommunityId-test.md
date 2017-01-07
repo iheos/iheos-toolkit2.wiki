@@ -18,19 +18,23 @@ You will test against two specific endpoints. You can use either TLS or non-TLS 
 
 Stored Query endpoints
 
-    http://xdstoolkit:9080/sim/cat__ig/ig/igq
-    https://xdstoolkit:9085/sim/cat__ig/ig/igq
+    http://xdstoolkit:9080/toolkit/sim/cat__ig/ig/igq
+    https://xdstoolkit:9085/toolkit/sim/cat__ig/ig/igq
 
 Retrieve Document Set endpoints
 
-    http://xdstoolkit:9080/sim/cat__ig/ig/igr
-    https://xdstoolkit:9085/sim/cat__ig/ig/igr
+    http://xdstoolkit:9080/toolkit/sim/cat__ig/ig/igr
+    https://xdstoolkit:9085/toolkit/sim/cat__ig/ig/igr
 
 Test with this patient ID:   
 
     P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
 
-Test participants:  After executing the test, use the Simulator Logs tool ( http://nist1:9080/ ) to find your queries (either FindDocuments for ObjectRef or FindDocumets followed by GetDocuments for LeafClass) and your Retrieve.  Once you select your message from the Messasge list, the permanent URL for this log will be displayed at the top of the tool.  
+Test participants:  After executing the test, use the Simulator Logs tool:
+
+    http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all  
+
+to find your queries (either FindDocuments for ObjectRef or FindDocumets followed by GetDocuments for LeafClass) and your Retrieve.  Once you select your message from the Messasge list, the permanent URL for this log will be displayed at the top of the tool.  
 
 Copy this URL into the Gazelle chat window for this test so the monitor can recall your log entry for review.
 
