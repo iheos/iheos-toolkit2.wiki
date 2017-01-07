@@ -16,15 +16,15 @@ If the query returned homeCommunityId in metadata then the Retrieve Document Set
 
 You will test against two specific endpoints. You can use either TLS or non-TLS for this test. These two endpoints represent an Initiating Gateway simulator running the the NIST XDS Toolkit.  
 
-Stored Query
+Stored Query endpoints
 
-    http://nist1:9080/tf6/services/xcaregistry
-    https://nist1:9085/tf6/services/xcaregistry
+    http://xdstoolkit:8080/sim/cat__ig/ig/igq
+    https://xdstoolkit:8085/sim/cat__ig/ig/igq
 
-Retrieve Document Set
+Retrieve Document Set endpoints
 
-    http://nist1:9080/tf6/services/xcarepository
-    https://nist1:9085/tf6/services/xcarepository
+    http://xdstoolkit:8080/sim/cat__ig/ig/igr
+    https://xdstoolkit:8085/sim/cat__ig/ig/igr
 
 Test with this patient ID:   
 
