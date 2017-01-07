@@ -18,12 +18,15 @@ You will test against two specific endpoints. You can use either TLS or non-TLS 
 
 Stored Query
 
-http://nist1:9080/tf6/services/xcaregistry
-https://nist1:9085/tf6/services/xcaregistry
-Retrieve Document Set
-http://nist1:9080/tf6/services/xcarepository
-https://nist1:9085/tf6/services/xcarepository
-Test with this patient ID: NA and EU 2016 Connectathons:  
+    http://nist1:9080/tf6/services/xcaregistry
+    https://nist1:9085/tf6/services/xcaregistry
 
-Patient ID:  P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
+Retrieve Document Set
+
+    http://nist1:9080/tf6/services/xcarepository
+    https://nist1:9085/tf6/services/xcarepository
+
+Test with this patient ID:   
+
+    P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
 
