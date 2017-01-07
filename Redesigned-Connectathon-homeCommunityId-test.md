@@ -34,7 +34,9 @@ Test participants:  After executing the test, use the Simulator Logs tool for th
 
     http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all  
 
-to find your queries (either FindDocuments for ObjectRef or FindDocumets followed by GetDocuments for LeafClass) and your Retrieve.  Once you select your message from the Messasge list, the permanent URL for this log will be displayed at the top of the tool.  
+to find your queries (either FindDocuments for ObjectRef or FindDocumets followed by GetDocuments for LeafClass) and your Retrieve.  Once you select your message from the Messasge list, the permanent URL for this log will be displayed at the top of the tool. 
+
+You can use the message filter to help find your messages. Enter your Document Consumer IP address into the box and hit _Filter_. 
 
 Copy this URL into the Gazelle chat window for this test so the monitor can recall your log entry for review.
 
