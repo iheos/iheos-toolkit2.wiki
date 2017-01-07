@@ -30,7 +30,7 @@ Test with this patient ID:
 
     P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
 
-Test participants:  After executing the test, use the Simulator Logs tool:
+Test participants:  After executing the test, use the [Simulator Logs tool](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all) for the Initiating Gateway simulator:
 
     http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all  
 
