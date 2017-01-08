@@ -2,7 +2,7 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
-[[Redesigned Connectathon homeCommunityId test]] - 1/7/2017
+[[Connectathon homeCommunityId test]] - 1/7/2017
 
 [[Tomcat SSL configuration for HTTPS]] - 12/28/2016
 
