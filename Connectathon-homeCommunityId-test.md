@@ -35,6 +35,11 @@ You must execute one of the two options below.
 
 ### Option 2 - FindDocuments returning LeafClass
 
+1. Send FindDocuments Stored Query for LeafClass to the Stored Query endpoint below. The ExtrinsicObject returned will include the home attribute.
+2. Send Retrieve request including the home attribute in the request.
+3. Find your FindDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool.
+4. Copy the URL for the FindDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve).
+
 Stored Query endpoints
 
     http://xdstoolkit:9080/toolkit/sim/cat__ig/ig/igq
