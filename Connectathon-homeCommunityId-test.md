@@ -2,9 +2,9 @@ This test has been redesigned to use the XDS Toolkit instead of the Public Regis
 
 ## Background
 
-This is a no-peer test to run once against the NIST XDS Toolkit.
+This is a no-peer test to run once against the XDS Toolkit.
 
-This test applies to both Document Consumer actors in the XDS.b profile and to Imaging Document Consumer actors in the XCA-I profile.  Either your XDS.b Consumer OR XCA-I Img Doc Consumer runs this test against the NIST XDS Toolkit.
+This test applies to both Document Consumer actors in the XDS.b profile and to Imaging Document Consumer actors in the XCA-I profile.  Either your XDS.b Consumer OR XCA-I Img Doc Consumer runs this test against the XDS Toolkit.
 
 The generic term "Doc Consumer" is used below to apply to both actors.
 
@@ -16,17 +16,17 @@ Primary queries (that have Patient ID as a parameter such as FindDocuments) do n
 
 ### Retrieve 
 
-If the query returned homeCommunityId in metadata then the Retrieve Document Set transaction must be issued to the Initiating (Imaging) Gateway for routing to the appropriate community. This is confusing in a Connectathon environment since the target Repository is directly available. The target community behind the Responding Gateway may be an XDS Affinity Domain or not.
+If the query returned homeCommunityId in the ExtrinsicObject then the Retrieve Document Set transaction must be issued to the Initiating (Imaging) Gateway for routing to the appropriate community. This is confusing in a Connectathon environment since the target Repository is directly available. The target community behind the Responding Gateway may be an XDS Affinity Domain or not.
 
 ## Instructions
 
-You will test against two specific endpoints listed below. You can use either TLS or non-TLS for this test. These two endpoints represent an Initiating Gateway simulator running the the NIST XDS Toolkit.
+You will test against two specific endpoints listed below - one for query and one for retrieve. You can use either TLS or non-TLS for this test. These two endpoints point to an Initiating Gateway simulator running in the XDS Toolkit.
 
 You must execute one of the two options below.
 
 ### Option 1 - FindDocuments returning ObjectRef
 
-1. Send FindDocuments Stored Query for ObjectRef to the Stored Query endpoint below. The ObjectRef will include the home attribute.
+1. Send FindDocuments Stored Query for ObjectRef to the Stored Query endpoint below using the Patient Id listed below. The ObjectRef will include the home attribute.
 2. Send GetDocuments Stored Query for one of the returned ObjectRefs and include the home attribute (homeCommunityId) in the query.
 3. Send Retrieve request including the home attribute in the request.
 4. Find your GetDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool.
@@ -35,7 +35,7 @@ You must execute one of the two options below.
 
 ### Option 2 - FindDocuments returning LeafClass
 
-1. Send FindDocuments Stored Query for LeafClass to the Stored Query endpoint below. The ExtrinsicObject returned will include the home attribute.
+1. Send FindDocuments Stored Query for LeafClass to the Stored Query endpoint below using the Patient Id listed below. The ExtrinsicObject returned will include the home attribute.
 2. Send Retrieve request including the home attribute in the request.
 3. Find your FindDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool.
 4. Copy the URL for the FindDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve).
@@ -55,14 +55,4 @@ Retrieve Document Set endpoints
 Test with this patient ID:   
 
     P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
-
-Test participants:  After executing the test, use the Simulator Logs tool for the Initiating Gateway simulator [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all) :
-
-    http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all  
-
-to find your queries (either FindDocuments for ObjectRef or FindDocumets followed by GetDocuments for LeafClass) and your Retrieve.  Once you select your message from the Messasge list, the permanent URL for this log will be displayed at the top of the tool. 
-
-You can use the message filter to help find your messages. Enter your Document Consumer IP address into the box and hit _Filter_. 
-
-Copy this URL into the Gazelle chat window for this test so the monitor can recall your log entry for review.
 
