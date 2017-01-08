@@ -40,6 +40,8 @@ You must execute one of the two options below.
 3. Find your FindDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool.
 4. Copy the URL for the FindDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve).
 
+## Endpoints
+
 Stored Query endpoints
 
     http://xdstoolkit:9080/toolkit/sim/cat__ig/ig/igq
