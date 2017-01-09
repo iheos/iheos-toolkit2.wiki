@@ -23,28 +23,27 @@ How to validate On Demand tests in Connectation
 3) Retrieve 
 	What to look for in the retrieve request:
 	a) Request example:
+`
+	<?xml version="1.0" encoding="UTF-8"?>
+	<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope">
+	   <soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
+    	  <wsa:To soapenv:mustUnderstand="true">http://localhost:8888/xdstools2-4.2.0-SNAPSHOT/sim/default__od/odds/ret</wsa:To>
+    	  <wsa:MessageID soapenv:mustUnderstand="true">urn:uuid:20E56F699E99412B881483996045727</wsa:MessageID>
+    	  <wsa:Action soapenv:mustUnderstand="true">urn:ihe:iti:2007:RetrieveDocumentSet</wsa:Action>
+   	</soapenv:Header>
+   	<soapenv:Body>
+   	   <RetrieveDocumentSetRequest xmlns="urn:ihe:iti:xds-b:2007" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ihe:iti:xds-b:2007 file:/Users/bill/ihe/Frameworks/ITI-4/XDS.b/schema/IHE/XDS.b_DocumentRepository.xsd">
+   	      <DocumentRequest>
+   	         <RepositoryUniqueId>1.1.4567248.1.1</RepositoryUniqueId>
+   	         <DocumentUniqueId>1.42.20170106160444.2</DocumentUniqueId>
+   	      </DocumentRequest>
+   	   </RetrieveDocumentSetRequest>
+   	</soapenv:Body>
+	</soapenv:Envelope>
+`
 
-<?xml version="1.0" encoding="UTF-8"?>
-<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope">
-   <soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
-      <wsa:To soapenv:mustUnderstand="true">http://localhost:8888/xdstools2-4.2.0-SNAPSHOT/sim/default__od/odds/ret</wsa:To>
-      <wsa:MessageID soapenv:mustUnderstand="true">urn:uuid:20E56F699E99412B881483996045727</wsa:MessageID>
-      <wsa:Action soapenv:mustUnderstand="true">urn:ihe:iti:2007:RetrieveDocumentSet</wsa:Action>
-   </soapenv:Header>
-   <soapenv:Body>
-      <RetrieveDocumentSetRequest xmlns="urn:ihe:iti:xds-b:2007" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ihe:iti:xds-b:2007 file:/Users/bill/ihe/Frameworks/ITI-4/XDS.b/schema/IHE/XDS.b_DocumentRepository.xsd">
-         <DocumentRequest>
-            <RepositoryUniqueId>1.1.4567248.1.1</RepositoryUniqueId>
-            <DocumentUniqueId>1.42.20170106160444.2</DocumentUniqueId>
-         </DocumentRequest>
-      </RetrieveDocumentSetRequest>
-   </soapenv:Body>
-</soapenv:Envelope>
-
-
-What to look for in the retrieve request:
+What to look for in the retrieve response:
 	b) Response example: (non-persistence)
-	
 `
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://www.w3.org/2003/05/soap-envelope">
