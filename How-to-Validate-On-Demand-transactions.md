@@ -1,4 +1,4 @@
-How to validate On Demand tests in Connectation
+How to validate On Demand tests in Connectathon
 
 1) Register request for an On-Demand Document Entry
 
