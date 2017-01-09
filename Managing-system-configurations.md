@@ -79,4 +79,20 @@ On the Toolkit configuration tool, below the properties editor, is a button to d
 
 Here is listed all known system for this test session.  The *Update from Gazelle* button is the more useful.  Given a selected system, pressing it will update the configuration from Gazelle and display, in a separate tab, the detailed analysis of the conversion of Gazelle systems to toolkit systems.  As discussed above this is not one-to-one.  Note that with one Gazelle system translating to multiple toolkit systems, selecting any related system and requesting update will all the related toolkit systems from the appropriate Gazelle system.
 
+## When things go wrong
+
+The files described below are all in the actors directory within the External Cache.
+
+If the pull from Gazelle stops working consider the following:
+
+1. Is the Gazelle Config URL in toolkit properties (Toolkit configuration tool) correct?
+2. There are three system wide CSV files that are downloaded first.  If one of these is damaged then everything stops working.  These are AllOids.csv, Config.csv, and V2Resp.csv.  If one of these  is damaged then you need to restart the process (see below).
+3. You will a log of CSV and log.txt files.  There will be a CSV file for every system defined in Gazelle.  There will be a log.txt file for every CSV file that contains configurations that Toolkit can use.
+4. Toolkit generates the file GazelleSts.xml on startup if it does not already exist.
+
+### To restart the process
+
+1. Assuming you have no local configurations (no system configurations generated locally) then delete the contents of the actors directory and restart the download with the _Load all Gazelle configs_ button.
+2. If you do have locally defined systems, do not delete them (unless you want to).
+3. If you delete GazelleSts.xml then restart toolkit from the Tomcat console or restart Tomcat.  On startup its absence will be noticed and the file recreated with the default settings.
 
