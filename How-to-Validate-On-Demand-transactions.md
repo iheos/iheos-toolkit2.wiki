@@ -23,7 +23,7 @@ How to validate On Demand tests in Connectation
 3) Retrieve 
 	What to look for in the retrieve request:
 	a) Request example:
-`
+
 <?xml version="1.0" encoding="UTF-8"?>
 <soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope">
    <soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
@@ -40,7 +40,7 @@ How to validate On Demand tests in Connectation
       </RetrieveDocumentSetRequest>
    </soapenv:Body>
 </soapenv:Envelope>
-`
+
 
 What to look for in the retrieve request:
 	b) Response example: (non-persistence)
