@@ -2,7 +2,7 @@ How to validate On Demand tests in Connectation
 
 1) Register request for an On-Demand Document Entry
 
-	What to look for in the reqister request:
+	What to look for in a reqister request:
 
  	a) `creationTime` – Not Applicable; shall not be specified in a Register On-Demand Document Entry Request
 
