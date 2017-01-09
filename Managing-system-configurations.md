@@ -81,18 +81,20 @@ Here is listed all known system for this test session.  The *Update from Gazelle
 
 ## When things go wrong
 
-The files described below are all in the actors directory within the External Cache.
+The files described below are all in the actors directory within the _External Cache_.
 
 If the pull from Gazelle stops working consider the following:
 
-1. Is the Gazelle Config URL in toolkit properties (Toolkit configuration tool) correct?
+1. Is the _Gazelle Config URL_ in toolkit properties (Toolkit configuration tool) correct?
 2. There are three system wide CSV files that are downloaded first.  If one of these is damaged then everything stops working.  These are AllOids.csv, Config.csv, and V2Resp.csv.  If one of these  is damaged then you need to restart the process (see below).
-3. You will a log of CSV and log.txt files.  There will be a CSV file for every system defined in Gazelle.  There will be a log.txt file for every CSV file that contains configurations that Toolkit can use.
-4. Toolkit generates the file GazelleSts.xml on startup if it does not already exist.
+3. You will see a lot ot CSV and log.txt files.  There will be a CSV file for every system defined in Gazelle.  There will be a log.txt file for every CSV file that contains configurations that Toolkit can use.
+4. The log page that toolkit displays when the download is run shows the contents of one or more of the log.txt files.
+5. Toolkit generates the file GazelleSts.xml on startup if it does not already exist.
 
 ### To restart the process
 
 1. Assuming you have no local configurations (no system configurations generated locally) then delete the contents of the actors directory and restart the download with the _Load all Gazelle configs_ button.
 2. If you do have locally defined systems, do not delete them (unless you want to).
 3. If you delete GazelleSts.xml then restart toolkit from the Tomcat console or restart Tomcat.  On startup its absence will be noticed and the file recreated with the default settings.
+4. If you change a configuration in Gazelle you can reload just that system by going to the _System Configurations_ tool, selecting that system, and pressing the _Reload from Gazelle_ button found in that tool.
 
