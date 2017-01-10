@@ -52,6 +52,8 @@ Retrieve Document Set endpoints
     http://xdstoolkit:9080/toolkit/sim/cat__ig/ig/igr
     https://xdstoolkit:9085/toolkit/sim/cat__ig/ig/igr
 
+**These endpoints are loaded into Toolkit with the system name NIST HCI.**
+
 Test with this patient ID:   
 
     P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
