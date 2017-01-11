@@ -8,7 +8,7 @@ The procedure for running of these two test suites is identical. All of the work
 
 Within XDS Toolkit launch the Conformance Tests tool...
 
-**Choose a Test Session and select your Registry
+## Choose a Test Session and select your Registry
 
 1. In the upper right corner is a light blue box labeled _Test Context_.   Click to open.
 2. In the top section you can choose a Test Session.  Create/choose a Test Session named for your company. This will be your private work area.
@@ -16,7 +16,7 @@ Within XDS Toolkit launch the Conformance Tests tool...
 5. Press _Assign System for Test Session_ to confirm your settings.
 6. Press the big X in the upper left corner to exit back to the Conformance Test tool.
 
-**Initialize the test environment
+## Initialize the test environment
 
 1. Select the _Document Registry_ actor tab.
 2. Select the _CAT Folder_ or _CAT Lifecycle_ option tab.
