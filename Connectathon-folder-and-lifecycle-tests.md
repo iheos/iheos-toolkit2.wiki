@@ -28,3 +28,15 @@ Within XDS Toolkit launch the Conformance Tests tool...
 
 1. You can run then all together by pressing the arrow in a circle icon in the bar labeled _Document Registry - CAT Folder Tests_ or by using the run button on each individual test.
 2. The color coding of the test bars indicates test status: white for not run, green for success, and red for error.
+
+### Logging your results in Gazelle
+
+1. Looking back to the start of the procedure when you created your _Test Context_, you declared a _Test Session_ name using your company name. Log this name in the Gazelle chat window:
+    Test Context - Your Test Context Name
+2. DO NOT DELETE YOUR TEST RESULTS. The monitor that signs off on this test will review your results in the tool.
+
+## Monitors - how to grade this test
+
+1. Launch the Conformance Tests tool 
+2. Find the _Test Session_ name in the Gazelle chat.
+3. 
