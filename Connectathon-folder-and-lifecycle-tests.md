@@ -39,6 +39,13 @@ Within XDS Toolkit launch the Conformance Tests tool...
 
 ## Monitors - how to grade this test
 
-1. Launch the Conformance Tests tool 
-2. Find the _Test Session_ name in the Gazelle chat.
-3. 
+1. Find the _Test Session_ name in the Gazelle chat.
+2. Launch the Conformance Tests tool 
+3. Open the _Test Context_ box in the upper right corner of the tool.
+4. Select the _Test Session_ you found in chat.
+5. Verify that the _System under test for this Test Session_ (bottom of the box) references the vendor's system.  If not discuss this with the vendor.
+6. Click the big X in the upper left corner to close.
+7. The vendor's results should load automatically.  
+8. Find the test bar labeled: _Document Registry - CAT Folder Tests_
+9. If the bar is green then the test is passed.
+
