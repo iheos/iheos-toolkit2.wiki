@@ -32,7 +32,9 @@ Within XDS Toolkit launch the Conformance Tests tool...
 ### Logging your results in Gazelle
 
 1. Looking back to the start of the procedure when you created your _Test Context_, you declared a _Test Session_ name using your company name. Log this name in the Gazelle chat window:
+
     Test Context - Your Test Context Name
+
 2. DO NOT DELETE YOUR TEST RESULTS. The monitor that signs off on this test will review your results in the tool.
 
 ## Monitors - how to grade this test
