@@ -49,3 +49,6 @@ Within XDS Toolkit launch the Conformance Tests tool...
 8. Find the test bar labeled: _Document Registry - CAT Folder Tests_
 9. If the bar is green then the test is passed.
 
+## And for the Lifecycle tests...
+
+The procedure is identical, just select the _CAT Lifecycle_ option at the top instead of _CAT Folder_.
