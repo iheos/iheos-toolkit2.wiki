@@ -26,3 +26,5 @@ Simulator event example:
         response_hdr.txt
 
 Most of the filenames are obvious.  ip.txt is the IP address of the client that sent the message to the simulator. log.txt is the message validator output.
+
+According to the HTTP standard the body of an HTTP message is a byte stream and the message header has to be decoded to know its encoding. The file request_body.bin contains the raw byte stream.  For convenience it is also save with the default utf-8 encoding as request_body.txt. HTTP header are required to be plain ASCII.  
