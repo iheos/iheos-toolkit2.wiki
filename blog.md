@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Event archiving]] - 1/13/2017
+
 [[Connectathon folder and lifecycle tests]] - 1/11/2017
 
 [[Connectathon homeCommunityId test]] - 1/7/2017
