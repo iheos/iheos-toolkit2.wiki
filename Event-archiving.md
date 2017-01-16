@@ -1,4 +1,4 @@
-It is possible to archive all events through toolkit.
+It is possible to archive all events/transactions through toolkit.
 
 Archiving is enabled through the _Toolkit configuration_ page (toolkit.properties). A value of true enables archiving.
 
