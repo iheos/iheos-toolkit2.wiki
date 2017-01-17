@@ -1,0 +1,46 @@
+## Background
+This page describes IHE conformance tests for the Initiating Imaging Gateway actor in the XCA-I Integration Profile.
+
+## Test Overview
+There are several classes of tests, and these are described below.
+
+### Single Responding Gateway, Simple Success
+These are tests where the Initiating Imaging Gateway is retrieving images from a single Responding Imaging Gateway.
+
+### Single Responding Gateway, Complex Results
+In these tests with a single Responding Imaging Gateway, the retrieve parameters are varied to make sure that the Initiating Imaging Gateway processes those parameters correctly. Some tests are success cases. Other tests exercise error cases.
+
+### Multiple Responding Gateways
+There are tests where the Initiating Imaging Gateway needs to distribute a single request to multiple Responding Imaging Gateways, consolidate the results, and return those results to the requesting simulator. These tests include both success and error cases.
+
+## Instructions
+
+### Before Test Execution
+1. Access the XDSToolkit server that is designated for testing imaging actors.
+
+    + For Connectathons, use http://xdsi-testing/xdstools4-connectathon
+
+    + For other testing, contact the testing manager for the proper URL
+
+1. Define your Initiating Imaging Gateway as a system in the test software.
+1. Define a test session for your system. Follow the naming convention: **organization**-iig where **organization** is a short name. Do not use any spaces in the test session.
+1. Select the Conformance Tests link in the toolkit.
+1. In the selection widget at the top right part of the Conformance Test pane, make sure you select the proper test session and your system as the system under test.
+1. Select the Initiating Imaging Gateway tab in the Conformance Test pane.
+1. If not already done, activate the button to create the simulator environment for your system. Simulator names and URLs are tied to your session name (hence, the naming convention above).
+1. Configure your Initiating Imaging Gateway to use the simulators that are defined.
+1. Configure your system to use the homeCommunityId that is listed in the Initiating Imaging Gateway tab of the Conformance Test pane. You cannot define your own value.
+
+You are now ready to run the test cases.
+
+### Test Execution
+We recommend that you run the _Single Image, Single Gateway_ test as the first step. That will ensure that you are using the proper endpoint and that the test system is operating properly.
+
+Once you have successfully completed the _Single Image, Single Gateway_ test, you can run the remaining tests individually or you can run all of the tests as a batch.
+
+Each time you run a test, the test software does remove the prior result and sends a new request to your Initiating Imaging Gateway. Running test A should not disturb the results from test B.
+
+## Endpoints
+
+The endpoints of the simulator actors are tied to the session name you defined. When you create the test environment in the Conformance Test pane, it will tell you the URLs of the simulated actors.
+
