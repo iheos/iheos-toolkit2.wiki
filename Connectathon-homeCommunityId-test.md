@@ -30,7 +30,9 @@ You must execute one of the two options below.
 2. Send GetDocuments Stored Query for one of the returned ObjectRefs and include the home attribute (homeCommunityId) in the query.
 3. Send Retrieve request including the home attribute in the request.
 4. Find your GetDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool.
-5. Copy the URL for the GetDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve).
+5. Copy the URL for the GetDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve):
+
+    Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
 
 
 ### Option 2 - FindDocuments returning LeafClass
@@ -38,7 +40,10 @@ You must execute one of the two options below.
 1. Send FindDocuments Stored Query for LeafClass to the Stored Query endpoint below using the Patient Id listed below. The ExtrinsicObject returned will include the home attribute.
 2. Send Retrieve request including the home attribute in the request.
 3. Find your FindDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool.
-4. Copy the URL for the FindDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve).
+4. Copy the URL for the FindDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve):
+
+    Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+
 
 ## Endpoints
 
@@ -58,3 +63,14 @@ Test with this patient ID:
 
     P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
 
+## Monitors - how to evaluate this test
+
+The Gazelle chat window for the test instance will contain an entry like this:
+
+    Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+
+You should be able to click on this link.  It will launch toolkit in a separate browser window and display the log for the transaction the vendor is claiming as evidence for the test.
+
+The right half of the screen is dominated by two text displays at the top - one labeled _Request Message_ and the other _Response Message_. 
+
+Inspect the vendor's _Request Message_
