@@ -3,7 +3,19 @@ Support for certain profile/actor/option combinations in the IHE Radiology domai
 This page provides an index to other wiki pages of interest.
 
 # Installation
-1. Install the toolkit using the normal installation instructions. In the right flap, you should see a link for Installation.
-1. Follow the instructions
+1. Install the toolkit using the normal installation instructions. In the right flap, you should see a link for _Installing Toolkit_.
+1. Follow the configuration instructions at this link: _Configuring Toolkit for Imaging Tests_.
 
 # Testing
+The links below are to wiki pages that describe Connectathon tests for certain combinations. The Connectathon tests are conformance tests that are executed against the tools in the XDS Toolkit.
+
+| Profile | Actor                      | Option          | Test Page |
+| --------| -------------------------- | --------------- | -------- |
+| XDS-I   | Imaging Document Source    | DICOM Instances |  [Conformance XDSI Imaging Document Source DICOM Instances](Conformance XDSI Imaging Document Source DICOM Instances) |
+| XDS-I   | Imaging Document Consumer  | None | |
+| XCA-I   | Initiating Imaging Gateway | None | [Conformance XCAI Initiating Imaging Gateway](Conformance XCAI Initiating Imaging Gateway) |
+| XCA-I   | Responding Imaging Gateway | None | [Responding XCAI Initiating Imaging Gateway](Responding XCAI Initiating Imaging Gateway) |
+
+
+
+
