@@ -29,20 +29,28 @@ You must execute one of the two options below.
 1. Send FindDocuments Stored Query for ObjectRef to the Stored Query endpoint below using the Patient Id listed below. The ObjectRef will include the home attribute.
 2. Send GetDocuments Stored Query for one of the returned ObjectRefs and include the home attribute (homeCommunityId) in the query.
 3. Send Retrieve request including the home attribute in the request.
-4. Find your GetDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool.
-5. Copy the URL for the GetDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve):
+4. Find your GetDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool. The event URL looks like:
 
     Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+
+5. Copy the URL for the GetDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve):
+
+    GetDocuments event: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+    Retrieve event: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__ig/ig/igr/2017_01_18_21_20_42_605
 
 
 ### Option 2 - Start with FindDocuments returning LeafClass
 
 1. Send FindDocuments Stored Query for LeafClass to the Stored Query endpoint below using the Patient Id listed below. The ExtrinsicObject returned will include the home attribute.
 2. Send Retrieve request including the home attribute in the request.
-3. Find your FindDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool.
-4. Copy the URL for the FindDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve):
+3. Find your FindDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool. The event URL looks like:
 
     Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+
+4. Copy the URL for the FindDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve):
+
+    FindDocuments event: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+    Retrieve event: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__ig/ig/igr/2017_01_18_21_20_42_605
 
 
 ## Endpoints
@@ -57,7 +65,7 @@ Retrieve Document Set endpoints
     http://xdstoolkit:9080/toolkit/sim/cat__ig/ig/igr
     https://xdstoolkit:9085/toolkit/sim/cat__ig/ig/igr
 
-These endpoints are loaded into Toolkit with the system name **NIST HCI**.
+These endpoints are present in Toolkit with the system name **NIST HCI**.
 
 Test with this patient ID:   
 
@@ -67,17 +75,17 @@ Test with this patient ID:
 
 The Gazelle chat window for the test instance will contain an entry like this:
 
-    Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+    FindDocuments: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
 
 You should be able to click on this link (or copy/paste it into your browser).  It will launch toolkit in a separate browser tab and display the log for the transaction the vendor is claiming as evidence for the test.
 
 The right half of the screen is dominated by two text displays at the top - one labeled _Request Message_ and the other _Response Message_. 
 
-Inspect the vendor's _Request Message_. This will be for an IG_Query or IG_Retrieve (these names appear on the left side of the screen. 
+Inspect the vendor's _Request Message_. The message will represent a query request or a retrieve request. On the left side of the screen is a list of transactions (only one present). It will be labeled as IG_Query or IG_Retrieve. Knowing whether it is a query or a retrieve will help you decipher the XML. 
 
 You are looking to verify that a GetDocuments or Retrieve Documents request includes the home (homeCommunityId) attribute.
 
-In a GetDocuments it looks like this:
+In a query request it looks like this:
 
     <query:AdhocQueryRequest xmlns:query="urn:oasis:names:tc:ebxml-regrep:xsd:query:3.0"
         xmlns="urn:oasis:names:tc:ebxml-regrep:xsd:rim:3.0"
@@ -87,7 +95,7 @@ In a GetDocuments it looks like this:
         <AdhocQuery id="urn:uuid:5c4f972b-d56b-40ac-a5fc-c8ca9b40b9d4"
                     home="urn:oid:1.1.4567334.1.1">
 
-The important part is the home attribute (last line shown here). It must be present and formatted as shown (urn:oid: prefix and an OID value following).
+The important part is the home attribute (last line shown here). It must be present and formatted as shown (urn:oid: prefix and an OID value following). This XML snippet will be buried in the middle of the message following the SOAP header.
 
 In a Retrieve Documents request it looks like this:
 
@@ -99,4 +107,7 @@ In a Retrieve Documents request it looks like this:
         <DocumentUniqueId>1.42.20170118211859.2</DocumentUniqueId>
     </DocumentRequest>
 
-where it is coded as a HomeCommunityId element.
+where it is coded as a HomeCommunityId element. This content will be at the end of the message.
+
+If the home/homeCommunityID attribute is present then the test passes.
+
