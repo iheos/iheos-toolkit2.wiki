@@ -24,7 +24,7 @@ You will test against two specific endpoints listed below - one for query and on
 
 You must execute one of the two options below.
 
-### Option 1 - FindDocuments returning ObjectRef
+### Option 1 - Start with FindDocuments returning ObjectRef
 
 1. Send FindDocuments Stored Query for ObjectRef to the Stored Query endpoint below using the Patient Id listed below. The ObjectRef will include the home attribute.
 2. Send GetDocuments Stored Query for one of the returned ObjectRefs and include the home attribute (homeCommunityId) in the query.
@@ -35,7 +35,7 @@ You must execute one of the two options below.
     Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
 
 
-### Option 2 - FindDocuments returning LeafClass
+### Option 2 - Start with FindDocuments returning LeafClass
 
 1. Send FindDocuments Stored Query for LeafClass to the Stored Query endpoint below using the Patient Id listed below. The ExtrinsicObject returned will include the home attribute.
 2. Send Retrieve request including the home attribute in the request.
