@@ -2,13 +2,14 @@
 [Downloads](https://github.com/usnistgov/iheos-toolkit2/releases)<br />
 [[Version 4 Release Notes]]<br />
 [[Installing Toolkit|installing]]<br />
+[[Configuring Toolkit for Imaging Tests]]<br />
 [[Reporting Toolkit Installation Problems]]<br />
 [[Environment]]<br />
 [[Test Session]]<br />
 [[Conformance Test Tool]]<br />
+[[Overview of Imaging Tests]]<br />
 [[Test Context Definition]]<br />
 [[Launching Conformance Tool from Gazelle]]<br />
-[[Configuring Toolkit for Imaging Tests]]<br />
 [[Inspector]]<br />
 [[External Cache]]<br />
 [[Support Tools]]<br />
