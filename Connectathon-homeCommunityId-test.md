@@ -69,8 +69,34 @@ The Gazelle chat window for the test instance will contain an entry like this:
 
     Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
 
-You should be able to click on this link.  It will launch toolkit in a separate browser window and display the log for the transaction the vendor is claiming as evidence for the test.
+You should be able to click on this link (or copy/paste it into your browser).  It will launch toolkit in a separate browser tab and display the log for the transaction the vendor is claiming as evidence for the test.
 
 The right half of the screen is dominated by two text displays at the top - one labeled _Request Message_ and the other _Response Message_. 
 
-Inspect the vendor's _Request Message_
+Inspect the vendor's _Request Message_. This will be for an IG_Query or IG_Retrieve (these names appear on the left side of the screen. 
+
+You are looking to verify that a GetDocuments or Retrieve Documents request includes the home (homeCommunityId) attribute.
+
+In a GetDocuments it looks like this:
+
+    <query:AdhocQueryRequest xmlns:query="urn:oasis:names:tc:ebxml-regrep:xsd:query:3.0"
+        xmlns="urn:oasis:names:tc:ebxml-regrep:xsd:rim:3.0"
+        xmlns:rs="urn:oasis:names:tc:ebxml-regrep:xsd:rs:3.0"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <query:ResponseOption returnComposedObjects="true" returnType="LeafClass"/>
+        <AdhocQuery id="urn:uuid:5c4f972b-d56b-40ac-a5fc-c8ca9b40b9d4"
+                    home="urn:oid:1.1.4567334.1.1">
+
+The important part is the home attribute (last line shown here). It must be present and formatted as shown (urn:oid: prefix and an OID value following).
+
+In a Retrieve Documents request it looks like this:
+
+    <RetrieveDocumentSetRequest xmlns="urn:ihe:iti:xds-b:2007" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"         
+         xsi:schemaLocation="urn:ihe:iti:xds-b:2007 file:/Users/bill/ihe/Frameworks/ITI-4/XDS.b/schema/IHE/XDS.b_DocumentRepository.xsd">
+     <DocumentRequest>
+        <HomeCommunityId>urn:oid:1.1.4567334.1.1</HomeCommunityId>
+        <RepositoryUniqueId>1.1.4567332.1.1</RepositoryUniqueId>
+        <DocumentUniqueId>1.42.20170118211859.2</DocumentUniqueId>
+    </DocumentRequest>
+
+where it is coded as a HomeCommunityId element.
