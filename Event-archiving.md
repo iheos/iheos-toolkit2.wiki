@@ -1,6 +1,10 @@
 It is possible to archive all events/transactions through toolkit.
 
-Archiving is enabled through the _Toolkit configuration_ page (toolkit.properties). A value of true enables archiving.
+Archiving is enabled through the _Toolkit configuration_ page (toolkit.properties). A value of true enables archiving:
+
+    Archive_Logs=true
+
+A value of false or the property missing will disable archiving.
 
 When archiving is enabled a directory named _archive_ is created in the [[External Cache]]. Each event is logged as a timestamped directory within the _archive_ directory.
 
