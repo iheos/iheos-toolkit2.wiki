@@ -30,8 +30,14 @@ The tests do not expect you to place the Affinity Domain patient identifier insi
 
     + For other testing, contact the testing manager for the proper URL
 
-1. Define your Imaging Document Source as a system in the test software.
-1. Define a test session for your system. Follow the naming convention: organization-ids where organization is a short name. Do not use any spaces in the test session.
+1. Define your Imaging Document Source as a system in the test software. Use following naming convention: **organization**-sut__ids.
+
+    ![](https://github.com/stl-steve-moore/screen-captures/blob/master/acme-sut__ids.png)
+
+1. Define a test session for your system. Follow the naming convention: **organization**-ids where organization is a short name. Do not use any spaces in the test session.
+
+     ![](https://github.com/stl-steve-moore/screen-captures/blob/master/acme-ids.png)
+
 1. Select the Conformance Tests link in the toolkit.
 1. In the selection widget at the top right part of the Conformance Test pane, make sure you select the proper test session and your system as the system under test.
 1. Select the Imaging Document Source tab in the Conformance Test pane.
