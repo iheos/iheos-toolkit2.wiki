@@ -11,10 +11,10 @@ The links below are to wiki pages that describe Connectathon tests for certain c
 
 | Profile | Actor                      | Option          | Test Page |
 | --------| -------------------------- | --------------- | -------- |
-| XDS-I   | Imaging Document Source    | DICOM Instances |  [Conformance XDSI Imaging Document Source DICOM Instances](Conformance XDSI Imaging Document Source DICOM Instances) |
+| XDS-I   | Imaging Document Source    | DICOM Instances |  [Conformance XDSI Imaging Document Source DICOM Instances](Conformance-XDSI-Imaging-Document-Source-DICOM-Instances) |
 | XDS-I   | Imaging Document Consumer  | None | |
-| XCA-I   | Initiating Imaging Gateway | None | [Conformance XCAI Initiating Imaging Gateway](Conformance XCAI Initiating Imaging Gateway) |
-| XCA-I   | Responding Imaging Gateway | None | [Conformance XCAI Responding Imaging Gateway](Conformance XCAI Responding Imaging Gateway) |
+| XCA-I   | Initiating Imaging Gateway | None | [Conformance XCAI Initiating Imaging Gateway](Conformance-XCAI-Initiating-Imaging-Gateway) |
+| XCA-I   | Responding Imaging Gateway | None | [Conformance XCAI Responding Imaging Gateway](Conformance-XCAI-Responding-Imaging-Gateway) |
 
 
 
