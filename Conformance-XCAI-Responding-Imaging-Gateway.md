@@ -60,7 +60,7 @@ All individual tests need to succeed.
 
 The arrows in the screen capture highlight the button to run all tests as well as the Test Context frame.
 
-![](https://github.com/stl-steve-moore/screen-captures/blob/master/rig-results.png)
+![](https://github.com/stl-steve-moore/screen-captures/blob/master/rig-resultsx.png)
 
 
 
