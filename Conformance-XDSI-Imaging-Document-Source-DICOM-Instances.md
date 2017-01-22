@@ -24,6 +24,7 @@ There are also patient identifiers for the Affinity Domain defined for the testi
 The tests do not expect you to place the Affinity Domain patient identifier inside the DICOM images.
 
 ### Before Test Execution
+1. Retrieve the set of test images: [ftp://ftp.ihe.net/Connectathon/test_data/RAD-profiles/Image_Sharing_data_sets/IDS-test-images-20170122.zip](ftp://ftp.ihe.net/Connectathon/test_data/RAD-profiles/Image_Sharing_data_sets/IDS-test-images-20170122.zip). You will not need to import all of them. The test instructions will tell you which imaging studies you will need to submit as part of testing.
 1. Access the XDSToolkit server that is designated for testing imaging actors.
 
     + For Connectathons, use http://xds-imaging-tools/xdstools4-connectathon
@@ -43,7 +44,6 @@ The tests do not expect you to place the Affinity Domain patient identifier insi
 1. Select the Imaging Document Source tab in the Conformance Test pane.
 1. If not already done, activate the button to create the simulator environment for your system. Simulator names and URLs are tied to your session name (hence, the naming convention above).
 1. Configure your Imaging Document Source to use the simulators that are defined.
-1. Retrieve the set of test images from this folder: TBD
 1. Configure your system to use the Repository Unique Id that is listed in the Imaging Document Source tab of the Conformance Test pane. You cannot define your own value. Your KOS object will need to contain this value.
 1. Import the images into your system using a mechanism you define.
 
