@@ -18,12 +18,20 @@ There are tests where the Responding Imaging Gateway needs to distribute a singl
 ### Before Test Execution
 1. Access the XDSToolkit server that is designated for testing imaging actors.
 
-    + For Connectathons, use http://xdsi-testing/xdstools4-connectathon
+    + For Connectathons, use http://xds-imaging-tools/xdstools4-connectathon
 
     + For other testing, contact the testing manager for the proper URL
 
 1. Define your Responding Imaging Gateway as a system in the test software.
-1. Define a test session for your system. Follow the naming convention: **organization**-rig where **organization** is a short name. Do not use any spaces in the test session.
+
+    ![](https://github.com/stl-steve-moore/screen-captures/blob/master/gamma-sut__rig.png)
+xxxx!
+Follow the naming convention: **organization**-sut__rig where **organization** is a short name.
+Do not use any spaces in the test session.
+1. Define a test session for your system. Follow the naming convention: **organization**-rig where **organization** is a short name. Do not use any spaces in the test session. 
+
+    ![](https://github.com/stl-steve-moore/screen-captures/blob/master/gamma-rig_session.png)
+
 1. Select the Conformance Tests link in the toolkit.
 1. In the selection widget at the top right part of the Conformance Test pane, make sure you select the proper test session and your system as the system under test.
 1. Select the Responding Imaging Gateway tab in the Conformance Test pane.
@@ -43,4 +51,17 @@ Each time you run a test, the test software does remove the prior result and sen
 ## Endpoints
 
 The endpoints of the simulator actors are tied to the session name you defined. When you create the test environment in the Conformance Test pane, it will tell you the URLs of the simulated actors.
+
+## Test Validation
+
+The Responding Imaging Gateway tools use the standard results page introduced in the XDSTools4 version of software.
+The screen capture below shows an example of a set of tests where all tests are completed successfully.
+All individual tests need to succeed.
+
+The arrows in the screen capture highlight the button to run all tests as well as the Test Context frame.
+
+![](https://github.com/stl-steve-moore/screen-captures/blob/master/rig-results.png)
+
+
+
 
