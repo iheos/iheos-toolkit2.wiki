@@ -62,4 +62,14 @@ Each time you run a retrieve test, the test software does remove the prior retri
 
 The endpoints of the simulator actors are tied to the session name you defined. When you create the test environment in the Conformance Test pane, it will tell you the URLs of the simulated actors.
 
+## Test Validation
+
+The Imaging Document Source tools use the standard results page introduced in the XDSTools4 version of software.
+The screen capture below shows an example of a set of tests where the first two tests fail but other tests are completed successfully.
+All individual tests need to succeed.
+
+The arrows in the screen capture highlight the button to run all tests as well as the Test Context frame.
+
+![](https://github.com/stl-steve-moore/screen-captures/blob/master/ids-results.png)
+
 
