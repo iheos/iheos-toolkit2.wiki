@@ -26,7 +26,7 @@ The tests do not expect you to place the Affinity Domain patient identifier insi
 ### Before Test Execution
 1. Access the XDSToolkit server that is designated for testing imaging actors.
 
-    + For Connectathons, use http://xdsi-testing/xdstools4-connectathon
+    + For Connectathons, use http://xds-imaging-tools/xdstools4-connectathon
 
     + For other testing, contact the testing manager for the proper URL
 
