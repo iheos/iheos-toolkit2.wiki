@@ -8,8 +8,6 @@ Many of these pages are listed on the [[Toolkit]] page which is the public toolk
 
 [[Connectathon homeCommunityId test]] - 1/7/2017
 
-[[Installing Sonarqube]] - 12/28/2016
-
 [[Tomcat SSL configuration for HTTPS]] - 12/28/2016
 
 [[Managing system configurations]] - 12/22/2016
@@ -37,6 +35,8 @@ Many of these pages are listed on the [[Toolkit]] page which is the public toolk
 [[Simulators supporting the Conformance Test Tool]] - 10/28/2016
 
 [[Test Context Definition]] - 10/28/2016
+
+[[Installing Sonarqube]] - 9/28/2016
 
 [[Launching Conformance Tool from Gazelle]] - 9/19/2016
 
