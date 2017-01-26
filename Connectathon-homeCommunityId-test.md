@@ -29,13 +29,13 @@ You must execute one of the two options below.
 1. Send FindDocuments Stored Query for ObjectRef to the Stored Query endpoint below using the Patient Id listed below. The ObjectRef will include the home attribute.
 2. Send GetDocuments Stored Query for one of the returned ObjectRefs and include the home attribute (homeCommunityId) in the query.
 3. Send Retrieve request including the home attribute in the request.
-4. Find your GetDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool. The event URL looks like:
+4. Find your GetDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__ig/rep/ret/all). Once you have selected the event its URL will display at the top of the tool. The event URL looks like:
 
-    Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+    Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__ig/reg/sq/2017_01_03_21_18_00_286
 
 5. Copy the URL for the GetDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve):
 
-    GetDocuments event: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+    GetDocuments event: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__ig/reg/sq/2017_01_03_21_18_00_286
     Retrieve event: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__ig/ig/igr/2017_01_18_21_20_42_605
 
 
@@ -43,9 +43,9 @@ You must execute one of the two options below.
 
 1. Send FindDocuments Stored Query for LeafClass to the Stored Query endpoint below using the Patient Id listed below. The ExtrinsicObject returned will include the home attribute.
 2. Send Retrieve request including the home attribute in the request.
-3. Find your FindDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__rg1/rep/ret/all). Once you have selected the event its URL will display at the top of the tool. The event URL looks like:
+3. Find your FindDocuments event and your Retrieve event in the simulator log [here](http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:cat__ig/rep/ret/all). Once you have selected the event its URL will display at the top of the tool. The event URL looks like:
 
-    Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__rg/reg/sq/2017_01_03_21_18_00_286
+    Event Link: http://xdstoolkit:9080/toolkit/Xdstools2.html#SimLog:default__ig/reg/sq/2017_01_03_21_18_00_286
 
 4. Copy the URL for the FindDocuments event and the Retrieve event into the Gazelle chat window labeling them (one query the other retrieve):
 
