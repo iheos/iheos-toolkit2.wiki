@@ -17,8 +17,8 @@ There is a one page IntelliJ tutorial which covers the basics.
 
 ## Code Management
 * Code Management: Reference to one page article on cloning code by hand and in IntelliJ
-* Branch and Commit Management: You have this written already
-* Bug Fix Management: You have this
+* Branch and Commit Management: [[Branch-and-Commit-Management|Branch-and-Commit-Management]]
+* Bug Fix Management: [[Branch-and-Commit-Management|Branch-and-Commit-Management]]
 
 ## Modes of Operation
 * Run the Application: This would be a page that describes three modes: In Tomcat, in IntelliJ as just running normally, in IntelliJ in debug mode
