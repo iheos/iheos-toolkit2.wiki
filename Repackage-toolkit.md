@@ -11,5 +11,8 @@ Each part, what I'm calling assemblies for the moment, will be a separate build 
 
 Each assembly will have its own maven build. There will be two master builds - one that builds all the assemblies an a second that builds one big WAR.
 
+## Testclient
+
+Includes modules:
 
 
