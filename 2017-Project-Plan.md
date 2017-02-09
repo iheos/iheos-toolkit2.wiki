@@ -21,3 +21,17 @@ On **Delete Documents** - this is a separate work that is rather simple and will
 Tooling - add support to the Document Repository simulator.
 
 Tests - three or four tests are necessary.
+
+## FHIR bindings
+
+This covers the MHD and PIXm profiles.  
+
+I have no responsibility for profile work in this area.
+
+MHD Tooling - translators between the MHD and XDS metadata and message formats. These will be offered separately and bound to the existing Document Registry simulator. This will support cross MHD/XDS testing. While there are existing libraries for FHIR validation, these will need extending to handle the FHIR extensions built into MHD.
+
+MHD tests - first is a translation of all current applicable XDS Registry Simulator tests. Additional tests may be needed but this analysis has not yet been done.
+
+PIXm tooling - patient identity feed tool to support testing of MHD based registries.
+
+PIXm tests - do not intend to get into this area.
