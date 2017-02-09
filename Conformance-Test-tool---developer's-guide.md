@@ -7,3 +7,7 @@ Test plans are grouped into test collections - simple ordered lists of tests. Wi
     Conformance tool
       Actor type
         Required and optional test collections 
+
+Each Actor type is supported by an orchestration module that creates the testing environment need to support the included tests. In the future each test collection could have its own orchestration module but this approach has not yet been used.
+
+Orchestration refers to the creation of the supporting environment that supports the group of tests. Orchestration can include building supporting simulators, loading simulators or the system under test with data
