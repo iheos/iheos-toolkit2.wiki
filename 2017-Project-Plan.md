@@ -17,3 +17,7 @@ Tooling - we currently have no tooling to support this profile.  First it needs 
 Tests - Two separate test suites are needed - one where Metadata Update is present and one where Metadata Update is not present. Each of these is likely around 30 tests.
 
 On **Delete Documents** - this is a separate work that is rather simple and will need little effort at the profile level.
+
+Tooling - add support to the Document Repository simulator.
+
+Tests - three or four tests are necessary.
