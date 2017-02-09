@@ -1,6 +1,5 @@
 [[Toolkit]]<br />
 [Downloads](https://github.com/usnistgov/iheos-toolkit2/releases)<br />
-[[Version 4 Release Notes]]<br />
 [[Installing Toolkit|installing]]<br />
 [[Configuring Toolkit for Imaging Tests]]<br />
 [[Reporting Toolkit Installation Problems]]<br />
