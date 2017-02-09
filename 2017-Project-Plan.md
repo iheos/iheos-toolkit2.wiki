@@ -8,6 +8,12 @@ On **Metadata Update** - the supplement needs major work to ready it for final t
 
 Tooling - we currently have no tooling to support this profile beyond our Document Registry simulator.  The primary need is in visualization at two levels - intra-object and inter-object.  The intra-object visualization would display/highlight the differences between two versions of an object. The inter-object visualization would display/highlight the differences in the collection of objects making up the patient record for a single patient. The would also support Metadata Delete in that the same view would cover both.
 
-on **Delete Metadata** - this shares a lot of structure with Metadata Update in that there is common metadata information model that must be maintained and validated against.  Much of the description of this model is through non-normative diagrams in the TF. For Delete and Update Metadata to be feasible this needs formalizing.  How much is not yet determined.  
+Tests - while we will be able to get some examples introduced into the profile, the test cases end up being an executable collection of example of how to use the profile to get things done. I anticipate around 40 test cases are needed.
+
+On **Delete Metadata** - this shares a lot of structure with Metadata Update in that there is common metadata information model that must be maintained and validated against.  Much of the description of this model is through non-normative diagrams in the TF. For Delete and Update Metadata to be feasible this needs formalizing.  How much is not yet determined. 
+
+Tooling - we currently have no tooling to support this profile.  First it needs to be added to the Document Registry simulator. Then the visualization support for Metadata Update would also cover Delete Metadata.
+
+Tests - Two separate test suites are needed - one where Metadata Update is present and one where Metadata Update is not present. Each of these is likely around 30 tests.
 
 On **Delete Documents** - this is a separate work that is rather simple and will need little effort at the profile level.
