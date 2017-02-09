@@ -43,3 +43,19 @@ The work on updating the toolkit UI went well in 2016.  There are additional are
 There are UI implications from the above Patient Record Maintenance and FHIR work items above.  Beyond that...
 
 Simulator log browser - this tool need a total rewrite.  There is a great deal of addition functionality needed and the presentation is horrible.
+
+Conformance tool updates - having gotten a half season's feedback on this new tool there are a significant number of updates needed.  Some of these are UI related and some are related to the need to formalize the orchestration model that underlies the tool.
+
+Basic tools (queries/retrieves/submissions) - the UI presentation has not kept up with the needs of this group of tools. There are grouped here because they have a common support code base. Some of the UI code from the Conformance tool can be used here.
+
+## Depth of testing
+
+I need to do a walk-through/analysis of the current tests and validators and compare them to the updates made to the TF over the last few seasons.  Many enhancements are missing.  This includes both positive and negative tests.
+
+## Documentation
+
+The GitHub wiki has worked well last year as a base for documentation. There is still a lot to write to catch up the documentation to the code base.
+
+## Summary
+
+This is more than a year's work and I haven't yet had a chance to set priorities.
