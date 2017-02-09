@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Conformance Test tool - developer's guide]] - 2/9/2-17
+
 [[Repackage toolkit]] - 2/6/2017
 
 [[Documentation references from toolkit]] - 2/3/2017
