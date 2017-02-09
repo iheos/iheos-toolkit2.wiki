@@ -35,3 +35,11 @@ MHD tests - first is a translation of all current applicable XDS Registry Simula
 PIXm tooling - patient identity feed tool to support testing of MHD based registries.
 
 PIXm tests - do not intend to get into this area.
+
+## UI
+
+The work on updating the toolkit UI went well in 2016.  There are additional areas that need work this year.
+
+There are UI implications from the above Patient Record Maintenance and FHIR work items above.  Beyond that...
+
+Simulator log browser - this tool need a total rewrite.  There is a great deal of addition functionality needed and the presentation is horrible.
