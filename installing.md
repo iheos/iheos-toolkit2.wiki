@@ -26,6 +26,10 @@ If you run multiple copies they must each have their own private external cache.
 
 The External Cache is an area on local disk that Toolkit uses for saving generated data.  This is a directory on the same machine as Toolkit.  The path to this directory should not contain any spaces or special characters. Create this directory now.  You will configure toolkit to use it in a later step.
 
+### Optional: Add Files for Testing Imaging Functions
+
+If you are testing XDS-I.b or XCA-I.b, there is additional configuration required. You can find those instructions here: [[Configuring Toolkit for Imaging Tests]]. If you are only concerned with the traditional XDS.b, XCA, ... tests, you can ignore this.
+
 ## Launch Toolkit
 
 If you just installed Tomcat for the first time and are running it on your desktop then the URL will be 
