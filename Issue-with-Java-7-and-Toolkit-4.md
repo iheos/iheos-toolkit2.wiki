@@ -1,7 +1,6 @@
-Issue: There is an issue with Java 7 and using SSL certificates in Toolkit 4. For instance, when SAML is enabled in the Conformance Test tool, which uses the Gazelle Security Token Service (STS), and Java version "1.7.0_02" the SAML assertion issue request to the Gazelle STS fails with the SSLException as shown below. 
+There is a known issue with SSL certificate handshake in Toolkit 4 and Java 7. In Java version "1.7.0_02" a SAML assertion issue request to the Gazelle STS fails with the SSLException as shown below. 
 
-Resolution: Using Java 8 solves this issue. 
-
+Using Java 8 solves this issue. 
 
     Error: stepId=issue : javax.net.ssl.SSLException: java.lang.RuntimeException: Could not generate DH keypair:
     java.lang.RuntimeException: Could not generate DH keypair
