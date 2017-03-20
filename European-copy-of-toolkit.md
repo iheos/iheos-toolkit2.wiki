@@ -1,0 +1,22 @@
+There is now a European copy of Toolkit available for TLS testing.  Thank you to the Gazelle team for installing this.
+
+Toolkit is located at:
+
+    http://nist-toolkit.ihe-europe.net:8080/xdstools4/
+
+I have created an Repository/Registry simulator (similar to the functionality of the Public Registry server).  The details are:
+
+    V2 Patient Id listener (non-TLS)  host: nist-toolkit.ihe-europe.net  port: 5000
+    Provide and Register  https://nist-toolkit.ihe-europe.net:8443/xdstools4/sim/default__regrep/rep/prb
+    Provide and Register  http://nist-toolkit.ihe-europe.net:8080/xdstools4/sim/default__regrep/rep/prb
+    Register https://nist-toolkit.ihe-europe.net:8443/xdstools4/sim/default__regrep/reg/rb
+    Register http://nist-toolkit.ihe-europe.net:8080/xdstools4/sim/default__regrep/reg/rb
+    Stored Query https://nist-toolkit.ihe-europe.net:8443/xdstools4/sim/default__regrep/reg/sq
+    Stored Query http://nist-toolkit.ihe-europe.net:8080/xdstools4/sim/default__regrep/reg/sq
+    repositoryUniqueId  1.1.4567332.1.2
+
+The Registry does require a V2 Patient Identity Feed.  You can send it through your software or use the 
+**Manage Patient IDs** tool.  If you use the tool, the registry name is *default__regrep*.
+
+To view the logs for this simulator, open the **Simulator Logs** tool and select the *default__regrep* simulator.
+
