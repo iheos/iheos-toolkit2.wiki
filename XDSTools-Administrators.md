@@ -17,3 +17,18 @@ The toolkit stores a number of properties in a file called toolkit.properties. T
    * Find the entry for Admin_password. That should be the admin password for the xdstools software.
    * Use that password in the web user interface to open the properties. You should see the password in plain text in the user interface.
 
+## Toolkit Properties Review
+You will eventually want to understand all of the properties and review all of them. I am going to highlight some of the major values and what you should understand about them.
+
+| Property         | Comment |
+|------------------|---------|
+| External Cache   | A folder on the server with data used and produced by toolkit. Separate explanation below. Make sure this folder exists on the server. |
+| Toolkit Host     | This hostname is used when the toolkit builds URLs to publish as endpoints for services. It should match the hostname as known by the users of the toolkit. If this is an Internet resource, it needs to be a fully qualified domain name. For internal testing, advanced users may be able to use a simple host name. |
+| Toolkit Port     | This is the port that Tomcat uses to run the application. Default Tomcat port is 8080, but you can use other values. You just have to match the Tomcat configuration and this value. This is the same port that will be part of the URL for simulator endpoints. That is, users will send SOAP and other HTTP based messages to this port. |
+| Toolkit TLS Port | This is the TLS equivalent of Toolkit Port. |
+| Default Environment | The toolkit supports multiple environments. That means different codes.xml tables and different certificates. This value gives the default value when toolkit is accessed through the web. There is a more complete explanation below. |
+| Listener Port Range | This is a range of TCP ports used for toolkit HL7 receivers. For example, a toolkit XDS Registry simulator includes an HL7 receiver to accept HL7 V2 ADT messages. As simulators are created, they take the next available port from this range. If you intend to have a lot of simulators on the system, you can increase the range. You also need to open firewall rules for these ports. |
+
+
+
+
