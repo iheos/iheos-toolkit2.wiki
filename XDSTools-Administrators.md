@@ -7,6 +7,7 @@ The toolkit stores a number of properties in a file called toolkit.properties. T
 1. Browse to the XDSTools web application. The URL will look something like this:
 `http://hostname.org:port/xdstools4`
 1. Select the toolkit configuration link (upper left corner) to view the toolkit properties:
+[[figures/toolkit_configuration.png]]
 
 1. When prompted for a password, the default password shipped with the xdstools software is "easy" (no quotes). Try that first. If that password works, you are done with this subsection.
 1. If the default password does not work
