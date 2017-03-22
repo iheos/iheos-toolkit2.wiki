@@ -37,3 +37,10 @@ The Registry does require a V2 Patient Identity Feed.  You can send it through y
 
 To view the logs for this simulator, open the **Simulator Logs** tool and select the *default__regrep* simulator.
 
+## Data
+
+I have loaded a single DocumentEntry to support simple tests.  The Patient ID is 
+
+    P20170320002451.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
+
+You may add others as you need to.
