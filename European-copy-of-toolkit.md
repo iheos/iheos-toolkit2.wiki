@@ -1,8 +1,6 @@
 There is now a European copy of Toolkit available for TLS testing.  Thank you to the Gazelle team for installing this.
 
-Toolkit is located at:
-
-    http://nist-toolkit.ihe-europe.net:8080/xdstools4/
+Toolkit is located at: [http://nist-toolkit.ihe-europe.net:8080/xdstools4/](http://nist-toolkit.ihe-europe.net:8080/xdstools4/) 
 
 I have created an Repository/Registry simulator (similar to the functionality of the Public Registry server).  The details are:
 
