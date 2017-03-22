@@ -18,6 +18,11 @@ Register
     https://nist-toolkit.ihe-europe.net:8443/xdstools4/sim/default__regrep/reg/rb
     http://nist-toolkit.ihe-europe.net:8080/xdstools4/sim/default__regrep/reg/rb
 
+Retrieve
+
+    https://nist-toolkit.ihe-europe.net:8443/xdstools4/sim/default__regrep/rep/ret
+    http://nist-toolkit.ihe-europe.net:8080/xdstools4/sim/default__regrep/rep/ret
+
 Stored Query 
 
     https://nist-toolkit.ihe-europe.net:8443/xdstools4/sim/default__regrep/reg/sq
