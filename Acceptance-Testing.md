@@ -1,0 +1,44 @@
+# Introduction
+After installation and configuration of XDSTools in a tomcat environment, these are tests to run to check the configuration.
+
+# Port Tests
+## Web Server Port
+Tomcat is configured to run at some port. The default port is 8080. The toolkit properties as an entry for that port number that needs to match the tomcat configuration. In addition, any firewall settings need to allow external systems to connect to that port.
+1. Make sure the tomcat port and xdstools configuration port are using the same value.
+In some settings, the tomcat port is obscured by an Apache front end/redirect. In order to check the tomcat port, you can point your web browser directly to the proper port. For example, this could be: `http://host:8080/xdstools4`.
+   * If you are unsure if tomcat is listening on a particular port, use telnet on the server itself: `telnet localhost 8080`. If telnet makes a connection, you at least know that something is listening on that port.
+2. Make sure that external systems can reach the specified port. This means you are checking both local firewall rules on the server and firewall rules established by the organization hosting the server. The best check for this is to use a web browser outside the server's network (i.e., from your own office) and connect to `http://host:port/xdstools4`. If this does not work, try the telnet trick listed above.
+
+If you are not able to connect directly to the published port, this might be a security feature implemented by the organization hosting the tomcat server. Direct access to that port might allow someone to connect to `http://host:port` which would give them access to the tomcat console. The organization might only open `host:port` to specific IP addresses that are vetted for testing and not from your system.
+
+## HL7 Listener Port
+Each Document Registry simulator has an HL7 V2 listener. Each listener is created on a separate port. Port numbers are configured in the Toolkit Properties.
+1. Use the web user interface to create a Test Session (say hl7).
+1. In your Test Session, create a Document Registry simulator; use the value "reg" for Simulator ID.
+1. Open the configuration for the new Registry simulator and make a note of the port for the HL7 listener.
+1. Use telnet to connect to that port from the server itself (see syntax above). This will ensure that the HL7 listeners are started and the port is ready to accept a connection.
+
+There should be no reason for the XDSTools software to receive an external HL7 V2 feed. There are no tests for Patient Identifier Sources. Therefore, there is no need to test the connection to the HL7 V2 listener from outside the server's firewall environment.
+
+# Conformance Tests Runs
+## Document Registry
+1. Create a Test Session (alpha).
+1. In that Test Session, create a Document Registry simulator. Use the value "sim-rr" for Simulator ID. The simulator name will be "alpha__sim-rr".
+1. Select the Conformance Tests control and then Document Registry from the pane that is displayed.
+1. Inside the Document Registry pane, activate the button to initialize the test environment.
+1. Open the Test Context box. Make sure the proper Test Session (alpha) is selected. For the System Under test, select the Registry simulator you created above (alpha__sim-rr).
+   * I have had some issues with the tools just after this step. I recommend you close the ConfTests tab at this point and then select the Conformance Tests control again.
+1. Run the first Document Registry conformance test. That test should complete successfully and the test line turn green.
+1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
+
+## Document Repository
+
+## Initiating Gateway
+
+## Responding Gateway
+
+## Imaging Document Source
+
+## Initiating Imaging Gateway
+
+## Responding Imaging Gateway
