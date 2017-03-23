@@ -93,4 +93,7 @@ Toolkit developers have adopted a convention for the Simulator ID portion of a s
 | iig               | Initiating Imaging Gateway |
 | rig               | Responding Imaging Gateway |
 
+# Acceptance Testing
+If someone else has handed you an installed version of the toolkit, there are a set of web-based tests you can run to check the installation and configuration.
 
+That procedure is defined on a separate page:
