@@ -48,6 +48,7 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    * Do not create any simulators by hand.
 1. Select the Conformance Tests control and then Initiating Imaging Gateway from the pane that is displayed.
 1. Inside the Initiating Imaging Gateway pane, activate the button to initialize the test environment.
+   * The system will open a window to ask you to enter Test Context. Close that window without selecting anything. You will select context later.
 1. Open the Test Context box. Make sure the proper Test Session (zeta) is selected.
    * When the testing environment is created, an IIG simulator is automatically created. The name is $session__simulator-iig.
    * For the System Under test, select the IIG simulator that was automatically created (e.g., zeta__simulator-iig).
