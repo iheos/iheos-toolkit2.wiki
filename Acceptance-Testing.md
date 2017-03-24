@@ -32,13 +32,28 @@ There should be no reason for the XDSTools software to receive an external HL7 V
 1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
 
 ## Document Repository
+1. Create a Test Session (beta).
 
 ## Initiating Gateway
+1. Create a Test Session (gamma).
 
 ## Responding Gateway
+1. Create a Test Session (delta).
 
 ## Imaging Document Source
+1. Create a Test Session (epsilon).
 
 ## Initiating Imaging Gateway
+1. Create a Test Session (zeta).
 
 ## Responding Imaging Gateway
+1. Create a Test Session (eta).
+   * Do not create any simulators by hand.
+1. Select the Conformance Tests control and then Responding Imaging Gateway from the pane that is displayed.
+1. Inside the Responding Imaging Gateway pane, activate the button to initialize the test environment.
+1. Open the Test Context box. Make sure the proper Test Session (eta) is selected.
+   * When the testing environment is created, an RIG simulator is automatically created. The name is $session__simulator-rig.
+   * For the System Under test, select the RIG simulator that was automatically created (e.g., eta__simulator-rig).
+   * I have had some issues with the tools just after this step. I recommend you close the ConfTests tab at this point and then select the Conformance Tests control again.
+1. Run the first Responding Imaging Gateway conformance test. That test should complete successfully and the test line turn green.
+1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
