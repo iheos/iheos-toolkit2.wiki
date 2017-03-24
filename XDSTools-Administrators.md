@@ -96,4 +96,4 @@ Toolkit developers have adopted a convention for the Simulator ID portion of a s
 # Acceptance Testing
 If someone else has handed you an installed version of the toolkit, there are a set of web-based tests you can run to check the installation and configuration.
 
-That procedure is defined on a separate page: [Acceptance-Testing](Acceptance-Testing)
+That procedure is defined on a separate page: [Acceptance Testing](Acceptance-Testing)
