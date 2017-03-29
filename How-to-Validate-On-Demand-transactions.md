@@ -1,10 +1,8 @@
-##*** This page is still in DRAFT mode. ***##
+### How to validate On-Demand (ITI-61) transaction tests in Connectathon
 
-How to validate On Demand tests in Connectathon
+* Register transaction
 
-1) Register request for an On-Demand Document Entry
-
-	What to look for in a reqister request:
+	Look for:
 
  	a) `creationTime` – Not Applicable; shall not be specified in a Register On-Demand Document Entry Request
 
@@ -18,35 +16,35 @@ How to validate On Demand tests in Connectathon
 	Rev. 13 Pg. 374
 
 
-2) Stored Query
-	What to look for in the stored query response (for example, a FindDocuments stored query with the On Demand ):
-	a) A FindDocuments stored query response should return an ExtrinsicObject with its objectType attribute value set to `objectType="urn:uuid:34268e47-fdf5-41a6-ba33-82133c465248"`
+* Stored Query
+	- objectType
+	A FindDocuments stored query response should return an ExtrinsicObject with its objectType attribute value set to `objectType="urn:uuid:34268e47-fdf5-41a6-ba33-82133c465248"`
 
-3) Retrieve 
-	What to look for in the retrieve request:
-	a) Request example:
-`
-	<?xml version="1.0" encoding="UTF-8"?>
-	<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope">
-	   <soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
-    	  <wsa:To soapenv:mustUnderstand="true">http://localhost:8888/xdstools2-4.2.0-SNAPSHOT/sim/default__od/odds/ret</wsa:To>
-    	  <wsa:MessageID soapenv:mustUnderstand="true">urn:uuid:20E56F699E99412B881483996045727</wsa:MessageID>
-    	  <wsa:Action soapenv:mustUnderstand="true">urn:ihe:iti:2007:RetrieveDocumentSet</wsa:Action>
-   	</soapenv:Header>
-   	<soapenv:Body>
-   	   <RetrieveDocumentSetRequest xmlns="urn:ihe:iti:xds-b:2007" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ihe:iti:xds-b:2007 file:/Users/bill/ihe/Frameworks/ITI-4/XDS.b/schema/IHE/XDS.b_DocumentRepository.xsd">
-   	      <DocumentRequest>
-   	         <RepositoryUniqueId>1.1.4567248.1.1</RepositoryUniqueId>
-   	         <DocumentUniqueId>1.42.20170106160444.2</DocumentUniqueId>
-   	      </DocumentRequest>
-   	   </RetrieveDocumentSetRequest>
-   	</soapenv:Body>
-	</soapenv:Envelope>
-`
+* Retrieve request
+	- Example:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope">
+<soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
+  <wsa:To soapenv:mustUnderstand="true">http://localhost:8888/xdstools2-4.2.0-SNAPSHOT/sim/default__od/odds/ret</wsa:To>
+  <wsa:MessageID soapenv:mustUnderstand="true">urn:uuid:20E56F699E99412B881483996045727</wsa:MessageID>
+  <wsa:Action soapenv:mustUnderstand="true">urn:ihe:iti:2007:RetrieveDocumentSet</wsa:Action>
+</soapenv:Header>
+<soapenv:Body>
+<RetrieveDocumentSetRequest xmlns="urn:ihe:iti:xds-b:2007" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ihe:iti:xds-b:2007 file:/Users/bill/ihe/Frameworks/ITI-4/XDS.b/schema/IHE/XDS.b_DocumentRepository.xsd">
+  <DocumentRequest>
+	 <RepositoryUniqueId>1.1.4567248.1.1</RepositoryUniqueId>
+	 <DocumentUniqueId>1.42.20170106160444.2</DocumentUniqueId>
+  </DocumentRequest>
+</RetrieveDocumentSetRequest>
+</soapenv:Body>
+</soapenv:Envelope>
 
-What to look for in the retrieve response:
-	b) Response example: (non-persistence)
-`
+```
+
+* Non-persistence Retrieve response:
+	- Example:
+```
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://www.w3.org/2003/05/soap-envelope">
    <S:Header>
@@ -68,10 +66,10 @@ What to look for in the retrieve response:
       </xdsb:RetrieveDocumentSetResponse>
    </S:Body>
 </S:Envelope>
-`
-
-	c) Response example: (with persistence option)
-`
+```
+* Persistence response
+	- Example: 
+```
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://www.w3.org/2003/05/soap-envelope">
    <S:Header>
@@ -94,7 +92,7 @@ What to look for in the retrieve response:
       </xdsb:RetrieveDocumentSetResponse>
    </S:Body>
 </S:Envelope>
-`
+```
 
-4) Important: According to the Gazelle Xds.b On Demand test, we should compare document contents (visually or by using a hash calculator) to see if the content is really dynamic.
+* Important: According to the Gazelle Xds.b On Demand test, we should compare document contents (visually or by using a hash calculator) to see if the content is really dynamic.
 	Reference: http://ihe.wustl.edu/gazelle-na/testing/testsDefinition/viewTestPage.seam?id=11374&testKeyword=XDS.b_On-Demand_Docs
