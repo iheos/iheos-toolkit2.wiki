@@ -2,7 +2,7 @@
 
 * Register transaction
 
-	Look for:
+	DocumentEntry Metadata slots:
 
  	a) `creationTime` – Not Applicable; shall not be specified in a Register On-Demand Document Entry Request
 
@@ -10,10 +10,12 @@
 
 	See this example for reference purposes: ftp://ftp.ihe.net/TF_Implementation_Material/ITI/examples/XDS.b/RegisterOnDemandDocumentEntryRequest_SOAP.xml
 
-	Complete spec reference: ITI-61
+	[ITI-61 Reference](http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf)
 	Vol. 2b 
 	3.61 Register On-Demand Document Entry
 	Rev. 13 Pg. 374
+
+        
 
 
 * Stored Query
@@ -26,21 +28,20 @@
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope">
-<soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
-  <wsa:To soapenv:mustUnderstand="true">http://localhost:8888/xdstools2-4.2.0-SNAPSHOT/sim/default__od/odds/ret</wsa:To>
-  <wsa:MessageID soapenv:mustUnderstand="true">urn:uuid:20E56F699E99412B881483996045727</wsa:MessageID>
-  <wsa:Action soapenv:mustUnderstand="true">urn:ihe:iti:2007:RetrieveDocumentSet</wsa:Action>
-</soapenv:Header>
-<soapenv:Body>
-<RetrieveDocumentSetRequest xmlns="urn:ihe:iti:xds-b:2007" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ihe:iti:xds-b:2007 file:/Users/bill/ihe/Frameworks/ITI-4/XDS.b/schema/IHE/XDS.b_DocumentRepository.xsd">
-  <DocumentRequest>
-	 <RepositoryUniqueId>1.1.4567248.1.1</RepositoryUniqueId>
-	 <DocumentUniqueId>1.42.20170106160444.2</DocumentUniqueId>
-  </DocumentRequest>
-</RetrieveDocumentSetRequest>
-</soapenv:Body>
+    <soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
+        <wsa:To soapenv:mustUnderstand="true">http://localhost:8888/xdstools2-4.2.0-SNAPSHOT/sim/default__od/odds/ret</wsa:To>
+        <wsa:MessageID soapenv:mustUnderstand="true">urn:uuid:20E56F699E99412B881483996045727</wsa:MessageID>
+        <wsa:Action soapenv:mustUnderstand="true">urn:ihe:iti:2007:RetrieveDocumentSet</wsa:Action>
+    </soapenv:Header>
+    <soapenv:Body>
+        <RetrieveDocumentSetRequest xmlns="urn:ihe:iti:xds-b:2007" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:ihe:iti:xds-b:2007 file:/Users/bill/ihe/Frameworks/ITI-4/XDS.b/schema/IHE/XDS.b_DocumentRepository.xsd">
+            <DocumentRequest>
+                <RepositoryUniqueId>1.1.4567248.1.1</RepositoryUniqueId>
+                <DocumentUniqueId>1.42.20170106160444.2</DocumentUniqueId>
+            </DocumentRequest>
+        </RetrieveDocumentSetRequest>
+    </soapenv:Body>
 </soapenv:Envelope>
-
 ```
 
 * Non-persistence Retrieve response:
