@@ -18,11 +18,12 @@
 
 * Stored Query
 	- objectType
+
 	A FindDocuments stored query response should return an ExtrinsicObject with its objectType attribute value set to `objectType="urn:uuid:34268e47-fdf5-41a6-ba33-82133c465248"`
 
 * Retrieve request
 	- Example:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope">
 <soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
@@ -44,7 +45,7 @@
 
 * Non-persistence Retrieve response:
 	- Example:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://www.w3.org/2003/05/soap-envelope">
    <S:Header>
@@ -69,7 +70,7 @@
 ```
 * Persistence response
 	- Example: 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://www.w3.org/2003/05/soap-envelope">
    <S:Header>
