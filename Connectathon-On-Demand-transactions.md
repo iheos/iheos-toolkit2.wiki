@@ -1,4 +1,4 @@
-### How to validate On-Demand (ITI-61) transaction tests in Connectathon
+### How to validate On Demand (ITI-61) transactions in Connectathon
 
 * Register transaction
 
