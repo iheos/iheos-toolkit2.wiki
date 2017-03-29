@@ -10,10 +10,7 @@
 
 	See this example for reference purposes: ftp://ftp.ihe.net/TF_Implementation_Material/ITI/examples/XDS.b/RegisterOnDemandDocumentEntryRequest_SOAP.xml
 
-	[ITI-61 Reference](http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf)
-	Vol. 2b 
-	3.61 Register On-Demand Document Entry
-	Rev. 13 Pg. 374
+	For additional information on ITI-61 Register request, see [this link](http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf) and navigate to Section 3.61 Register On-Demand Document Entry (Rev. 13 Pg. 374).
 
         
 
