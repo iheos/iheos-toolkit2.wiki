@@ -6,7 +6,7 @@ I have a simple FHIR server running at
 
 with a single capability - retrieve of Patient resources.  The following Patient resources are loaded
 
-    1 Peter James Chalmers Identifier  system urn:oid:1.2.36.146.595.217.0.1 value12345
+    1 Peter James Chalmers Identifier  system urn:oid:1.2.36.146.595.217.0.1 value 12345
 
 which can of course be retrieved from 
 
