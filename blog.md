@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[FHIR services at EU CAT2017]] - 3/30/2017
+
 [[European copy of toolkit]] - 3/19/2017
 
 [[2017 Project Plan]] - 2/9/2017
