@@ -58,12 +58,12 @@ You must execute one of the two options below.
 Stored Query endpoints
 
     http://xdstools:9080/toolkit/sim/cat__ig/ig/igq
-    https://xdstools:9443/toolkit/sim/cat__ig/ig/igq
+    https://xdstools:9085/toolkit/sim/cat__ig/ig/igq
 
 Retrieve Document Set endpoints
 
     http://xdstools:9080/toolkit/sim/cat__ig/ig/igr
-    https://xdstools:9443/toolkit/sim/cat__ig/ig/igr
+    https://xdstools:9085/toolkit/sim/cat__ig/ig/igr
 
 These endpoints are present in Toolkit with the system name **NIST HCI**.
 
