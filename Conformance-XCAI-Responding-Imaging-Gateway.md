@@ -18,7 +18,7 @@ There are tests where the Responding Imaging Gateway needs to distribute a singl
 ### Before Test Execution
 1. Access the XDSToolkit server that is designated for testing imaging actors.
 
-    + For Connectathons, use http://xds-imaging-tools/xdstools4-connectathon
+    + For Connectathons, use http://xds-imaging-tools
 
     + For other testing, contact the testing manager for the proper URL
 
