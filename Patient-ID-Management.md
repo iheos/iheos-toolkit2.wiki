@@ -8,7 +8,7 @@ As mentioned before, the patient IDs stored in the external cache depend on the 
 
 This file is built based on a merge between the file design that already existing in toolkit and the design of a csv file. 
 
-Here is the exact pattern:
+Here is the exact pattern (note that the square brackets are required in the file):
 
     [pid,pid,pid,..., full name<linebreak> 
     pid,pid,...,full name<linebreak>
