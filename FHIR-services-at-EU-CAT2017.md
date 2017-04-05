@@ -8,7 +8,7 @@ where the following resources are loaded. RESOURCEID in the above URL correspond
 
 There is no facility (this week) for search or storing of new patients over the FHIR interface.  I can load Patient resources manually.
 
-ResourceId | Given Name | Family Name | PatientID System | PatientID Value 
+Id | Given Name | Family Name | PatientID System | PatientID Value 
  -- | -- | -- | -- | -- 
 1 | Maria | CONTENT-CREATOR-GPI | IHERED&1.3.6.1.4.1.21367.13.20.1000&ISO | IHERED-2567
 2 | Maria | OF-Systelab-MODULAB | IHERED&1.3.6.1.4.1.21367.13.20.1000&ISO | IHERED-2556
