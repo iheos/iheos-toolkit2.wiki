@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[How To Guide]] - 4/6/2017
+
 [[Patient ID Management]] - 4/2/2017
  
 [[FHIR services at EU CAT2017]] - 3/30/2017
