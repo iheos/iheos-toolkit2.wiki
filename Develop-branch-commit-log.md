@@ -1,0 +1,1 @@
+Log messages should be placed here when merges are done to develop branch.  This will be used for the next release notes and deleted afterwards.
