@@ -2,15 +2,205 @@
 
 # Writing Conformance Tests
 
-## The major parts
+## The big picture
 
-### Test client (engine)
+The conformance test environment is made up of four components: conformance tool, test engine, simulators,
+and orchestration. This section gives an overview of these major elements.
 
 ### Conformance tool
 
-### Test definitions
+The conformance tool is the user interface for conformance testing. It pulls together the capabilities of the test
+engine, simulators, and orchestration and presents the user with a consistent view. This tool resides entirely
+in the user interface code running in the browser. It has no server side elements.
+
+### Test engine
+
+The test engine is the server side engine for running and evaluating tests.  Test definitions are stored a testkit.  A
+testkit is a directory containing test definitions.  There a main testkit that resides in the toolkit WAR file which
+contains all the tests delivered with toolkit.  Users can create their own tests in a testkit that resides in the
+External Cache.
+
+The test engine implements an actor, or part of an actor, that initiates a transaction. So the focus of the test engine
+is to send a transaction, receive the response, and grade the response. A transaction can be coded so that it depends
+on the results of a previous transaction, pulling values from already run transactions and inserting them in new
+transactions.
+
+Running a test generates a persistent log. When one test depends on another it does so through the log.
+
+### Simulators
+
+Simulators are mini-implementations of actors, or parts of actors, that receive transactions. Said another, non-IHE way,
+a simulator is a server and the test engine is a client. Each simulator implements one or more IHE actors. When a
+simulator implements multiple actors is it because it is convenient, from a testing perspective, to do so.
+
+A simulator, once created, is always running as long as toolkit is running.  All simulator state is kept in the
+filesystem (external cache).
+
+### Orchestration
+
+To test a transaction implemented by an actor it is necessary to have another actor to test against.  You can think
+of these other actors as test references. The test engine and a collection of simulators make up the test
+references. The system under test (SUT) lives among these testing references, exchanging messages according to
+the design of a test.  This collection of test references that make up the test environment are constructed by
+a processes known as orchestration.
+
+The term orchestration comes of out the literature on Service Oriented Architectures where it is defined as:
+the coordination and arrangement of multiple services exposed as a single aggregate service. The multiple services
+are the test engine and collection of simulators. Together they construct the test environment around the SUT.
+
+Within the conformance tool, this environment initialization is performed automatically given the actor type. The
+initialization includes building supporting simulators, sending Patient Identity Feed messages to Registry
+actors (either simuulator or SUT), and sending messages that load test data.
+
+
+## Test Engine - writing a test
+
+### Structure of a test
+
+A single test is composed of three layers: step, section, and test.
+
+A step is the sending of a single transaction. A step specifies this along with detail of how to send the transaction.
+
+A section is a collection of steps and the order they are to be executed in. When a section is run it attempts
+to run all of its steps. A section terminates when all of
+its steps have been run or one of the steps terminates with an error. A section may be executed independently of
+other sections in the test. Of course this assumes that the section does not depend on the output of another section.
+If a section is dependent on the output of another section and that section has not been run then this section
+will fail.
+
+A test is a collection of sections and the order they will be executed.
+
+### Content of a test
+
+Writing a test starts with the structure of a test definition.  A test is defined as a directory with a proscribed
+structure and contents. We separate the structure of a test from the structure of the testkit holding the test which is
+described in a later section.
+
+A test is a directory with the following contents:
+
+* readme.txt (file)
+* index.idx (file)
+* section (directory)
+
+#### Readme.txt
+
+Readme.txt is what it looks like, a README describing the test. This is the documentation for the overall test.  There
+is other documentation for each section of the test as well.
+
+This file is made up of two parts: the first line and the rest of the file. The first line is a short description of
+the test.  In the conformance tool this first line is displayed next to the test name on the test bar.  The rest of the
+file is a description of the test.  This will be displayed in the conformance tool when the test is opened - the
+test bar is clicked.
+
+The one line title, line 1, is interpreted as plain text. The rest of the file is interpreted as either
+a small subset of Markdown or HTML. The format is determined by examining the file.
+
+#### index.idx
+
+This file specifies the order in which the sections are executed. The file is formatted as plain text.  Each
+line of the file contains one section name.
+
+#### section
+
+This is a directory containing the description of a section.  Here _section_ is not the actual name but instead
+a description.  Each section is a directory and the directory name is the section name.  Index.idx contains these
+directory names.
+
+#### Other directory contents
+
+All other contents of this directory is ignored.  So, if during development of a test you want to exclude one section
+from running then simply remove its name from index.idx.  It is not a section of the test (meaning runnable) until
+it is listed in index.idx.
+
+### Structure of a section
+
+A section (directory) contains the following mandatory files:
+
+* readme.txt
+* testplan.xml
+
+It may contain other files. Usually testplan.xml references other files.  The files it references are to be found
+in this directory.
+
+#### readme.txt
+
+This file contains text in a subset of Markdown syntax or HTML. In the conformance tool this text is displayed when the
+section bar is clicked and opened. Unlike the test readme.txt the first line is not special.  The exact format of the
+file is determined by inspection (if it apprears to be HTML formatting it is interpreted as HTML).
+
+#### testplan.xml
+
+The detailed execution of the section is coded in this XML file.  It is essentially a script and the test engine is
+the interpreter of the script.
+
+The outer wrapper of XML looks like
+
+[source,xml]
+----
+<TestPlan>
+  <Test>11966/submit</Test>  <!--1-->
+  <!--2-->
+</TestPlan>
+----
+<1> Define the test name and section
+<2> Steps go here
+
+Note that the test name and section are defined here AND in the directory structure.  The directory structure
+is used in execution.  Mis-naming here is really confusing for users. Also note the structure of the name
+testname/sectionname. This is used in many places in the test engine.
+
+Test steps are executed in the order listed in the TestPlan.
+
+#### Test steps
+
+A testplan contains one or more steps.
+
+[source,xml]
+----
+<TestStep id="submit">
+  <Goal>   <!--1-->
+  </Goal>
+  <ExpectedStatus>Success</ExpectedStatus>  <!--2-->
+  <ProvideAndRegisterTransaction>   <!--3-->
+    <MetadataFile>filename</MetadataFile>   <!--4-->
+    <Document id="Document01">filename</Document>  <!--5-->
+  </ProvideAndRegisterTransaction>
+</TestStep>
+----
+<1> This is displayed in the conformance tool when you open the step.
+<2> Success, Failure, or PartialSuccess
+<3> Identifies the transaction, Provide and Register is shown in this example
+<4> File containing the metadata
+<5> File containing a document
+
+Test steps are always named, TestStep/@id specifies the name.
+
+The goal is formatted text (Markdown subset) that is
+displayed in the conformance tool.
+
+The expected status codes your expectations. If other is received then an
+error will be generated.
+
+The metadata file is the XML file containing the metadata template.  More on this later.
+
+This example is of a Provide and Register transaction which is used to submit documents. To add documents to the
+test step, store each in its own file and reference them in a Document element.  The filename is always a local
+filename and it is interpreted as coming from the local directory.  The _id_ attribute is the XML _id_ attribute
+of the DocumentEntry (ExtrinsicObject) that is associated with this content.  The Document instruction is optional and
+most transactions do not use it.
+
+All instructions shown, other than Document, are required.
+
+
+## Linking a test to an actor/option for the Conformance tool
+
+## Conformance tool
 
 ### Transaction definitions
+
+### Actor definitions
+
+### Test definitions
 
 ### Actor
 
