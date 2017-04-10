@@ -1,0 +1,90 @@
+:toc:
+
+# Writing Conformance Tests
+
+## The major parts
+
+### Test client (engine)
+
+### Conformance tool
+
+### Test definitions
+
+### Transaction definitions
+
+### Actor
+
+Test writing
+Adding tests to the conformance tool
+Extending the test client
+Extending the conformance tool
+
+## Designing a test
+
+### Concepts
+
+#### Transaction
+
+#### Step
+
+#### Section
+
+#### Test
+
+#### Test collection
+
+### Organizing your tests
+
+
+Tests should be independent
+Dependencies should be only between sections and steps
+Sections can be run one at a time
+All steps in a section are run together
+
+## Writing a test
+
+## Linking a test into the conformance tool
+
+## Structure of a test
+
+### Order of section execution
+
+## Structure of a section
+
+### Order of step execution
+
+## Structure of a step
+
+## Sharing values between test steps
+
+Pub-sub model
+
+## Patient ID management
+
+## Object ID management
+
+## How tests are organized within the Conformance Tool
+
+### Actors
+
+### Options
+
+### Tests
+
+### SUT initialization
+
+## Defining a new actor
+
+## Defining a new transaction
+
+## Defining a new option
+
+## Linking an option to an actor
+
+## Linking a test to a actor/option
+
+## Writing a test step
+
+## Where to put documentation
+
+## Relationship between actors in conformance tool and simulators
