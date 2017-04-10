@@ -2,6 +2,10 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Master branch commit log]] - 4/10/2017
+
+[[Develop branch commit log]] - 4/10/2017
+
 [[Users How To Guide]] - 4/6/2017
 
 [[Connectathon How To Guide]] - 4/6/2017
