@@ -2,7 +2,7 @@
 
 # Writing Conformance Tests
 
-## The big picture
+## The Big Picture
 
 The conformance test environment is made up of four components: conformance tool, test engine, simulators,
 and orchestration. This section gives an overview of these major elements.
@@ -112,7 +112,7 @@ All other contents of this directory is ignored.  So, if during development of a
 from running then simply remove its name from index.idx.  It is not a section of the test (meaning runnable) until
 it is listed in index.idx.
 
-### Structure of a section
+### Content of a section and step
 
 A section (directory) contains the following mandatory files:
 
@@ -142,14 +142,10 @@ The outer wrapper of XML looks like
   <!--2-->
 </TestPlan>
 ----
-<1> Define the test name and section
-<2> Steps go here
-
-Note that the test name and section are defined here AND in the directory structure.  The directory structure
-is used in execution.  Mis-naming here is really confusing for users. Also note the structure of the name
-testname/sectionname. This is used in many places in the test engine.
-
-Test steps are executed in the order listed in the TestPlan.
+<1> Define the test name and section. Note that the test name and section are defined here AND in the directory
+structure.  The directory structure is used in execution.  Mis-naming here is really confusing for users. Also note
+the structure of the name testname/sectionname. This is used in many places in the test engine.
+<2> Steps go here. Test steps are executed in the order listed in the TestPlan.
 
 #### Test steps
 
@@ -157,39 +153,121 @@ A testplan contains one or more steps.
 
 [source,xml]
 ----
-<TestStep id="submit">
-  <Goal>   <!--1-->
+<TestStep id="submit">   <!--1-->
+  <Goal>   <!--2-->
   </Goal>
-  <ExpectedStatus>Success</ExpectedStatus>  <!--2-->
-  <ProvideAndRegisterTransaction>   <!--3-->
-    <MetadataFile>filename</MetadataFile>   <!--4-->
-    <Document id="Document01">filename</Document>  <!--5-->
+  <ExpectedStatus>Success</ExpectedStatus>  <!--3-->
+  <ProvideAndRegisterTransaction>   <!--4-->
+    <MetadataFile>filename</MetadataFile>   <!--5-->
+    <Document id="Document01">filename</Document>  <!--6-->
   </ProvideAndRegisterTransaction>
 </TestStep>
 ----
-<1> This is displayed in the conformance tool when you open the step.
-<2> Success, Failure, or PartialSuccess
-<3> Identifies the transaction, Provide and Register is shown in this example
-<4> File containing the metadata
-<5> File containing a document
-
-Test steps are always named, TestStep/@id specifies the name.
-
-The goal is formatted text (Markdown subset) that is
+<1> Test steps are always named, TestStep/@id specifies the name.
+<2> This is displayed in the conformance tool when you open the step. The goal is formatted text (Markdown subset) that is
 displayed in the conformance tool.
-
-The expected status codes your expectations. If other is received then an
+<3> Success, Failure, or PartialSuccess. The expected status codes your expectations. If other is received then an
 error will be generated.
-
-The metadata file is the XML file containing the metadata template.  More on this later.
-
-This example is of a Provide and Register transaction which is used to submit documents. To add documents to the
+<4> Identifies the transaction, Provide and Register is shown in this example
+<5> File containing the metadata. The metadata file is the XML file containing the metadata template.  More on this later.
+<6> File containing a document. This example is of a Provide and Register transaction which is used to submit documents.
+To add documents to the
 test step, store each in its own file and reference them in a Document element.  The filename is always a local
 filename and it is interpreted as coming from the local directory.  The _id_ attribute is the XML _id_ attribute
 of the DocumentEntry (ExtrinsicObject) that is associated with this content.  The Document instruction is optional and
 most transactions do not use it.
 
 All instructions shown, other than Document, are required.
+
+### Things you need to understand
+
+PID management
+UUID management
+SID management
+UID management
+Metadata attribute ordering
+
+
+### What transactions are offered?
+
+All transactions define unique parameters that are used to code the transaction.  There is also a base set that
+all transactions understand. First the base set.
+
+#### Basic transaction
+
+*MetadataFile* -
+
+*AssignUuids* -
+
+*NoAssignUids* -
+
+*NoConvert* -
+
+*Report* -
+
+*UseReport* -
+
+*ParseMetadata* -
+
+*NoMetadata* -
+
+*SOAPHeader* -
+
+*UseId* -
+
+*UseRepositoryUniqueId* -
+
+*Assertions* -
+
+*XDSb* - Back when XDS.a was a thing, this instruction triggered SOAP and metadata element ordering according to
+XDS.b rules.  XDS.a is deprecated and XDSb is now the default.
+
+*NoPatientId* - By default the specified Patient ID is inserted into all the necessary places. This instructions
+says don't alter the template this way.
+
+*WaitBefore* -
+
+#### HttpTransaction -
+
+#### ImagingDocSetIigRetrieveTransaction -
+
+#### ImagingDocSetRigRetrieveTransaction -
+
+#### ImagingDocSetRetrieveTransaction -
+
+#### ImgDetailTransaction (aka XmlDetailTransaction) -
+
+#### IGQTransaction -
+
+#### IGRTransaction -
+
+#### MPQTransaction -
+
+#### MuTransaction -
+
+#### NullTransaction -
+
+#### PatientIdentityFeedTransaction -
+
+#### ProvideAndRegisterTransaction -
+
+#### RegisterTransaction -
+
+#### RegisterODDETransaction -
+
+#### RetrieveTransaction -
+
+#### StoredQueryTransaction -
+
+#### StsTransaction -
+
+#### XCQTransaction -
+
+#### XCRTransaction -
+
+#### XDRProvideAndRegisterTransaction -
+
+#### WADOTransaction -
 
 
 ## Linking a test to an actor/option for the Conformance tool
