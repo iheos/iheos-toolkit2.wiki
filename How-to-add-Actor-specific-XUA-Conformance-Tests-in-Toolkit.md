@@ -1,7 +1,7 @@
 # How to add Actor-specific XUA Conformance Tests in Toolkit
 
 ## Pre-requisites
-You must have properly configured the ACTOR_OPTIONS Java List in Build<Actor>OrchestrationButton class. 
+You must have properly configured the ACTOR_OPTIONS Java List in Build[Actor]OrchestrationButton class. 
 
 See this page for more information on how XUA tests are configured in toolkit: https://github.com/usnistgov/iheos-toolkit2/wiki/Adding-an-Option-Tab-to-the-Conformance-Test-Tool
 
