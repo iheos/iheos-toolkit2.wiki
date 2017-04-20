@@ -26,5 +26,5 @@ III. Move the new XUA test to the local testkit folder
         1. Click the "Create EC testkit structure" button. This should respond with "-- Success!" and a testkit folder should have been created in your external directory like so: [ec_dir]\environment\default\testkits.
         2. Click the "Reindex Test Kits" button.
 2. Move the new XUA test to your local tests folder which should be locatable in this path [ec_dir]\environment\default\testkits\default\tests.
-3. To verify a new test is accessible from the Toolkit web application, navigate to the appropriate actor in the Conformance Tests tab and click on the XUA Option tab. Your new test should be displayed in the test collection.
+3. To verify the new XUA test is accessible from the Toolkit web application, navigate to the appropriate actor in the Conformance Tests tab and click on the XUA Option tab. Your new test should be displayed in the test collection.
 
