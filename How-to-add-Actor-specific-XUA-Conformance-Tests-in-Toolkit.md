@@ -15,16 +15,16 @@ I. Create an XUA test folder
 
 II. Update the testplan.xml file for each section in the test folder as described below
 1. Update the Test element text value to [testId]/[section]. For example, <Test>12309_Xuabad/finddocs</Test>.
-2. If an invalid assertion is used... (see the Status Code column value of the Gazelle's XUA assertion username table in the Google Docs link)
-a. Update the ExpectedStatus element text value to "Fault" in the testplan.xml. ("Fault" represents a SOAP Fault.)
-b. Remove any assertions and/or ExpectedContents elements in testplan.xml.
+2. If an invalid assertion is used... (see the Status Code column value of the Gazelle's XUA assertion username table in the Google Docs link).
+     1. Update the ExpectedStatus element text value to "Fault" in the testplan.xml. ("Fault" represents a SOAP Fault.)
+     2. Remove any assertions and/or ExpectedContents elements in testplan.xml.
 3. For valid assertions (such as the Xuagood or Xuaauthzconsent) there are two possible values for ExpectedStatus. If the test has a dependency and it is not expected to be run/available, set the ExpectedStatus to "Failure". The main purpose of this test is only to test SAML. If the test has no dependency and is expected to Pass, set the ExpectedStatus value to "Success".
 
 III. Move the new XUA test to the local testkit folder
 1. If a local testkit folder doesn't exist, create it.
-a. Using the XDS Toolkit web application, click the Toolkit configuration link on the left menu. This opens the Configure XDS Toolkit page. 
-i. Click the "Create EC testkit structure" button. This should respond with "-- Success!" and a testkit folder should have been created in your external directory like so: [ec_dir]\environment\default\testkits.
-ii. Click the "Reindex Test Kits" button.
-b. Move the new XUA test to your local tests folder which should be locatable in this path [ec_dir]\environment\default\testkits\default\tests.
-c. Using the web application, navigate to the appropriate actor in the Conformance Tests tab and click on the XUA Option tab. Your new test should be displayed in the test collection.
+    1. Using the XDS Toolkit web application, click the Toolkit configuration link on the left menu. This opens the Configure XDS Toolkit page. 
+        1. Click the "Create EC testkit structure" button. This should respond with "-- Success!" and a testkit folder should have been created in your external directory like so: [ec_dir]\environment\default\testkits.
+        2. Click the "Reindex Test Kits" button.
+2. Move the new XUA test to your local tests folder which should be locatable in this path [ec_dir]\environment\default\testkits\default\tests.
+3. To verify a new test is accessible from the Toolkit web application, navigate to the appropriate actor in the Conformance Tests tab and click on the XUA Option tab. Your new test should be displayed in the test collection.
 
