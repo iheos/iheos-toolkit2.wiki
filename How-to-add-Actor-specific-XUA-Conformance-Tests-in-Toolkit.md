@@ -13,7 +13,7 @@ I. Create an XUA test folder
 2. Update the collections.txt file in the test folder and set it to "[actor]_xua". Use the actor code as described in pre-requisite section, namely, the one specified in the ACTOR_OPTIONS Java List.
 3. Update readme.txt in the test folder and add/remove description as needed and indicate the use of SAML assertion. For example, adding the following note is helpful "Uses SAML assertion username as encoded in the test plan name."
 
-II. Update the testplan.xml file for each section in the test folder as described below
+II. For each section in the test folder update the testplan.xml 
 1. Update the Test element text value to [testId]/[section]. For example, <Test>12309_Xuabad/finddocs</Test>.
 2. If an invalid assertion username such as Xuabad is used... (see the Status Code column value of the Gazelle's XUA assertion username table in the Google Docs link).
      1. Update the ExpectedStatus element text value to "Fault" in the testplan.xml. ("Fault" represents a SOAP Fault.)
