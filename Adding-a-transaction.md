@@ -98,6 +98,13 @@ TransactionType is found in gov.nist.toolkit.configDatatypes.client.  Each trans
 
 ## Instructions inside a transaction that are supported by BasicTransaction
 
+**MetadataFile** - message template is never coded inside the testplan file.  This references it.  It is always a plain filename - in the same directory.<br />
+**AssignUuids** - Assign ids UUID format values before sending. Default is to send symbolic values.<br />
+**NoAssignUids** - do not assign *.uniqueId values.  By default unique OIDs are generated and inserted. This prevents that behaviour.<br />
+**NoConvert** - some templates are coded in ebRIM version 3 and some older ones are code in ebRIM version 2 (back in the XDS.a days).  This prevents the automatic conversion to ebRIM 3. Used when generating negative tests where you intentionally break something.<br />
+**Report** - using XPath, extract a value from the submission and stuff it in the log file.<br />
+**UseReport** - grab the named value from the referenced test log file and stuff it into the message being sent.  A variable name, usually in $name$ format, is coded into the message template allowing you to control where the value is inserted.
+
 ## Validating the response message
 
 
