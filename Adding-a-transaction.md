@@ -54,11 +54,25 @@ There are two types of template modification,  automatic and parameter-based.  A
 
 The parameter-based modifications use the Report/UseReport mechanism.  This is a publish/subscribe mechanism used between testplan steps.  Report always happens before UseReport. Report/UseReport are two instructions supported by BasicTransaction so they are available to any transaction that defers to BasicTransaction in its parseTransaction method. Without going into details here, Report/UseReport use XPATH to extract values from a message or insert values.
 
+parseInstruction used the call sequence
+
+    soapCall(request);
+    result = getSoapResult();
+
+to send the soap message (supplying the Body) and get back the response message (result).  See the section below on how to validate the response message.
+
 ## Registering the test client implementation of the transaction
+
+The test client executes the transaction with its interpreter.  To get your new transaction installed as an extension of the interpreter, it must be added to the StepContext class in the run() method within the code segment that starts with
+
+    switch (instruction_name) {
+
+Here instruction_name is something like StoredQueryTransaction.
 
 ## Building the TransactionType enum entry
 
 ## Instructions inside a transaction that are supported by BasicTransaction
 
+## Validating the response message
 
 
