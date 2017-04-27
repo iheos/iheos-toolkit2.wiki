@@ -10,9 +10,9 @@ Start by creating a transaction class (named *Transaction where * is your transa
 BasicTransaction is an abstract which includes these abstract methods which must be defined:
 
     protected abstract String getRequestAction();
-    protected abstract void run(OMElement request) throws Exception;
+    protected abstract String getBasicTransactionName();
     protected abstract void parseInstruction(OMElement part) throws XdsInternalException, MetadataException;
-    protected abstract String getBasicTransactionName(); // trans name without possible .as suffix
+    protected abstract void run(OMElement request) throws Exception;
 
 ### getRequestAction()
 
@@ -31,4 +31,13 @@ This defines the transaction code - a concept only within toolkit.
     protected String getBasicTransactionName() {
 	return "sq";
     }
+
+Each transaction supported has a unique transaction code which is defined in two places, here in the test client and in the global enum TransactionType.  They must match. For details on building the new TransactionType entry see dedicated to that topic below.
+
+### parseInstruction(OMElement part)
+
+
+## Registering the test client implementation of the transaction
+
+## Building the TransactionType enum entry
 
