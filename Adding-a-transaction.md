@@ -122,3 +122,12 @@ There are a few important points.
 
 **step_failure = true** - in the context of the BasicTransaction class triggers the error reporting. See validate_registry_response_no_set_status() for example code.
 
+# Building a new transaction into a simulator
+
+At the moment all the simulators are in the simulators module (catchy name).  The Responding Gateway simulator implementation is found at gov.nist.toolkit.simulators.sim.rg.RGActorSimulator.
+
+To add a transaction to this simulator you will start by adding a new case to the switch statement in the run() method. Note the dependence on the TransactionType enum. 
+
+The class ValidationContext (common.vc in this method) controls the validation.  It starts from the outside (SOAP Envelope) and works its way inward. For XCPD you can do all the SOAP validation through parameters settings in common.vc.  For the message body you are in new territory.
+
+ 
