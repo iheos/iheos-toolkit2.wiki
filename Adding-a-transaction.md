@@ -103,7 +103,16 @@ TransactionType is found in gov.nist.toolkit.configDatatypes.client.  Each trans
 **NoAssignUids** - do not assign *.uniqueId values.  By default unique OIDs are generated and inserted. This prevents that behaviour.<br />
 **NoConvert** - some templates are coded in ebRIM version 3 and some older ones are code in ebRIM version 2 (back in the XDS.a days).  This prevents the automatic conversion to ebRIM 3. Used when generating negative tests where you intentionally break something.<br />
 **Report** - using XPath, extract a value from the submission and stuff it in the log file.<br />
-**UseReport** - grab the named value from the referenced test log file and stuff it into the message being sent.  A variable name, usually in $name$ format, is coded into the message template allowing you to control where the value is inserted.
+**UseReport** - grab the named value from the referenced test log file and stuff it into the message being sent.  A variable name, usually in $name$ format, is coded into the message template allowing you to control where the value is inserted.<br />
+**ParseMetadata** - parse and validate the metadata before sending.  Default is true.<br />
+**NoMetadata** - disable all metadata processing in the submission.<br />
+*SOAPHeader** - insert verbatim this chunk of XML into the SOAP header. May be specified multiple times to add multiple XML elements.<br />
+**UseId** - discussed above.<br />
+**UseRepositoryUniqueId** - force a repositoryUniqueId value<br />
+**Assertions** - assertions (XPath) that evaluate the result.  An advanced topic beyond this page.<br />
+**NoPatientId** - do not auto-insert the Patient ID into the message.  Used for hard-coding Patient IDs into a test.<br />
+**WaitBefore** - delay the number of specified milliseconds before sending this transaction.<br />
+
 
 ## Validating the response message
 
