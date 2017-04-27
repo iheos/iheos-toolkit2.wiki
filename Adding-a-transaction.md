@@ -80,7 +80,11 @@ To pull these concepts together, here is an example StoredQueryTransaction from 
       </ExpectedContents>
     </StoredQueryTransaction>
 
-There are two things shown here not yet explained.  UseId is a bit like Report/UseReport except the Report part is automatic.  Anytime a message (transaction) is generated there are a few things automatically included in the log unless explicitly disabled (via the appropriate instruction). This UseId instruction implies that in the relative test directory (part of the testkit) referenced by testdir, there 
+There are two things shown here not yet explained.  
+
+UseId is a bit like Report/UseReport except the Report part is automatic.  Anytime a message (transaction) is generated there are a few things automatically included in the log unless explicitly disabled (via the appropriate instruction). This UseId instruction implies that in the relative test directory (part of the testkit) referenced by testdir (test 12346, section single_doc), there is a transaction that did a submission in step submit_doc. The log file, in the AssignedPatientId portion of the log (here section is not the same as the part of a test - test/section/step, it is an unfortunate reuse of the term section) contains the patient ID that was assigned through the automatic mechanism to the metadata object identified as SubmissionSet01 (coded as <RegistryPackage id="SubmissionSet01"/>). In the message template (part of this test step) the symbol $patient_id$ will be replace everywhere it is used.  Here everywhere means as a value of an XML attribute or text node.
+
+ExpectedContents use used exclusively with Stored Query, it is a short hand notation for indicating the contents that should be returned in the query. The execution engine for this is found at gov.nist.toolkit.testengine.engine.Validator.  Look there to see what patterns are available.
 
 ## Building the TransactionType enum entry
 
