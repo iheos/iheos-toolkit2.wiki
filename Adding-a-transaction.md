@@ -36,8 +36,29 @@ Each transaction supported has a unique transaction code which is defined in two
 
 ### parseInstruction(OMElement part)
 
+This method parses the Step portion of a testplan.  This is where all the transaction-specific commands are defined. What parameters are necessary for your transaction?  I cannot guess. But the parsing happens here and the state generated from the parsing is saved in this class.  
+
+BasicTransaction defines a large number of parameters that are usable by most transactions so at the end of this method is usually a call to parseBasicInstruction() which is defined in BasicTransaction (the parent class).  I suggest reviewing StoredQueryTransaction, BasicTransaction, and maybe some others to see what parameters are defined.
+
+The parameter to this method is the XML element defining the instruction in the testplan (within the Step).  This uses the Apache OM XML parser (as does the rest of toolkit).
+
+### run(OMElement request)
+
+This executes the transaction. Toolkit supplies the SOAP Envelope, Header, and the Body element.  Request is the XML that will be stuffed into the Body element of the SOAP message. 
+
+Toolkit almost always depends on the develop to code a template for the request message that is then modified as needed for the way it is to be executed. 
+
+#### Template modification
+
+There are two types of template modification,  automatic and parameter-based.  Automatic refers to things that are used so much that they are automatic unless disabled via an instruction (interpreted by BasicTransaction usually).  Examples of this are AssignUuids, NoAssignUids, NoPatientId.
+
+The parameter-based modifications use the Report/UseReport mechanism.  This is a publish/subscribe mechanism used between testplan steps.  Report always happens before UseReport. Report/UseReport are two instructions supported by BasicTransaction so they are available to any transaction that defers to BasicTransaction in its parseTransaction method. Without going into details here, Report/UseReport use XPATH to extract values from a message or insert values.
 
 ## Registering the test client implementation of the transaction
 
 ## Building the TransactionType enum entry
+
+## Instructions inside a transaction that are supported by BasicTransaction
+
+
 
