@@ -69,7 +69,9 @@ The test client executes the transaction with its interpreter.  To get your new 
 
 Here instruction_name is something like StoredQueryTransaction.
 
-To pull these concepts together, here is an example StoredQueryTransaction from the testkit
+## To pull these concepts together... 
+
+here is an example StoredQueryTransaction from the testkit
 
      <StoredQueryTransaction>
       <MetadataFile>query.xml</MetadataFile>
