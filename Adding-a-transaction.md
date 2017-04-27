@@ -69,6 +69,19 @@ The test client executes the transaction with its interpreter.  To get your new 
 
 Here instruction_name is something like StoredQueryTransaction.
 
+To pull these concepts together, here is an example StoredQueryTransaction from the testkit
+
+     <StoredQueryTransaction>
+      <MetadataFile>query.xml</MetadataFile>
+      <UseId testdir="../../12346/single_doc" id="SubmissionSet01" symbol="$patient_id$" 
+        step="submit_doc" section="AssignedPatientId"/>
+      <ExpectedContents>
+        <ObjectRefs count="6"/>
+      </ExpectedContents>
+    </StoredQueryTransaction>
+
+There are two things shown here not yet explained.  UseId is a bit like Report/UseReport except the Report part is automatic.  Anytime a message (transaction) is generated there are a few things automatically included in the log unless explicitly disabled (via the appropriate instruction). This UseId instruction implies that in the relative test directory (part of the testkit) referenced by testdir, there 
+
 ## Building the TransactionType enum entry
 
 ## Instructions inside a transaction that are supported by BasicTransaction
