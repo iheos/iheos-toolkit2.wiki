@@ -90,6 +90,12 @@ ExpectedContents use used exclusively with Stored Query, it is a short hand nota
 
 ## Building the TransactionType enum entry
 
+TransactionType is found in gov.nist.toolkit.configDatatypes.client.  Each transaction must be defined here. You should only have to add your entry at the top.  Some parameters worth discussing are:
+
+**name** - this is the pretty name that will show up in displays<br />
+**code** -  this is the code that will be used in system configuration files (External Cache actors directory) to specify an endpoint.<br />
+**requestAction, responseAction** - yes, this partially duplicates what is in the *Transaction class.
+
 ## Instructions inside a transaction that are supported by BasicTransaction
 
 ## Validating the response message
