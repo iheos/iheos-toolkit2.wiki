@@ -116,4 +116,9 @@ TransactionType is found in gov.nist.toolkit.configDatatypes.client.  Each trans
 
 ## Validating the response message
 
+This is built into the transaction implementation class.  The RegistryResponse validator is built into the BasicTransaction class in the method validate_registry_response_no_set_status(). It is mis-named a bit.  It does set the status based on validation.  Oops.  For a new transaction you will probably be adding code.
+
+There are a few important points. 
+
+**step_failure = true** - in the context of the BasicTransaction class triggers the error reporting. See validate_registry_response_no_set_status() for example code.
 
