@@ -124,10 +124,53 @@ There are a few important points.
 
 # Building a new transaction into a simulator
 
+## The actual simulator code
+
 At the moment all the simulators are in the simulators module (catchy name).  The Responding Gateway simulator implementation is found at gov.nist.toolkit.simulators.sim.rg.RGActorSimulator.
 
 To add a transaction to this simulator you will start by adding a new case to the switch statement in the run() method. Note the dependence on the TransactionType enum. 
 
-The class ValidationContext (common.vc in this method) controls the validation.  It starts from the outside (SOAP Envelope) and works its way inward. For XCPD you can do all the SOAP validation through parameters settings in common.vc.  For the message body you are in new territory.
+The class ValidationContext (common.vc in this method) controls the validation.  It starts from the outside (SOAP Envelope) and works its way inward. For XCPD you can do all the SOAP validation through parameters settings in common.vc.  For the message body you are in new territory. You will probably use
 
- 
+    vc.isRequest = true;
+    vc.isSimpleSoap = true;
+    vc.isXC = true;  // cross community
+    vc.xds_b = true;
+    vc.hasSoap = true;
+    vc.hasHttp = true;
+
+Errors are reported via
+
+    er.err(Code.XDSRegistryError, "RG Internal Error - cannot find SoapMessageValidator instance", "RespondingGatewayActorSimulator", "");
+
+If you need to retrieve settings from the simulator configuration, an example is
+
+    SimulatorConfigElement asce = getSimulatorConfig().getUserByName(SimulatorProperties.homeCommunityId);
+    String configuredHomeCommunityId = asce.asString();
+
+## Linking the simulator code into the simulator configuration
+
+Editing the simulator class, in the previous section, allows you to create an implementation of the transaction in the simulator (server side stuff).  But, you still need to tell the simulator config that you've added a new transaction.  For that go to
+
+    gov.nist.toolkit.actortransaction.client.ActorType
+
+which is another enum. Looking at the Responding Gateway entry
+
+    RESPONDING_GATEWAY(
+            "Responding Gateway",
+            Arrays.asList("RESP_GATEWAY"),
+            "rg",
+            "gov.nist.toolkit.simulators.sim.rg.RGADActorSimulator",
+            Arrays.asList(TransactionType.XC_QUERY, TransactionType.XC_RETRIEVE),
+            true,
+            null
+    ),
+
+First note that the class specified as the implementation, RGADActorSimulator is not the same as the one just reviewed.  This is because the Responding Gateway is a compound simulator.  It is a combination of several simpler simulators integrated into one unit.  The class we just reviewed offers the basic Responding Gateway implementation.  This RGADActorSimulator offers the variety where there is an integrated Document Repository and Document Registry.  When you configure this simulator into a test scenario you the all three actors in one.  This compound class mostly routes requests to the proper simulator.  
+
+Back to the simulator type enum.  The key parameters to pay attention to are the second from the last (true) and the third from the last (Arrays.asList(...)).
+
+The second from the last (true) tells the simulator management system whether to offer this type in the Simulator Manager UI tool.  Not all actor types described here are actually backed by simulators.  ActorType has other uses.  Setting this value to true says this is a real simulator and it can be offered in the Simulator Manager.
+
+The third from last is the list of transactions this simulator accepts.  This is not used for validation, that is in the implementing class.  Instead this controls the generation of the simulator configuration file and display. When an instance of a simulator is created, SOAP endpoints will be automatically generated for each transaction in this list.
+
