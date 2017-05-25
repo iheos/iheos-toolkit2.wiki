@@ -25,3 +25,9 @@ We will assume that toolkit is running on the URL http://myhost:8080/xdstools4. 
 http://myhost:8080/xdstools4/testdoc - will display the index of all tests in the default environment and default test session
 
 http://myhost:8080/xdstools4/testdoc/11999 - will display the documentation for test 11999 in the default environment and default test session
+
+http://myhost:8080/xdstools4/testdoc/myenvironment/mytestsession - will display the index of all tests in the myenvironment environment and mytestsession test session
+
+http://myhost:8080/xdstools4/testdoc/myenvironment/mytestsession/11999 - will display the documentation for test 11999 in the myenvironment environment and mytestsession test session
+
+If the parameters on the URL cannot be adequately understood it will navigate to the index of the default environment and default test session.
