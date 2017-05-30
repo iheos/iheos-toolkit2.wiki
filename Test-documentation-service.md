@@ -18,6 +18,12 @@ Prior to that in the search path is the area named for the current test session 
 
 So, assuming that all these optional test kits are populated, there are three test kits in the search path.
 
+## Documentation formatting
+
+The tool scans the test kits, the internal-to-toolkit test kit, the shared test kit in the external cache, and the private test kit in the external cache (private/shared from the point of view of an individual test session) as a collection of browsable web pages.  The content, in real time, is pulled from the test definitions.  That way it is always up to date with the service.
+
+The service pulls content from the test-specific readme.txt, the section-specific readme.txt, and the Goals part of the testplan files and generates the formatted HTML output. BTW, the readme.TXT files can be text/plain or text/html.  It looks nicer if they are text/html.
+
 ## Test documentation service
 
 We will assume that toolkit is running on the URL http://myhost:8080/xdstools4.  So then the following URLs are defined.
