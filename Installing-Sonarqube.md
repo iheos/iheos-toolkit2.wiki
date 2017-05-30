@@ -99,7 +99,7 @@ Then, edit the maven *settings.xml* file and add the following profile:
 To have launchd start sonarqube now and restart at login:
   `brew services start sonarqube`
 Or, if you don't want/need a background service you can just run:
-  `ssonar console`
+  `sonar console`
 
 To access Sonarqube webpage, just open your web browser and load http://localhost:9000/
 
@@ -115,7 +115,7 @@ To install a plugin you can either use the update center or download the jar of 
 
 How to install extra SonarQube plugins: [http://docs.sonarqube.org/display/SONAR/Update+Center](http://docs.sonarqube.org/display/SONAR/Update+Center)
 
-Exemple of plugin installation (groovy): [http://docs.sonarqube.org/display/SONAR/Groovy+Plugin](http://docs.sonarqube.org/display/SONAR/Groovy+Plugin)
+Example of plugin installation (groovy): [http://docs.sonarqube.org/display/SONAR/Groovy+Plugin](http://docs.sonarqube.org/display/SONAR/Groovy+Plugin)
 
 ## Resources ##
 
