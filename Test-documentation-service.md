@@ -34,9 +34,43 @@ The content listed so far is assembled onto a single web page, the index page. I
 
 The following details are displayed for a test.
 
-Test: test id<br />
-Description: the test's readme.txt file, first line<br />
-Profile: by scanning the test's collections.txt file<br />
+**Test**: test id<br />
+**Description**: the test's readme.txt file, first line<br />
+**Profile**: by scanning the test's collections.txt file<br />
+**Description**: the test's readme.txt file, content starting with line 1.  This is added raw from the file. Obviously this displays better if in HTML.<br />
+** Listing of sections**: taken from the index.idx file - gives section ids in order of execution
+
+For each section:
+
+**Section name**: same as section directory name<br />
+Section documentation: this a raw dump of the section's readme.txt file with minimal conversion of double blank lines to HTML paragraph tags.<br />
+Within in each section is the steps.  For each step...
+
+### Actor map
+
+            XCQ : 'Responding Gateway',
+            XCR : 'Responding Gateway',
+            IGR : 'Initiating Gateway',
+            ImagingDocSetIigRetrieve : 'Imaging Initiating Gateway',
+            StoredQuery : 'XDS',
+            Register : 'XDS',
+            Mu : 'XDS',
+            ImagingDocSetRetrieve : 'Imaging Document Source',
+            XDRProvideAndRegister : 'Document Recipient'
+
+
+### Transaction map
+
+            XCQ : 'Cross Community Query',
+            XCR : 'Cross Community Retrieve',
+            IGR : 'Stored Query',
+            ImagingDocSetIigRetrieve : 'RAD-69',
+            StoredQuery : 'Stored Query',
+            Register : 'Register',
+            Mu : 'Metadata Update',
+            ImagingDocSetRetrieve : 'Imaging Document Set Retrieve',
+            XDRProvideAndRegister : 'Provide and Register'
+
 
 ## Documentation formatting
 
