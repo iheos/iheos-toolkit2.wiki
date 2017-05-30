@@ -18,6 +18,18 @@ Prior to that in the search path is the area named for the current test session 
 
 So, assuming that all these optional test kits are populated, there are three test kits in the search path.
 
+## Scanning the test kits
+
+Here is the process for scanning the test kits and producing the output.
+
+For each test kit, scan the _actorcollections_ directory and get the actor id and name for each actor. Actor ids containing an underscore in the name identify options.  No underscore means the is is for an actor.  
+
+This is used to produce the top level _Actor Types_ listing.
+
+For each actor type, list the options.
+
+The content listed so far is assembled onto a single web page, the index page. It includes a top-level listing for each test.  By top-level listing I mean a display of its id and title.  The full documentation for the individual tests is not generated until requested by clicking on a link.  Each test, as listed, is a link to this contents.
+
 ## Documentation formatting
 
 The tool scans the test kits, the internal-to-toolkit test kit, the shared test kit in the external cache, and the private test kit in the external cache (private/shared from the point of view of an individual test session) as a collection of browsable web pages.  The content, in real time, is pulled from the test definitions.  That way it is always up to date with the service.
