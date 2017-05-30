@@ -46,6 +46,19 @@ For each section:
 Section documentation: this a raw dump of the section's readme.txt file with minimal conversion of double blank lines to HTML paragraph tags.<br />
 Within in each section is the steps.  For each step...
 
+The transaction id is extracted from the testplan step. The actor id is extracted from the transaction id.  The tables show the translation from the ids to displayable strings.
+
+If the transaction id or actor id are not listed below, it is assumed that this is a validation-only step (no transaction generated).  Transactions and validations are identified in the display by headings of their type.
+
+If the transaction (validation) has a Goal element, the contents (text) of that element are added to the display.
+
+The transaction and actor types are displayed. If the transaction is a Stored Query then the query file is scanned, the query id extracted and its name is looked up and displayed.
+
+The expected status is displayed along with expected error code and message if appropriate.
+
+If the transaction includes an assertion section then that content is formatted and displayed.
+
+
 ### Actor map
 
             XCQ : 'Responding Gateway',
