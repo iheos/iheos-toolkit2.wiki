@@ -25,20 +25,20 @@ Nearly the first thing that happens at the start of an incoming request is that
 
 is called.  Here we capture the SimId off the URI and stash it using SimTracker:setContext(SimContext cxt).  SimContext contains the SimId.  Later when we need it we use SimTracker:getContext() to retrieve the SimId.  Obviously this could be used to manage more context than just SimId.
 
-
-and
+Next we must acknowledge that HAPI has a lot of magic going on related to managing Resource. The short story is that for each resource type managed by the server there is a class which looks like this:
     
     class PatientResourceProvider implements IResourceProvider
 
-Toolkit structure and HAPI structure are quite different.  HAPI is a server.  Toolkit is a collection of servers sitting behind a single servlet.  Each of these servers is called a simulator.  This structure requires more context be carried around than HAPI allows in its structure.  So, a hack is born.  
+this class is linked to a resource type by the overridden method
 
-Our servlet, ExampleRestfulServlet has a method 
+    	@Override
+	public Class<Patient> getResourceType() {
+		return Patient.class;
+	}
 
-    void initializeRequestHandler(String requestFullPath)
+At system startup time HAPI scans known class that implement IResourceProvider, builds an instance and calls this method.  It maintains a table linking the name of the resource (actually the class) to the Provider.  The Provider contains all the actions you ask for on a resource.
 
-which gets called at the start of each request.  After parsing the simulator endpoint, we
-
-    SimTracker.setContext(new SimContext(simId));
+So the 
 
 where SimContext is a simple container for the simId. Later in 
 
