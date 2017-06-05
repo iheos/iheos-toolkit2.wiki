@@ -71,5 +71,39 @@ There are a lot of others.  They are defined in ca.uhn.fhir.rest.annotation.
 
 == What services does HAPI provide us?
 
+HAPI is a full FHIR server (as best I can tell) and actually does too much for us. It is an implementation and we need to build a test tool.  The needs are different.  We started with ExampleRestfulServlet because it bypasses a lot of the automatic things HAPI could do for us.  That's the good news.  The bad news is there are now some things we have to do on our own.  What? Basically the entire back end.  But that's were we want to plug in toolkit so that's ok.
 
+== Resource Db
+
+ResDb is the FHIR equivalent of SimDb for our SOAP based simulators.  It is separate because it has different requirements.  It has enough in common that the class ResDb extends SimDb so the resource DB is actually an extension of the sim (SOAP) DB.
+
+FHIR simulators (or resource sims - haven't settle on a name yet) have the same top level naming structure.  A sim is named
+
+    testsession__name
+
+note that like simdb, that is a double underscore a separator.  Name must be unique within the test session.  It will likely be enforced that a SOAP sim and a FHIR sim cannot have the same name just for better understanding but there is not yet a technical reason for that restriction.
+
+The top level structure of the db similar to simdb:
+
+    fhir/
+    sim_type.txt
+    simid.txt
+    simindex/
+
+where
+
+*fhir* directory holds the main contents of the simulator<br />
+*sim_type.txt* is the simulator type<br />
+*simid.txt* is the simulator id<br />
+*simindex* is new.  It is the storage area for the search engine Lucene which we use to index and search FHIR resources.  Our code does not manage the contents of this directory, Lucene does.  More on this later.
+
+Inside the *fhir* directory, in a fashion similar to SOAP simulators, there is a directory per operation. One obvious example is PUT. This directory holds all the submitted content.
+
+Each directory under *PUT* is a toolkit event:
+
+    2017_03_22_11_57_43_324/
+        date.ser
+        Patient1.json
+
+which is timestamp name of a submission event.  Inside it is the date of submission (really the same information that is on the directory but in an easy format for code to pull) and the stored resource in JSON format.  The file name is the resource type followed by the index which is assigned locally when it is stored.
 
