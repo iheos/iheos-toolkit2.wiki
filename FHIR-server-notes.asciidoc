@@ -1,4 +1,8 @@
-This FHIR server is based on the HAPI open source server.  These notes discuss how it was modified to link in toolkit and more specifically toolkit simulators.  First the high level view.
+This FHIR server is based on the HAPI open source server.  These notes discuss how it was modified to link in toolkit and more specifically toolkit simulators.  
+
+:toc:
+
+== HAPI/Toolkit integration - a high level view.
 
 HAPI is a FHIR server.  Toolkit is a collection of servers.  We call those individual servers simulators.  They have their own context maintained in the external cache in simdb.  Here we are trying to convert HAPI to serve the same high level structure where the endpoint (URL) has within it coded the simulator identity.  So first a little HAPI.
 
