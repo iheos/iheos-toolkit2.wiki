@@ -1,4 +1,4 @@
-== Tooklit/HAPI integration
+= Tooklit/HAPI integration
 :toc:
 
 This FHIR server is based on the HAPI open source server.  These notes discuss how it was modified to link in toolkit and more specifically toolkit simulators.  
