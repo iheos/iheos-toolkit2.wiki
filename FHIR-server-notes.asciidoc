@@ -140,3 +140,6 @@ and return it through HAPI invocation
 
 To look at what this means in terms of Lucene we have to open up the code where we indexed the resource.
 
+== Indexing resources
+
+This is the work of the class SimIndexer
