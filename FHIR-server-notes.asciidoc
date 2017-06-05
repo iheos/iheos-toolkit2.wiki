@@ -8,6 +8,8 @@ HAPI is a FHIR server.  Toolkit is a collection of servers.  We call those indiv
 
 We start with ExampleRestfulServlet which is, in the HAPI distribution, an example of their RestfulServer which itself extends HttpServlet. (ExampleRestfulServlet extends RestfulServer extends HttpServlet). We have to modify both ExampleRestfulServlet and the base RestfulServer to manage our simulator mappings.
 
+== Managing simulator identities
+
 The first issue to overcome is managing the SimId, the identifier for a specific simulator. There is no place in the RestfulServer to hide it.  So we introduce a hack. It is the class
 
     class SimTracker
@@ -28,6 +30,8 @@ Nearly the first thing that happens at the start of an incoming request is that
     ExampleRestfulServlet:initializeRequestHandler(String requestFullPath)
 
 is called.  Here we capture the SimId off the URI and stash it using SimTracker:setContext(SimContext cxt).  SimContext contains the SimId.  Later when we need it we use SimTracker:getContext() to retrieve the SimId.  Obviously this could be used to manage more context than just SimId.
+
+== HAPI management of FHIR Resources
 
 Next we must acknowledge that HAPI has a lot of magic going on related to managing Resource. The short story is that for each resource type managed by the server there is a class which looks like this:
     
