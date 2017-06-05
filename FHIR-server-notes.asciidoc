@@ -142,4 +142,25 @@ To look at what this means in terms of Lucene we have to open up the code where 
 
 == Indexing resources
 
-This is the work of the class SimIndexer
+To be able to search for a Resource we must index it.  There are a number of per-resource-type files that must be created to create and use an index.
+
+gov.nist.toolkit.fhirServer.*XResourceProvider* - this is the main class managing Resource X<br />
+gov.nist.toolkit.fhir.resourceIndexer.*X* - this is the index builder for Resource X<br />
+
+A good place to start is the class gov.nist.toolkit.fhir.resourceIndexer.Base which is the base class for resource indexers.  It's build method looks like:
+
+    ResourceIndex build(def json, SimResource simResource) {
+        ResourceIndex ri = new ResourceIndex()
+        String resourceType = json.resourceType
+        ri.add(new ResourceIndexItem('type', resourceType))
+        String id = json.id
+        ri.add(new ResourceIndexItem('id', id))
+        return ri
+    }
+
+The ResourceIndex has two items added to it, type and id.  These are the two most basic indexes and are necessary for basic lookup. Notice they look a lot like properties.  ResourceIndex is the primary data structure for interfacing with Lucene. It contains
+
+    List<ResourceIndexItem> items = []
+    String path
+
+where items is the list of properties we are defining above when we describe Resources and path which is the location in the ResDb where the Resource is stored. New ResourceIndex objects get written to and read from the Lucene database via the class ResDbIndexer. This database is stored in the ResDb under the directory simindex/ that was mentioned above.
