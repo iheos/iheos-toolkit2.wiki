@@ -1,16 +1,10 @@
-ExampleRestfulServlet - the FHIR server
+This FHIR server is based on the HAPI open source server.  These notes discuss how it was modified to link in toolkit and more specifically toolkit simulators.  First the high level view.
 
-    class ExampleRestfulServlet extends RestfulServer
+HAPI is a FHIR server.  Toolkit is a collection of servers.  We call those individual servers simulators.  They have their own context maintained in the external cache in simdb.  Here we are trying to convert HAPI to serve the same high level structure where the endpoint (URL) has within it coded the simulator identity.  So first a little HAPI.
 
-and
+We start with ExampleRestfulServlet which is, in the HAPI distribution, an example of their RestfulServer which itself extends HttpServlet. (ExampleRestfulServlet extends RestfulServer extends HttpServlet). We have to modify both ExampleRestfulServlet and the base RestfulServer to manage our simulator mappings.
 
-    class RestfulServer extends HttpServlet implements IRestfulServer<ServletRequestDetails>
-
-and
-    
-    class PatientResourceProvider implements IResourceProvider
-
-Toolkit structure and HAPI structure are quite different.  HAPI is a server.  Toolkit is a collection of servers sitting behind a single servlet.  Each of these servers is called a simulator.  This structure requires more context be carried around than HAPI allows in its structure.  So, a hack is born.  It is the class
+The first issue to overcome is managing the SimId, the identifier for a specific simulator. There is no place in the RestfulServer to hide it.  So we introduce a hack. It is the class
 
     class SimTracker
         static Map<Long, SimContext> contextMap = new HashMap<Long, SimContext>();
@@ -23,7 +17,20 @@ Toolkit structure and HAPI structure are quite different.  HAPI is a server.  To
             return contextMap.get(threadId);
         }
 
-It relies on the fact that each request is managed on its own thread.  A thread has a thread ID which use as an index above. This is not so different from depending on a Request Context within the servlet standard.  
+It relies on the fact that each request is managed on its own thread.  A thread has a thread ID which is used as an index above. This is not so different from depending on a Request Context within the servlet standard.  
+
+Nearly the first thing that happens at the start of an incoming request is that 
+
+    ExampleRestfulServlet:initializeRequestHandler(String requestFullPath)
+
+is called.  Here we capture the SimId off the URI and stash it using SimTracker:setContext(SimContext cxt).  SimContext contains the SimId.  Later when we need it we use SimTracker:getContext() to retrieve the SimId.  Obviously this could be used to manage more context than just SimId.
+
+
+and
+    
+    class PatientResourceProvider implements IResourceProvider
+
+Toolkit structure and HAPI structure are quite different.  HAPI is a server.  Toolkit is a collection of servers sitting behind a single servlet.  Each of these servers is called a simulator.  This structure requires more context be carried around than HAPI allows in its structure.  So, a hack is born.  
 
 Our servlet, ExampleRestfulServlet has a method 
 
