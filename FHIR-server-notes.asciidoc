@@ -50,45 +50,26 @@ At system startup time HAPI scans known class that implement IResourceProvider, 
 
 So the 
 
-where SimContext is a simple container for the simId. Later in 
+where SimContext is a simple container for the simId. Later in when implementing an operation in HAPI (READ for example)
 
     	@Read(version = true)
 	public Patient readPatient(@IdParam IdDt theId) {
 
-we
+we use
 
     	SimContext simContext = SimTracker.getContext();
 	SimId simId = simContext.getSimId();
 
-to get back the simId.  This could be expanded to carry any additional context (in SimContext).
-
-
-and
+to get back the simId (contained in SimContext).  The other request types are
 
     	@Create()
-	public MethodOutcome createPatient(@ResourceParam Patient thePatient) {
-
-and
-
     	@Search()
-	public List<Patient> findPatientsByName(@RequiredParam(name = Patient.SP_FAMILY) StringDt theFamilyName) {
-
-    	/**
-	 * The getResourceType method comes from IResourceProvider, and must be overridden to indicate what type of resource this provider supplies.
-	 */
-	@Override
-	public Class<Patient> getResourceType() {
-		return Patient.class;
-	}
-
-and
-
     	@Read(version = true)
-	public Patient readPatient(@IdParam IdDt theId) {
-
-and
-
     	@Update()
-	public MethodOutcome updatePatient(@IdParam IdDt theId, @ResourceParam Patient thePatient) {
+
+There are a lot of others.  They are defined in ca.uhn.fhir.rest.annotation.
+
+== What services does HAPI provide us?
+
 
 
