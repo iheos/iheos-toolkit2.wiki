@@ -107,3 +107,36 @@ Each directory under *PUT* is a toolkit event:
 
 which is timestamp name of a submission event.  Inside it is the date of submission (really the same information that is on the directory but in an easy format for code to pull) and the stored resource in JSON format.  The file name is the resource type followed by the index which is assigned locally when it is stored.
 
+== Handling retrieves
+
+A retrieve (or more specifically a GET) uses the Lucene index for the simulator even if the ID of the resource is provided.  This is because we do not store resources by id we store them by submission event.  BTW, the index shown above (the 1 on Patient1.json) is not the id of the resource.  It is just a descriminator so we can store a bunch of Patient resources in the directory.  It has no other significance.  The resource contents and the Lucene index hold the real ID.
+
+We now look to the HAPI Provider interface, more specifically to
+   
+    @Read(version = true)
+    public Patient readPatient(@IdParam IdDt theId) {
+
+A Provider implementation has a @Read method with one parameter, the ID.  We use Lucene to lookup the resource. First we need the Patient ID
+
+    String patientId = theId.getIdPart();  // in the FHIR sense
+
+and through our hack the simid
+
+    SimContext simContext = SimTracker.getContext();
+    SimId simId = simContext.getSimId();
+
+and the Lucene lookup
+
+    SimIndexer simIndexer = new SimIndexer(simId).open();
+    List<String> paths = simIndexer.lookupByTypeAndId("Patient", patientId);
+
+Lucene always returns a list of paths since it is usually used with large data sets and queries returning many results. We pull the file out of the ResDb with
+
+    resourceString = Io.stringFromFile(new File(paths.get(0)));
+
+and return it through HAPI invocation
+
+    return ourCtx.newJsonParser().parseResource(Patient.class, resourceString);
+
+To look at what this means in terms of Lucene we have to open up the code where we indexed the resource.
+
