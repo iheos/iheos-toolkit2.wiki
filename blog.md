@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Adding support for a new actor]] - 6/7/2017
+
 [[FHIR server notes]] - 6/4/2017
 
 [[Test documentation service]] - 5/24/2017
