@@ -12,5 +12,5 @@ Adding support for a new actor is not a simple thing.  It involves the following
 ** Adding transaction definition class
 * Tests
 ** Writing tests and indexing them against the actor type
-** Adding to ActorOptionManager.java in Conformance tool
+** Defining profile options in ActorOptionManager.java within Conformance tool
 ** Generating the run-time indexes collections and actor-collections
