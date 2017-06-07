@@ -166,7 +166,7 @@ Each of these directories have the same structure.  I'll show the rb (Register) 
             DATE_TIME5/
         sq/
 
-Each DATE_TIME directory is the recording of an event. For the Register (rb) directory this is the receipt of a Register transaction.
+Each DATE_TIME directory is the recording of an event. For the Register (rb) directory this is the receipt of a Register transaction. (Note: the pif directory has a slightly different structure.)
 
 The event directory is almost the same for every transaction.  The parts that are common are:
 
@@ -188,6 +188,31 @@ which holds the registry database contents. Each file in this directory looks li
     0bdf43c6_6ac7_44cb_83f5_a715c5988a27.xml
 
 where the file name is a UUID without the urn:uuid: prefix.  Each file represents a single Registry Object and the filename is the UUID of that Registry Object. The formatting of the XML is such that when a response message to a Stored Query is to be constructed these file can be concatenated together to form much of the body of the message.
+
+#### Registry Index
+
+With the content of a Registry distributed across event (transaction) specific directories it is necessary to maintain an index for easy retrieval.  That index is stored in 
+
+simdb/
+          bill__rr/
+                  reg/
+                  rep/
+                  rr/reg_db.ser   - the index for the registry
+                  rr/rep_db.ser   - the index for the repository
+
+The index is a serialized Java object (binary) and cannot easily be read using command line utilities.
+
+### Repository State
+
+The Repository State is slightly different.  There is a prb (Provide and Register) directory for the content of that transaction.  Inside are the same base set of files and a directory named Repository which contains one file per Document submitted in this event (transaction).  This directory listing would look like
+
+    0bdf43c6_6ac7_44cb_83f5_a715c5988a27.bin
+
+where this is the binary (byte array in Java) form of the document.
+
+### Repository Index
+
+See Registry Index above
 
 ## TestLogCache
 
