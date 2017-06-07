@@ -141,6 +141,54 @@ This is a combined Document Repository and Document Registry.  The reg directory
 The rep directory holds data for the Repository.  The rr directory (simulator local name) holds data for 
 managing the composition.
 
+So the reg directory holds the content of the Registry simulator and the rep directory holds the content of the Repository simulator.  The next two sections cover the details.
+
+### Registry state
+
+Inside the reg directory is
+
+    reg/
+        pif/
+        rb/
+        sq/
+
+where pif (Patient Identify Feed), rb (Register), and sq (Stored Query) are the transactions accepted by the Registry.  Each time the Registry receives a, for example, Register transaction, something is added to the rb directory.
+
+Each of these directories have the same structure.  I'll show the rb (Register) as an example
+
+    reg/
+        pif/
+        rb/
+            DATE_TIME1/
+            DATE_TIME2/
+            DATE_TIME3/
+            DATE_TIME4/
+            DATE_TIME5/
+        sq/
+
+Each DATE_TIME directory is the recording of an event. For the Register (rb) directory this is the receipt of a Register transaction.
+
+The event directory is almost the same for every transaction.  The parts that are common are:
+
+    date.ser   - date/time as a Java serialize object
+    ip.txt     - IP address of sender
+    log.txt    - log of the transaction
+    request_body.bin    - HTTP body of the request message 
+    request_body.txt    - HTTP body of the request message assuming Ascii encoding
+    request_hdr.txt     - HTTP header of the request message
+    response_body.txt   - HTTP response message body
+    response_hdr.txt    - HTTP response message header
+
+For the Register transaction there is also 
+
+    Registry/
+
+which holds the registry database contents. Each file in this directory looks like
+
+    0bdf43c6_6ac7_44cb_83f5_a715c5988a27.xml
+
+where the file name is a UUID without the urn:uuid: prefix.  Each file represents a single Registry Object and the filename is the UUID of that Registry Object. The formatting of the XML is such that when a response message to a Stored Query is to be constructed these file can be concatenated together to form much of the body of the message.
+
 ## TestLogCache
 
 This directory holds the results of conformance tests. The structure of this directory looks like:
