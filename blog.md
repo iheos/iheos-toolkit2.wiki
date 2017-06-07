@@ -2,8 +2,6 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
-[[Where is simulator content stored?]] - 6/7/2017
-
 [[FHIR server notes]] - 6/4/2017
 
 [[Test documentation service]] - 5/24/2017
