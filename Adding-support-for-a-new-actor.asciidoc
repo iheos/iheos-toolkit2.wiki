@@ -2,15 +2,20 @@
 
 Adding support for a new actor is not a simple thing.  It involves the following major steps:
 
-* General
-** Adding enum entry to ActorType.java
-** Adding enum entries to TransactionTypes.java
-* Simulators
-** Adding simulator builder
-** Adding simulator run-time
-* Test client
-** Adding transaction definition class
-* Tests
-** Writing tests and indexing them against the actor type
-** Defining profile options in ActorOptionManager.java within Conformance tool
-** Generating the run-time indexes collections and actor-collections
+== General
+=== Adding enum entry to ActorType.java
+=== Adding enum entries to TransactionTypes.java
+== Simulators
+=== Adding simulator builder
+=== Adding simulator run-time
+== Test client
+=== Adding transaction definition class
+link:Adding-a-transaction.html[Adding a transaction]
+
+== Tests
+=== Writing tests and indexing them against the actor type
+link:Test-organization.html[Test organization]
+link:Test-documentation.html[Test documentation]
+
+=== Defining profile options in ActorOptionManager.java within Conformance tool
+=== Generating the run-time indexes collections and actor-collections
