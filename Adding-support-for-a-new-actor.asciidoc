@@ -24,6 +24,8 @@ Transactions are defined in the enum TransactionType.  The definition of the Reg
 
 === Adding new Actor
 
+==== Actor definition and run time
+
 Actors are defined in the enum ActorType.  The definition of the Registry actor looks like:
 
         REGISTRY(                     // enum name - referenced in code
@@ -40,6 +42,11 @@ Actors are defined in the enum ActorType.  The definition of the Registry actor 
             null                      // http simulator class name
     ),
 
+Looking at the entry for simulator run time above.  This is the class that is launched when a transaction request arrives at SimServlet.  SimServlet is the servlet that receives all transaction messages to simulators.  It uses this table to find the simulator implementation class which is creates an instance of and starts to handle the transaction.
+
+==== Creating a new simulator instance
+
+Creating a new instance of a simulator is a separate process. Toolkit can manage any number of simulator instances.  There is no in-memory state kept for a simulator.  It's state is entirely kept on disk.  Creating a simulator causes this disk image to be created.  This image is loaded into memory only when a transaction is received for the simulator and then it is in memory only for the duration of the transaction execution.
 
 == Simulators
 === Definition
