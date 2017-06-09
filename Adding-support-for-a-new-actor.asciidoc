@@ -88,12 +88,17 @@ Notice that the name used is a reference to the ActorType.  This assures that th
 
 = Test client
 == Adding transaction definition class
-link:Adding-a-transaction.html[Adding a transaction]
+link:../adding-a-transaction[Adding a transaction]
 
 = Tests
 == Writing tests and indexing them against the actor type
-link:Test-organization.html[Test organization]
-link:Test-documentation.html[Test documentation]
+link:../test-organization[Test organization]
 
-== Defining profile options in ActorOptionManager.java within Conformance tool
+link:../test-documentation[Test writing documentation]
+
+== Defining profile options in ActorOptionManager within Conformance tool
+
+See
+link:https://github.com/usnistgov/iheos-toolkit2/wiki/Conformance-Test-tool---developer's-guide#how-tests-are-organized-to-fit-into-the-conformance-tool[here].
+
 == Generating the run-time indexes collections and actor-collections
