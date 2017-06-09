@@ -99,6 +99,6 @@ link:../test-documentation[Test writing documentation]
 == Defining profile options in ActorOptionManager within Conformance tool
 
 See
-link:https://github.com/usnistgov/iheos-toolkit2/wiki/Conformance-Test-tool---developer's-guide#how-tests-are-organized-to-fit-into-the-conformance-tool[here].
+link:https://github.com/usnistgov/iheos-toolkit2/wiki/Conformance-Test-tool-developer-guide[here].
 
 == Generating the run-time indexes collections and actor-collections
