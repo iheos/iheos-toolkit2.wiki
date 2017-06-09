@@ -1,12 +1,13 @@
-# Adding support for a new actor
+= Adding support for a new actor
+:toc:
 
 Adding support for a new actor is not a simple thing.  It involves the following major steps:
 
-== General
+= Actors and transactions
 
 Actor and transaction definitions are in separate tables.  An actor is configured with the transactions it accepts (receives). This affects simulators.  The test client has no knowledge of actors. Its operation is entirely focused on transactions.    
 
-=== Adding new Transaction
+== Adding new Transaction
 
 Transactions are defined in the enum TransactionType.  The definition of the Register transaction looks like:
 
@@ -22,9 +23,7 @@ Transactions are defined in the enum TransactionType.  The definition of the Reg
      ),
 
 
-=== Adding new Actor
-
-==== Actor definition and run time
+== Adding new Actor
 
 Actors are defined in the enum ActorType.  The definition of the Registry actor looks like:
 
@@ -44,22 +43,9 @@ Actors are defined in the enum ActorType.  The definition of the Registry actor 
 
 Looking at the entry for simulator run time above.  This is the class that is launched when a transaction request arrives at SimServlet.  SimServlet is the servlet that receives all transaction messages to simulators.  It uses this table to find the simulator implementation class which is creates an instance of and starts to handle the transaction.
 
-==== Creating a new simulator instance
 
-Creating a new instance of a simulator is a separate process. Toolkit can manage any number of simulator instances.  There is no in-memory state kept for a simulator.  It's state is entirely kept on disk.  Creating a simulator causes this disk image to be created.  This image is loaded into memory only when a transaction is received for the simulator and then it is in memory only for the duration of the transaction execution.
-
-The disk image for a simulator is discussed HERE.
-
-Each simulator has an associated factory class that creates a new instance. An example is _RegistryActorFactory_ which creates a new Document Registry actor simulator.
-
-A table is maintained that links the name of an actor with its factory class.  This table is found in _AbstractActorFactory_.  An example entry from this table looks like:
-
-    factories.put(ActorType.REGISTRY.getName(),           		new RegistryActorFactory());
-
-Notice that the name used is a reference to the ActorType.  This assures that the if the name is changes later that it cascades to all its uses.
-
-== Simulators
-=== Definition
+= Simulators
+== Definition
 
 A simulator is a testing oriented implementation of an actor that starts it operation by accepting a transaction. You can think of a simulator as a server - it may generate transactions but its primary job is to wait for incoming requests.
 
@@ -67,25 +53,47 @@ In IHE test parlance a simulator is different from an implementation. A simulato
 
 Toolkit has two primary facilities, the test client and simulators.  Where simulators are the _server_ the test client is where you define _clients_, tools that start by sending a transaction.  The test client is discussed below.
 
-==== Simple simulator
+=== Simple simulator
 
 A simple simulator is a simulator that offers an implementation of a single actor.  In the configuration shown above the class referenced is class that implementation. 
 
-==== Compound simulator
+=== Compound simulator
 
-A compound simulator is a special simulator that combines two or more simple simulators into one thing.  Usually this integration includes some special linkage between the component simulators.  Two examples are the Repository/Registry simulator which packages a Document Repository and a Document Registry simulator into one compound simulator.  The other is the Responding Gateway which includes a simple Responding Gateway, Document Repository, and Document Registry all in one.
+A compound simulator is a special simulator that combines two or more simple simulators into one thing.  Usually this integration includes some special linkage between the component simulators.  Two examples are the 
+link:https://github.com/usnistgov/iheos-toolkit2/blob/master/actorfactory/src/main/java/gov/nist/toolkit/actorfactory/RepositoryRegistryActorFactory.java[Repository/Registry simulator] 
+which packages a 
+link:https://github.com/usnistgov/iheos-toolkit2/blob/master/simulators/src/main/java/gov/nist/toolkit/simulators/sim/rep/RepositoryActorSimulator.java[Document Repository simulator]
+and a 
+link:https://github.com/usnistgov/iheos-toolkit2/blob/master/simulators/src/main/java/gov/nist/toolkit/simulators/sim/reg/RegistryActorSimulator.java[Document Registry simulator] 
+into one compound simulator.  The other is the Responding Gateway which includes a simple Responding Gateway, Document Repository, and Document Registry all in one.
 
 The benefit of a compound simulator is that it can be selected off the Simulator Manager tool UI and created with a few UI selections and button pushes without the need to do detailed configuration.  We offer these as a convenience to users.
 
+== Creating a new simulator instance
 
-== Test client
-=== Adding transaction definition class
+Toolkit can manage any number of simulator instances.  There is no in-memory state kept for a simulator.  It's state is entirely kept on disk.  Creating a simulator causes this disk image to be created.  This image is loaded into memory only when a transaction is received for the simulator and then it is in memory only for the duration of the transaction execution.
+
+The disk image for a simulator is discussed HERE.
+
+Each simulator has an associated factory class that creates a new instance. An example is 
+link:https://github.com/usnistgov/iheos-toolkit2/blob/master/actorfactory/src/main/java/gov/nist/toolkit/actorfactory/RegistryActorFactory.java[RegistryActorFactory] which creates a new Document Registry actor simulator.
+
+A table is maintained that links the name of an actor with its factory class.  This table is found in _AbstractActorFactory_.  An example entry from this table looks like:
+
+    factories.put(ActorType.REGISTRY.getName(),           		new RegistryActorFactory());
+
+Notice that the name used is a reference to the ActorType.  This assures that the if the name is changes later that it cascades to all its uses.
+
+== Simulator run time
+
+= Test client
+== Adding transaction definition class
 link:Adding-a-transaction.html[Adding a transaction]
 
-== Tests
-=== Writing tests and indexing them against the actor type
+= Tests
+== Writing tests and indexing them against the actor type
 link:Test-organization.html[Test organization]
 link:Test-documentation.html[Test documentation]
 
-=== Defining profile options in ActorOptionManager.java within Conformance tool
-=== Generating the run-time indexes collections and actor-collections
+== Defining profile options in ActorOptionManager.java within Conformance tool
+== Generating the run-time indexes collections and actor-collections
