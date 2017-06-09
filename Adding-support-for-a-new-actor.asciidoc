@@ -48,6 +48,16 @@ Looking at the entry for simulator run time above.  This is the class that is la
 
 Creating a new instance of a simulator is a separate process. Toolkit can manage any number of simulator instances.  There is no in-memory state kept for a simulator.  It's state is entirely kept on disk.  Creating a simulator causes this disk image to be created.  This image is loaded into memory only when a transaction is received for the simulator and then it is in memory only for the duration of the transaction execution.
 
+The disk image for a simulator is discussed HERE.
+
+Each simulator has an associated factory class that creates a new instance. An example is _RegistryActorFactory_ which creates a new Document Registry actor simulator.
+
+A table is maintained that links the name of an actor with its factory class.  This table is found in _AbstractActorFactory_.  An example entry from this table looks like:
+
+    factories.put(ActorType.REGISTRY.getName(),           		new RegistryActorFactory());
+
+Notice that the name used is a reference to the ActorType.  This assures that the if the name is changes later that it cascades to all its uses.
+
 == Simulators
 === Definition
 
@@ -67,8 +77,7 @@ A compound simulator is a special simulator that combines two or more simple sim
 
 The benefit of a compound simulator is that it can be selected off the Simulator Manager tool UI and created with a few UI selections and button pushes without the need to do detailed configuration.  We offer these as a convenience to users.
 
-=== Adding simulator builder
-=== Adding simulator run-time
+
 == Test client
 === Adding transaction definition class
 link:Adding-a-transaction.html[Adding a transaction]
