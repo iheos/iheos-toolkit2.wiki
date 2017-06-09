@@ -25,5 +25,5 @@ This shared copy of toolkit has worked because vendors know that if they wish to
 
 === Conformity Assessment
 
-Up until now the CA configuration for toolkit was identical to that used at Connectathon except that a separate instance of Toolkit was installed for each vendor user.  While Toolkit has the capacity to manage multiple vendors in a single instance, there is no privacy between vendors.  Any vendor can select any Test Session, launch the Conformance tool and view the other's results. So, we have advised the managers of the IHE CA program to install a separate instance of toolkit for each vendor under test.  That has worked up until now.
+Up until now the CA configuration for toolkit was identical to that used at Connectathon except that a separate instance of Toolkit was installed for each vendor user.  While Toolkit has the capacity to manage multiple vendors in a single instance, there is no privacy between vendors.  Any vendor can select any Test Session, launch the Conformance tool and view the other's results. So, we have advised the managers of the IHE CA program to install a separate instance of toolkit for each vendor under test.  That has worked up until now. Privacy has been enforced via authentication to the CAS VM.
 
