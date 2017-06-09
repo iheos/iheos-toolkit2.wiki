@@ -3,9 +3,63 @@
 Adding support for a new actor is not a simple thing.  It involves the following major steps:
 
 == General
-=== Adding enum entry to ActorType.java
-=== Adding enum entries to TransactionTypes.java
+
+Actor and transaction definitions are in separate tables.  An actor is configured with the transactions it accepts (receives). This affects simulators.  The test client has no knowledge of actors. Its operation is entirely focused on transactions.    
+
+=== Adding new Transaction
+
+Transactions are defined in the enum TransactionType.  The definition of the Register transaction looks like:
+
+    REGISTER( "ITI-42",      // ID
+              "Register",    // Name (used in displays)
+              "rb",          // Short name
+              "r.b",         // code - used in system configuration file format (External_Cache/actors/foo.xml)
+              "r.as",        // async code - obsolete - async not supported
+              false,         // requires a repositoryUniqueId 
+              "urn:ihe:iti:2007:RegisterDocumentSet-b",             // request SOAP Action
+              "urn:ihe:iti:2007:RegisterDocumentSet-bResponse",     // response SOAP Action 
+              false          // requires MTOM
+     ),
+
+
+=== Adding new Actor
+
+Actors are defined in the enum ActorType.  The definition of the Registry actor looks like:
+
+        REGISTRY(                     // enum name - referenced in code
+            "Document Registry",      // name - used in displays 
+            Arrays.asList("DOC_REGISTRY", "registryb", "initialize_for_stored_query"), // alternative names
+            "reg",                    // short name
+            "gov.nist.toolkit.simulators.sim.reg.RegistryActorSimulator",  // simulator run time
+            Arrays.asList(TransactionType.REGISTER, TransactionType.REGISTER_ODDE, TransactionType.STORED_QUERY, TransactionType.UPDATE, TransactionType.MPQ),                              // transactions it accepts (as a simulator)
+            true,                     // show in configuration (mainly the simulator manager tool)
+            null                      // actors file label - not used
+
+            // the following are optional
+            "gov.nist.toolkit.simulators.sim.ids.IdsHttpActorSimulator", // http transaction types
+            null                      // http simulator class name
+    ),
+
+
 == Simulators
+=== Definition
+
+A simulator is a testing oriented implementation of an actor that starts it operation by accepting a transaction. You can think of a simulator as a server - it may generate transactions but its primary job is to wait for incoming requests.
+
+In IHE test parlance a simulator is different from an implementation. A simulator is a test tool and an implementation is something created by a vendor.  
+
+Toolkit has two primary facilities, the test client and simulators.  Where simulators are the _server_ the test client is where you define _clients_, tools that start by sending a transaction.  The test client is discussed below.
+
+==== Simple simulator
+
+A simple simulator is a simulator that offers an implementation of a single actor.  In the configuration shown above the class referenced is class that implementation. 
+
+==== Compound simulator
+
+A compound simulator is a special simulator that combines two or more simple simulators into one thing.  Usually this integration includes some special linkage between the component simulators.  Two examples are the Repository/Registry simulator which packages a Document Repository and a Document Registry simulator into one compound simulator.  The other is the Responding Gateway which includes a simple Responding Gateway, Document Repository, and Document Registry all in one.
+
+The benefit of a compound simulator is that it can be selected off the Simulator Manager tool UI and created with a few UI selections and button pushes without the need to do detailed configuration.  We offer these as a convenience to users.
+
 === Adding simulator builder
 === Adding simulator run-time
 == Test client
