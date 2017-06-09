@@ -102,3 +102,9 @@ See
 link:https://github.com/usnistgov/iheos-toolkit2/wiki/Conformance-Test-tool-developer-guide[here].
 
 == Generating the run-time indexes collections and actor-collections
+
+This is an automated process that happens under two conditions...
+
+When toolkit is started, the indexes (the contents of toolkitx/testkit/collections and toolkitx/testkit/actorcollections) are automatically built.  These directories should not be edited, your edits will be erased at next restart.
+
+There is a second, manual way to build the indexes. This can be used if you are developing tests and storing them in the ExternalCache.  On the Toolkit Configuration tab, at the bottom, there is a button labeled _Reindex Test Kits_.  This will rebuild the indexes. 
