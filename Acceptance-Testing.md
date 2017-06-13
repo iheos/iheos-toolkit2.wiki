@@ -61,7 +61,7 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    * When the testing environment is created, an IDS simulator is automatically created. The name is $session__simulator_ids.
    * For the System Under test, select the IDS simulator that was automatically created (e.g., epsilon__simulator_ids).
    * I have had some issues with the tools just after this step. I recommend you close the ConfTests tab at this point and then select the Conformance Tests control again.
-1. Run the first Imaging Document Source conformance test. That test should complete successfully and the test line turn green.
+1. Run Imaging Document Source conformance test 4801. This test should fail because you have not yet registered a KOS object on behalf of the Imaging Document Source. We expect test to fail and the test indication to turn red.
 1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
 
 ## Initiating Imaging Gateway
