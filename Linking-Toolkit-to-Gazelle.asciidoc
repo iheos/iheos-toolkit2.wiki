@@ -27,3 +27,68 @@ This shared copy of toolkit has worked because vendors know that if they wish to
 
 Up until now the CA configuration for toolkit was identical to that used at Connectathon except that a separate instance of Toolkit was installed for each vendor user.  While Toolkit has the capacity to manage multiple vendors in a single instance, there is no privacy between vendors.  Any vendor can select any Test Session, launch the Conformance tool and view the other's results. So, we have advised the managers of the IHE CA program to install a separate instance of toolkit for each vendor under test.  That has worked up until now. Privacy has been enforced via authentication to the CAS VM.
 
+
+=== Toolkit Authorization
+
+At the moment, Toolkit users have no privacy of Test Sessions. Any Toolkit user could view contents of another Test Session. To accommodate Toolkit users wanting private Test Sessions (and to improve focus of Test Sessions for other users), Toolkit needs to know the current User Id, which is gained through some form of authentication. 
+
+Authentication of the user credentials can be delegated to an external service provider using Open Authorization (OAuth) which provides Toolkit of the User Id token accessing the Toolkit GUI. For the test pilot of the OAuth, GitHub will be configured as the OAuth provider through the open-source component Membrane Proxy. 
+
+Prerequisite:
+The Toolkit administrator must complete a one-time registration of the OAuth relying web application in the OAuth provider and use the secret keys in the `oauth2Resource` part of the proxy's XML configuration file. 
+
+A completed OAuth web application in GitHub should look like the image below. Important: Note the Homepage URL and the Callback URL.
+
+`github oauth app image here`
+
+
+Once the OAuth web application has been registered, use the Secret keys and the URLs in the `serviceProxy` port 9080 XML configuration file as shown below.
+
+```xml
+<router>
+		<serviceProxy port="9080">
+			<ssl>
+				<keystore location="../../../conf/membrane.jks" password="xxx" keyPassword="xxx" />
+				<truststore location="../../../conf/membrane.jks" password="xxx" />
+			</ssl>
+			<headerFilter>
+				<exclude>X-Authenticated-Login</exclude>
+			</headerFilter>
+			<oauth2Resource publicURL="https://localhost:9080">
+				<github
+						clientId="$clientId$"
+						clientSecret="$clientSecret$" />
+			</oauth2Resource>
+			<rewriter>
+        		       <map from="^/sim" to="/sorry.html?"/>
+    		        </rewriter>      
+			<target host="localhost" port="8888" />
+		</serviceProxy>
+		<serviceProxy port="7070">
+			<path>/xdstools2-4.4.0-SNAPSHOT/sim</path>
+			<target host="localhost" port="8888" />
+		</serviceProxy>
+	</router>
+```
+Proxy is mainly used for two purposes. Granting access to Toolkit GUI through OAuth and providing access to non-TLS simulators. Toolkit GUI access is configured through the `serviceProxy` element Port 9080. Non-TLS simulator access is configured through the `serviceProxy` element Port 7070.
+
+`insert Toolkit diagram here`
+
+A. Accessing Toolkit GUI using OAuth
+ 
+. A secure browser connection is made to Toolkit using an URL such as `https://example.com:9080/xdstools2-4.4.0-SNAPSHOT/`.
+. When the proxy detects missing user authorization
+a. The proxy redirects the user's browser to GitHub. 
+b. User logs-in to GitHub and authorizes Toolkit to read their Public Profile (User Id Token).
+c. GitHub redirects the browser to the Proxy OAuth token requester.
+. Proxy requests User Id from GitHub.
+
+B. Accessing Toolkit Simulators 
+* HTTP Port 7070 is used to access Non-TLS Simulators (through the Proxy). GUI Access through this proxy port is restricted.
+* HTTP Port 9443 is used to access TLS Simulators (No-proxy). GUI Access should not be allowed through this port through the Web Server TLS port configuration.
+
+ 
+* Optional providers:
+- Other OAuth providers such as CAS OAuth(*) should work in similar fashion. See this page for more details on using other OAuth providers: `http://membrane-soa.org/service-proxy-doc/4.4/oauth2-openid.htm`
+
+- Basic Authentication over HTTPS can also be used with Proxy.
