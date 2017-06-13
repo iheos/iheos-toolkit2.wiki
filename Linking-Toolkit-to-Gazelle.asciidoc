@@ -57,7 +57,7 @@ Membrane is capable of providing a recording proxy but we have not configured th
 
 A firewall is still necessary to protect the raw Toolkit port from public access. A typical Toolkit configuration includes two ports: one for non-TLS access and one for TLS.  The non-TLS port is used for accessing the UI and for non-TLS access to simulators.  This dual use of a single port on the raw Toolkit necessitates the port redirect and URL filtering functions. Accessing the GUI will require OAuth authentication and accessing the non-TLS simulator endpoints will not. We believe that the TLS ports do not need protection since they require bidirectional authentication and this is more difficult to configure in a browser (in an attempt to access Toolkit GUI).
 
-== Configuration
+== Proxy Configuration
 
 Prerequisite:
 The Toolkit administrator must complete a one-time registration of the OAuth relying web application in the OAuth provider and use the secret keys in the `oauth2Resource` part of the proxy's XML configuration file. 
@@ -116,3 +116,13 @@ B. Accessing Toolkit Simulators
 - Other OAuth providers such as CAS OAuth(*) should work in similar fashion. See this page for more details on using other OAuth providers: `http://membrane-soa.org/service-proxy-doc/4.4/oauth2-openid.htm`
 
 - Basic Authentication over HTTPS can also be used with Proxy.
+
+== Toolkit Configuration
+
+Use of the proxy affects what goes into toolkit.properties in the following ways.
+
+_Toolkit Host_ is the hostname of the proxy which need not be the same hostname where Toolkit is installed.  Proxy and Toolkit can reside on different machines.
+
+_Toolkit Port_ is configured as the serviceProxy port (7070 in this example).  That way when Toolkit displays the simulator configurations, the port shown will direct the traffic through the proxy.  The raw toolkit port (configured in Tomcat) will be blocked (guarding the GUI).
+
+_Toolkit TLS Port_ is unchanged - use whatever is configured into Tomcat (same as when not using proxy)
