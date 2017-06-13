@@ -71,6 +71,8 @@ Once the OAuth web application has been registered, use the Secret keys and the 
 ```xml
 <router>
 		<serviceProxy port="9080">
+
+                        <!-- Sunil, I don't understand the rules for these certs -->
 			<ssl>
 				<keystore location="../../../conf/membrane.jks" password="xxx" keyPassword="xxx" />
 				<truststore location="../../../conf/membrane.jks" password="xxx" />
@@ -78,16 +80,22 @@ Once the OAuth web application has been registered, use the Secret keys and the 
 			<headerFilter>
 				<exclude>X-Authenticated-Login</exclude>
 			</headerFilter>
+
+                        <!-- This is the advertised URL for Toolkit -->
 			<oauth2Resource publicURL="https://localhost:9080">
 				<github
 						clientId="$clientId$"
 						clientSecret="$clientSecret$" />
 			</oauth2Resource>
+
+                        <!-- cannot access non-TLS sims through this port -->
 			<rewriter>
         		       <map from="^/sim" to="/sorry.html?"/>
     		        </rewriter>      
+                        <!-- This is the Tomcat non-TLS port where raw Toolkit lives -->
 			<target host="localhost" port="8888" />
 		</serviceProxy>
+                <!-- redirect simulator endpoints on port 7070 to the raw Toolkit on 8888 -->
 		<serviceProxy port="7070">
 			<path>/xdstools2-4.4.0-SNAPSHOT/sim</path>
 			<target host="localhost" port="8888" />
