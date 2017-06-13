@@ -75,12 +75,12 @@ image::Toolkit-auth.png[Toolkit with OAuth2 or Basic Authentication over HTTPS]
 
 A. Accessing Toolkit GUI using OAuth
  
-. A secure browser connection is made to Toolkit using an URL such as `https://example.com:9080/xdstools2-4.4.0-SNAPSHOT/`.
-. When the proxy detects missing user authorization
+1) A secure browser connection is made to Toolkit using an URL such as `https://example.com:9080/xdstools2-4.4.0-SNAPSHOT/`.
+2) When the proxy detects missing user authorization
 a. The proxy redirects the user's browser to GitHub. 
-b. User logs-in to GitHub and authorizes Toolkit to read their Public Profile (User Id Token).
+b. User logs in GitHub and authorizes Toolkit to read their Public Profile (User Id Token).
 c. GitHub redirects the browser to the Proxy OAuth token requester.
-. Proxy requests User Id from GitHub.
+3) Proxy requests User Id from GitHub.
 
 B. Accessing Toolkit Simulators 
 * HTTP Port 7070 is used to access Non-TLS Simulators (through the Proxy). GUI Access through this proxy port is restricted.
