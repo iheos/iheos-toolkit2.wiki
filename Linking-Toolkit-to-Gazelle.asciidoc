@@ -39,8 +39,7 @@ The Toolkit administrator must complete a one-time registration of the OAuth rel
 
 A completed OAuth web application in GitHub should look like the image below. Important: Note the Homepage URL and the Callback URL.
 
-`github oauth app image here`
-image::github-oauth2-app-registration.png[github oauth2 app registration]
+image::github-oauth2-app-registration.png[GitHub OAuth2 registration]
 
 Once the OAuth web application has been registered, use the Secret keys and the URLs in the `serviceProxy` port 9080 XML configuration file as shown below.
 
