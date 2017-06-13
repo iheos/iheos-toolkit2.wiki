@@ -71,7 +71,7 @@ Once the OAuth web application has been registered, use the Secret keys and the 
 ```
 Proxy is mainly used for two purposes. Granting access to Toolkit GUI through OAuth and providing access to non-TLS simulators. Toolkit GUI access is configured through the `serviceProxy` element Port 9080. Non-TLS simulator access is configured through the `serviceProxy` element Port 7070.
 
-`insert Toolkit diagram here`
+image::Toolkit-auth.png[Toolkit with OAuth2 or Basic Authentication over HTTPS]
 
 A. Accessing Toolkit GUI using OAuth
  
