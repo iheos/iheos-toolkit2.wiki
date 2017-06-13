@@ -19,20 +19,45 @@ for example.  With this configuration in place, all approved vendor system confi
 
 _Note:_ There is a known _bug_ (or maybe it is an inconvenient feature) in Gazelle that the OID labels that are used in the download are Test Session specific and are controlled by a configuration table.  In Toolkit these labels are fixed. If Gazelle managers do not maintain a consistent configuration then this linkage between Gazelle and Toolkit breaks.
 
-On the Toolkit side, one instance of Toolkit is used to service the entire Connectathon. The default Test Session is named _default_ and is used by everybody.  Also, the default Environment is also named _default_ and is used by everybody.
+On the Toolkit side, one instance of Toolkit is used to service the entire Connectathon. The event uses one Test Session named _default_.  Also, the default Environment is also named _default_ and is used by everybody. It mainly holds the default codes configuration and certificates.
 
-This shared copy of toolkit has worked because vendors know that if they wish to use the Conformance tool at Connectathon using the public copy of Toolkit they had to create their own Test Session in Toolkit.  The Conformance tool uses the Test Session to store test results.
+This shared copy of toolkit has worked because vendors know that if they wish to use the Conformance tool at Connectathon using the public copy of Toolkit they had to create their own Test Session in Toolkit.  The Conformance tool uses the Test Session to store test results. They also have the option to use a private copy for this work
 
 === Conformity Assessment
 
 Up until now the CA configuration for toolkit was identical to that used at Connectathon except that a separate instance of Toolkit was installed for each vendor user.  While Toolkit has the capacity to manage multiple vendors in a single instance, there is no privacy between vendors.  Any vendor can select any Test Session, launch the Conformance tool and view the other's results. So, we have advised the managers of the IHE CA program to install a separate instance of toolkit for each vendor under test.  That has worked up until now. Privacy has been enforced via authentication to the CAS VM.
 
+=== Test sessions are what need protecting
 
-=== Toolkit Authorization
+The key area for privacy in Toolkit is the Test Session.  The following areas are _indexed_ by the Test Session ID:
+
+Conformance test results<br />
+Simulators<br />
+Simulator logs<br />
+
+and these areas are the will need to be the focus of access authorization.
+
+== Adding Toolkit Authorization
 
 At the moment, Toolkit users have no privacy of Test Sessions. Any Toolkit user could view contents of another Test Session. To accommodate Toolkit users wanting private Test Sessions (and to improve focus of Test Sessions for other users), Toolkit needs to know the current User Id, which is gained through some form of authentication. 
 
 Authentication of the user credentials can be delegated to an external service provider using Open Authorization (OAuth) which provides Toolkit of the User Id token accessing the Toolkit GUI. For the test pilot of the OAuth, an open-source component called Membrane Proxy will be used as a reverse proxy. The proxy will be configured to use GitHub as the OAuth provider. 
+
+In more detail, a toolkit user encountering authentication as they attempt to access Toolkit will have their browser redirected to GitHub where they will sign-in by providing a username and password.  If they allow their browser to store this information then they will not be prompted each time it is needed and this will be invisible.
+
+Behind the scenes the Integrated Toolkit will be notified of the user's ID.  We use the term Integrated Toolkit because we have introduced a reverse proxy (Membrane) to manage the user's access to Toolkit.  It provides the following functions:
+
+Manage the OAuth integration<br />
+Port redirection<br />
+URL filtering
+
+It may be possible to provide these functions with a firewall but given that Toolkit lives in several environments and at least one of these the will not allow additional firewalls to be used (and will not accommodate us by letting us specify port rewrite rules), we have used Membrane.  
+
+Membrane is capable of providing a recording proxy but we have not configured this functionality.
+
+A firewall is still necessary to protect the raw Toolkit port from public access. A typical Toolkit configuration includes two ports: one for non-TLS access and one for TLS.  The non-TLS port is used for accessing the UI and for non-TLS access to simulators.  This dual use of a single port on the raw Toolkit necessitates the port redirect and URL filtering functions. Accessing the GUI will require OAuth authentication and accessing the non-TLS simulator endpoints will not. We believe that the TLS ports do not need protection since they require bidirectional authentication and this is more difficult to configure in a browser (in an attempt to access Toolkit GUI).
+
+== Configuration
 
 Prerequisite:
 The Toolkit administrator must complete a one-time registration of the OAuth relying web application in the OAuth provider and use the secret keys in the `oauth2Resource` part of the proxy's XML configuration file. 
