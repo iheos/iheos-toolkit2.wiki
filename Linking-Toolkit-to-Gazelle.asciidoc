@@ -32,7 +32,7 @@ Up until now the CA configuration for toolkit was identical to that used at Conn
 
 At the moment, Toolkit users have no privacy of Test Sessions. Any Toolkit user could view contents of another Test Session. To accommodate Toolkit users wanting private Test Sessions (and to improve focus of Test Sessions for other users), Toolkit needs to know the current User Id, which is gained through some form of authentication. 
 
-Authentication of the user credentials can be delegated to an external service provider using Open Authorization (OAuth) which provides Toolkit of the User Id token accessing the Toolkit GUI. For the test pilot of the OAuth, GitHub will be configured as the OAuth provider through the open-source component Membrane Proxy. 
+Authentication of the user credentials can be delegated to an external service provider using Open Authorization (OAuth) which provides Toolkit of the User Id token accessing the Toolkit GUI. For the test pilot of the OAuth, an open-source component called Membrane Proxy will be used as a reverse proxy. The proxy will be configured to use GitHub as the OAuth provider. 
 
 Prerequisite:
 The Toolkit administrator must complete a one-time registration of the OAuth relying web application in the OAuth provider and use the secret keys in the `oauth2Resource` part of the proxy's XML configuration file. 
@@ -69,7 +69,7 @@ Once the OAuth web application has been registered, use the Secret keys and the 
 		</serviceProxy>
 	</router>
 ```
-Proxy is mainly used for two purposes. Granting access to Toolkit GUI through OAuth and providing access to non-TLS simulators. Toolkit GUI access is configured through the `serviceProxy` element Port 9080. Non-TLS simulator access is configured through the `serviceProxy` element Port 7070.
+Proxy is mainly used for two purposes. Granting secured access to Toolkit GUI through HTTPS and OAuth and providing access to non-TLS simulators. Toolkit GUI access is configured through the `serviceProxy` element Port 9080. Non-TLS simulator access is configured through the `serviceProxy` element Port 7070.
 
 image::Toolkit-auth.png[Toolkit with OAuth2 or Basic Authentication over HTTPS]
 
