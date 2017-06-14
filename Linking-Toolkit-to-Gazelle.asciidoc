@@ -134,3 +134,9 @@ _Toolkit Host_ is the hostname of the proxy which need not be the same hostname 
 _Toolkit Port_ is configured as the serviceProxy port (7070 in this example).  That way when Toolkit displays the simulator configurations, the port shown will direct the traffic through the proxy.  The raw toolkit port (configured in Tomcat) will be blocked (guarding the GUI).
 
 _Toolkit TLS Port_ is unchanged - use whatever is configured into Tomcat (same as when not using proxy)
+
+== Firewall requirements
+
+Passed:  9080 (GUI to the proxy), 7070 (proxied non-TLS simulators)
+
+Blocked: 8888 (raw GUI and raw non-TLS simulators)
