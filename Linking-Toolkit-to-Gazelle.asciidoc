@@ -66,7 +66,7 @@ A completed OAuth web application in GitHub should look like the image below. Im
 
 image::github-oauth2-app-registration.png[GitHub OAuth2 registration]
 
-Once the OAuth web application has been registered, use the Secret keys and the URLs in the `oauth2Resource` part of the `serviceProxy` Port 9080 XML configuration as shown in the excerpt below. (See the complete version of the configuration file further below.)
+Once the OAuth web application has been registered, copy the value of the Homepage URL into `publicURL` and the generated Client ID and Secret Key in the `oauth2Resource\github` part of the `serviceProxy` Port 9080 XML configuration as shown in the excerpt below. 
 
 ```xml
 			<oauth2Resource publicURL="https://localhost:9080">
