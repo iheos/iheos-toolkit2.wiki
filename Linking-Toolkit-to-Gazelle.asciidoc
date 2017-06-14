@@ -140,3 +140,7 @@ _Toolkit TLS Port_ is unchanged - use whatever is configured into Tomcat (same a
 Passed:  9080 (GUI to the proxy), 7070 (proxied non-TLS simulators)
 
 Blocked: 8888 (raw GUI and raw non-TLS simulators)
+
+== Demonstration system
+
+So far we have tested this configuration with a simple script in place of Toolkit.  This is enough to show the technology works.  Necessary modifications to Toolkit have not been done.
