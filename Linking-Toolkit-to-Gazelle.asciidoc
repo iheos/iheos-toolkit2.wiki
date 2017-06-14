@@ -66,13 +66,23 @@ A completed OAuth web application in GitHub should look like the image below. Im
 
 image::github-oauth2-app-registration.png[GitHub OAuth2 registration]
 
-Once the OAuth web application has been registered, use the Secret keys and the URLs in the `serviceProxy` port 9080 XML configuration file as shown below.
+Once the OAuth web application has been registered, use the Secret keys and the URLs in the `oauth2Resource` part of the `serviceProxy` Port 9080 XML configuration as shown in the excerpt below. (See the complete version of the configuration file further below.)
+
+```xml
+			<oauth2Resource publicURL="https://localhost:9080">
+				<github
+						clientId="$clientId$"
+						clientSecret="$clientSecret$" />
+			</oauth2Resource>
+```
+
+Proxy is mainly used for two purposes. Granting secured access to Toolkit GUI through HTTPS and OAuth and providing access to non-TLS simulators. Toolkit GUI access is configured through the `serviceProxy` element Port 9080. Non-TLS simulator access is configured through the `serviceProxy` element Port 7070. A complete configuration is shown below.
 
 ```xml
 <router>
 		<serviceProxy port="9080">
 
-                        <!-- Sunil, I don't understand the rules for these certs -->
+                        <!-- SSL Termination. The SSL element below secures reverse proxy connection on Port 9080. Connections to Port 9080 to 8888 will be unsecured behind the firewall. The Java Keystore files are to be replaced with a real certificate that the client's browser will see and accept. -->
 			<ssl>
 				<keystore location="../../../conf/membrane.jks" password="xxx" keyPassword="xxx" />
 				<truststore location="../../../conf/membrane.jks" password="xxx" />
@@ -81,7 +91,7 @@ Once the OAuth web application has been registered, use the Secret keys and the 
 				<exclude>X-Authenticated-Login</exclude>
 			</headerFilter>
 
-                        <!-- This is the advertised URL for Toolkit -->
+                        <!-- This is the Toolkit reverse proxy host. If the Toolkit web application has a web server context, such as '/xdstools4/' then the complete URL is the one that needs to be advertised. -->
 			<oauth2Resource publicURL="https://localhost:9080">
 				<github
 						clientId="$clientId$"
@@ -100,13 +110,13 @@ Once the OAuth web application has been registered, use the Secret keys and the 
 			<path>/xdstools2-4.4.0-SNAPSHOT/sim</path>
 			<target host="localhost" port="8888" />
 		</serviceProxy>
-	</router>
+</router>
 ```
-Proxy is mainly used for two purposes. Granting secured access to Toolkit GUI through HTTPS and OAuth and providing access to non-TLS simulators. Toolkit GUI access is configured through the `serviceProxy` element Port 9080. Non-TLS simulator access is configured through the `serviceProxy` element Port 7070.
+The following diagram shows two main parts. A. Linking Toolkit to an OAuth provider and the System Under Test (SUT) connectivity to Toolkit.
 
 image::Toolkit-auth.png[Toolkit with OAuth2 or Basic Authentication over HTTPS]
 
-A. Accessing Toolkit GUI using OAuth
+A. Linking Toolkit to an OAuth provider (GitHub)
  
 1. A secure browser connection is made to Toolkit using an URL such as `https://example.com:9080/xdstools2-4.4.0-SNAPSHOT/`.
 2. When the proxy detects missing user authorization
@@ -115,7 +125,7 @@ b. User logs in GitHub and authorizes Toolkit to read their Public Profile (User
 c. GitHub redirects the browser to the Proxy OAuth token requester.
 3. Proxy requests User Id from GitHub.
 
-B. Accessing Toolkit Simulators 
+B. An SUT accessing Accessing Toolkit Simulators 
 * HTTP Port 7070 is used to access Non-TLS Simulators (through the Proxy). GUI Access through this proxy port is restricted.
 * HTTP Port 9443 is used to access TLS Simulators (No-proxy). GUI Access should not be allowed through this port through the Web Server TLS port configuration.
 
