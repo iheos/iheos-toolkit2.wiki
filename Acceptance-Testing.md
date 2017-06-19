@@ -68,14 +68,20 @@ There should be no reason for the XDSTools software to receive an external HL7 V
 1. You now have to simulate having an Imaging Document Source submit KOS objects for two separate imaging studies. This is where you will use the files extracted into the testdata-repository folder:
    * In the left flap of toolkit, select XDS Provide & Register.
    * When you are presented with the RepData tab:
-   ** Select Test Data Set: IDS-SelfTest
-   ** Patient ID: Enter X. The value is ignored.
-   ** SAML: Off.
-   ** use TLS: Not enabled.
-   ** Document Repository: Choose the simulator for your testing. This should be epsilon_rr.
+      * Select Test Data Set: IDS-SelfTest
+      * Patient ID: Enter X. The value is ignored.
+      * SAML: Off.
+      * use TLS: Not enabled.
+      * Document Repository: Choose the simulator for your testing. This should be epsilon_rr.
    * Activate the Run button. You should see that this runs to success.
-1. Run Imaging Document Source conformance test 4801. This test should fail because there is a flaw in the test data for the submission set of the KOS object. This is a software task for the future.
-1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
+1. You should have closed the Conformance Tests tab in one of the steps above. Select that function again (Conformance Tests in the lower left flap) and then select Imaging Document Source. Do not perform any resets or initialize the testing environment; that would delete the contents of the Document Repository, including the KOS objects you sent.
+1. Run Imaging Document Source conformance test 4801. The step Validate KOS should succeed, and the step Validate Metadata should fail. Click on the (red) assertions link for this test and examine the assertion details. The one assertion that fails should complain with a message like this:
+
+   ```error KOS Metadata: incorrect Unique ID value found-[1.42.20170619222448.2] expected-[2.25.88856373888700706054397126014870969868] (stepId=ValidateMetadata)```  
+
+   That means that the Imaging Document Source is supposed to use the DICOM SOP Instance UID of the KOS as the Unique Id in the metadata for the KOS. In the case of our example, we did not do that.  
+1. Assuming that you see only a single error for test 4801, run test 4802 in the same fashion and examine the results. You should see a single error.
+1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession. Tests 4801 and 4802 will indicate errors; all other tests should run successfully and show a green bar.
 
 ## Initiating Imaging Gateway
 1. Create a Test Session (zeta).
@@ -100,4 +106,4 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    * For the System Under test, select the RIG simulator that was automatically created (e.g., eta__simulator-rig).
    * I have had some issues with the tools just after this step. I recommend you close the ConfTests tab at this point and then select the Conformance Tests control again.
 1. Run the first Responding Imaging Gateway conformance test. That test should complete successfully and the test line turn green.
-1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
+1. Assuming that test runs successfully, activate the button to run all of the tests. Each test will run in succession, and the results should show green bars for each test.
