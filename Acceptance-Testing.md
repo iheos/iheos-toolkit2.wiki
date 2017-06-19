@@ -82,6 +82,10 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    That means that the Imaging Document Source is supposed to use the DICOM SOP Instance UID of the KOS as the Unique Id in the metadata for the KOS. In the case of our example, we did not do that.  
 1. Assuming that you see only a single error for test 4801, run test 4802 in the same fashion and examine the results. You should see a single error.
 1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession. Tests 4801 and 4802 will indicate errors; all other tests should run successfully and show a green bar.
+1. After completing these tests, you should remove the report test data you added above. If this data is exposed to someone using the system, they could in theory use that data and claim that they sent it.
+   * In the Tomcat server, find the folder webapps/xdstools4/toolkitx/testkit/testdata-repository.
+   * Remove the folder named IDS-SelfTest.
+   * Stop/restart the Tomcat server; I do this by rebooting the VM.
 
 ## Initiating Imaging Gateway
 1. Create a Test Session (zeta).
