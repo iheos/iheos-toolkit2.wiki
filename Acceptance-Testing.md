@@ -52,6 +52,10 @@ There should be no reason for the XDSTools software to receive an external HL7 V
 1. Create a Test Session (delta).
 
 ## Imaging Document Source
+1. This first step will require you to restart the Tomcat server that is hosting the XDSTools software. This is needed to signal the toolkit to read a folder with repository data that simulates the Imaging Document Source sending KOS objects to the repository simulator.
+   * The file IDS-SelfTest.zip (look in /opt/Steve-files) contains KOS files and submission set data for two imaging studies.
+   * In the Tomcat server, find the folder webapps/xdstools4/toolkitx/testkit/testdata-repository. Unzip IDS-SelfTest.zip here. It should create a folder named IDS-SelfTest.
+   * Stop/restart the Tomcat server. The toolkit will locate this folder and allow you to use it to send test data to the Document Repository simulator.
 1. Create a Test Session (epsilon).
    * Do not create any simulators by hand.
 1. Select the Conformance Tests control and then Imaging Document Source from the pane that is displayed.
@@ -60,8 +64,17 @@ There should be no reason for the XDSTools software to receive an external HL7 V
 1. Open the Test Context box. Make sure the proper Test Session (epsilon) is selected.
    * When the testing environment is created, an IDS simulator is automatically created. The name is $session__simulator_ids.
    * For the System Under test, select the IDS simulator that was automatically created (e.g., epsilon__simulator_ids).
-   * I have had some issues with the tools just after this step. I recommend you close the ConfTests tab at this point and then select the Conformance Tests control again.
-1. Run Imaging Document Source conformance test 4801. This test should fail because you have not yet registered a KOS object on behalf of the Imaging Document Source. We expect test to fail and the test indication to turn red.
+   * Close the ConfTests tab.
+1. You now have to simulate having an Imaging Document Source submit KOS objects for two separate imaging studies. This is where you will use the files extracted into the testdata-repository folder:
+   * In the left flap of toolkit, select XDS Provide & Register.
+   * When you are presented with the RepData tab:
+   ** Select Test Data Set: IDS-SelfTest
+   ** Patient ID: Enter X. The value is ignored.
+   ** SAML: Off.
+   ** use TLS: Not enabled.
+   ** Document Repository: Choose the simulator for your testing. This should be epsilon_rr.
+   * Activate the Run button. You should see that this runs to success.
+1. Run Imaging Document Source conformance test 4801. This test should fail because there is a flaw in the test data for the submission set of the KOS object. This is a software task for the future.
 1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
 
 ## Initiating Imaging Gateway
