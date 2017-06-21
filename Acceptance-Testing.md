@@ -65,8 +65,8 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    * Paste this value in for patient ID: IDCAD001-a^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
    * Activate the Run button. That will send a stored query with this patient identifier.
    * Select Inspect Results after the query is complete. That will open the Inspector pane for this query.
-   * Select "Get Full Metadata ..."
-   * Expand "Documents" and then retrieve one of the documents.
+   * Select "Action: Get Full Metadata for next 1". If this shows more than one document, an error has occurred during the orchestration step. There should be a single KOS object for this patient ID.
+   * Expand "Documents" and then "DocumentEntry" and then retrieve the document (KOS).
 ## Imaging Document Source
 1. This first step will require you to restart the Tomcat server that is hosting the XDSTools software. This is needed to signal the toolkit to read a folder with repository data that simulates the Imaging Document Source sending KOS objects to the repository simulator.
    * The file IDS-SelfTest.zip (look in /opt/Steve-files) contains KOS files and submission set data for two imaging studies.
