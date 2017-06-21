@@ -52,16 +52,12 @@ There should be no reason for the XDSTools software to receive an external HL7 V
 1. Create a Test Session (delta).
 
 ## Imaging Document Consumer (theta)
-1. This first step will require you to restart the Tomcat server that is hosting the XDSTools software. This is needed to signal the toolkit to read a folder with repository data containing KOS objects to be retrieved by the Imaging Document Consumer.
-   * The file IDC-RepositoryData.zip (look in /opt/Steve-files) contains KOS files and submission set data for two imaging studies.
-   * In the Tomcat server, find the folder webapps/xdstools4/toolkitx/testkit/testdata-repository. Unzip IDS-SelfTest.zip here. It should create a folder named IDS-SelfTest.
-   * Stop/restart the Tomcat server. The toolkit will locate this folder and allow you to use it to send test data to the Document Repository simulator.
 1. Create a Test Session (theta).
    * Do not create any simulators by hand.
    * Do create a system using the xdstools software. Call it theta_idc_sut.
 1. Select the Conformance Tests control. Do not open the Imaging Document Consumer tab yet.
 1. Open the Test Context box (upper right). Make sure the proper test session (theta) is selected. More importantly, select theta_idc_sut as the system under test. Click on the Assign button and then close the window.
-1. Open the Imaging Document Consumer tab and initialize the test environment. That will create a Document Repository/Registry simulator and populate those simulators with KOS objects and metadata.
+1. Open the Imaging Document Consumer tab. This action will direct the software to automatically create the orchestrated environment, including send KOS objects to the Document Repository/Registry simulator.
 1. You will now simulate the Imaging Document Consumer performing retrieve functions.
 1. Perform queries needed for test 4831.
    * Select "Find Documents" under Queries & Retrieves.
