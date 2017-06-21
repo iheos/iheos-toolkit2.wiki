@@ -51,6 +51,8 @@ There should be no reason for the XDSTools software to receive an external HL7 V
 ## Responding Gateway
 1. Create a Test Session (delta).
 
+## Imaging Document Consumer (theta)
+
 ## Imaging Document Source
 1. This first step will require you to restart the Tomcat server that is hosting the XDSTools software. This is needed to signal the toolkit to read a folder with repository data that simulates the Imaging Document Source sending KOS objects to the repository simulator.
    * The file IDS-SelfTest.zip (look in /opt/Steve-files) contains KOS files and submission set data for two imaging studies.
