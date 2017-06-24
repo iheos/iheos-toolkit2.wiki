@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Validation checklists]] - 6/24/2017
+
 [[Linking Toolkit to Gazelle]] - 6-9-2017
 
 [[Adding support for a new actor]] - 6/7/2017
