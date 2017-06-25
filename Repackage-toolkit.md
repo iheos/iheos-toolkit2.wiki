@@ -52,6 +52,8 @@ The next steps I will be engaging in will start with the prototyping of the REST
 
 So, how does all this fit into the plans to add FHIR support and what I have been calling workflow?  FHIR support will move forward ahead of this.  I think workflow depends on this.  Not sure yet but the need to be able to field multiple versions of a tool in the same distribution is something I think we need to make progress with workflow.
 
+BTW, the structure shown below, for now, only exists on the feature/fhir branch.
+
 ![](Toolkit_packages.png)
 
 
