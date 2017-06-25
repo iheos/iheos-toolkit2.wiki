@@ -28,6 +28,8 @@ It may be useful to combine these into a single module but I have no plans at th
 
 Also there are a collection of modules which are empty are not useful any more.  They are not in the maven build and will be deleted at some time. There are 30 of them.  I won't bother listing them here.
 
+In the diagram below, notice that simulators depends on testengine.  This is because a server (simulator) after it receives a transaction frequently needs to send a secondary transaction so someone else.  
+
 ![](Toolkit_packages.png)
 
 
