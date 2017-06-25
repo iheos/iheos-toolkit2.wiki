@@ -44,6 +44,14 @@ Next we need a way for server modules to communicate. A common way is to use RES
 
 Each service will expose an SPI that defines it.  As we progress in this direction it is common to have a factory class that can generate two versions of the SPI: one that calls local code (compiled into this WAR) and the other that calls remote code (build into another WAR).  This duality helps in the transition.
 
+Next the REST calls need to be able to easily expose methods of the interface that are tied to the underlying code base.
+
+For this all to work there must be a small collection of services and the interfaces must be very well defined, understood, and documented.  
+
+The next steps I will be engaging in will start with the prototyping of the REST call package.  This needs to be both the server side to expose an SPI and the client side to use it.  Next is the partitioning off of the client code.  Server packages will include client packages since there is shared code there.  A possibility is that client-only code and shared code will move into separate packages.  I haven't thought that through yet. The next step is to pick a single bundle of code and package it as a service.  The module sitemanagment is a good candidate.  This means that creating, retrieving, editing system definitions would be the focus of its SPI.
+
+So, how does all this fit into the plans to add FHIR support and what I have been calling workflow?  FHIR support will move forward ahead of this.  I think workflow depends on this.  Not sure yet but the need to be able to field multiple versions of a tool in the same distribution is something I think we need to make progress with workflow.
+
 ![](Toolkit_packages.png)
 
 
