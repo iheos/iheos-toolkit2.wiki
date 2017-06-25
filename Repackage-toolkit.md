@@ -11,8 +11,25 @@ Each part, what I'm calling assemblies for the moment, will be a separate build 
 
 Each assembly will have its own maven build. There will be two master builds - one that builds all the assemblies an a second that builds one big WAR.
 
-## Testclient
+## Reorganizing the code base
+I just committed a bunch of changes that include restructuring a lot of dependencies.  For the first time we have a simple dependency graph which is below.  
 
-Includes modules:
+What is not shown is the collection of modules I think of a _supporting_ modules, things that everybody needs.  They are
+
+    configDatatypes
+    docref
+    http
+    installation
+    tk
+    utilities
+    xdsexception
+
+It may be useful to combine these into a single module but I have no plans at the moment.
+
+Also there are a collection of modules which are empty are not useful any more.  They are not in the maven build and will be deleted at some time. There are 30 of them.  I won't bother listing them here.
+
+![](Toolkit_packages.png)
+
+
 
 
