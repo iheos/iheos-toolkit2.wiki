@@ -36,7 +36,7 @@ Many of these pages are listed on the [[Toolkit]] page which is the public toolk
 
 [[Conformance Test tool developer guide]] - 2/9/2-17
 
-[[Repackage toolkit]] - 2/6/2017
+[[Repackage toolkit]] - 2/6/2017 (updated 6/26/2017)
 
 [[Documentation references from toolkit]] - 2/3/2017
 
