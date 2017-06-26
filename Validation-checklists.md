@@ -1,4 +1,4 @@
-Existing approaches to client validation have always bugged me.  In the past I've used specialty endpoints that accepted queries or submissions that validated patterns and if the pattern was not valid and error was generated.  This is hard to use because it requires the user to constantly reconfigure their gear.
+Existing approaches to client validation have always bugged me.  In the past I've used specialty endpoints that accepted queries or submissions that validated patterns and if the pattern was not valid an error was generated.  This is hard to use because it requires the user to constantly reconfigure their gear.
 
 To start from the opposite end, when testing servers we construct a collection of tests that the Conformance Tool sends to the SUT.  We have talked, and I think Steve did a bunch of work on, an approach where we use the Conformance tool layout to give instructions to the user.  
 
