@@ -1,4 +1,5 @@
 = Toolkit on FHIR =
+:toc:
 
 Goals
 -----
@@ -68,7 +69,7 @@ FHIR base
 * ==> The Simulator ID is built into the base URL
 
 FHIR Operations
-===============
+---------------
 
 See http://hl7.org/fhir/STU3/http.html[FHIR Spec]
 
