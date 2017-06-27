@@ -20,6 +20,7 @@ FHIR server
 *** Extension of SimDb
 *** Search implemented with Lucene
 ** We implement each Resource of interest based on their APIs
+* Built in handling of XML or JSON
 
 Simulator as FHIR server
 ------------------------
@@ -29,11 +30,20 @@ Simulator as FHIR server
 * Data organization is a bit different
 ** Use a variation on SimDb
 ** FHIR integration is hidden to most of code base
+* We implement per-resource searches in our code
+** Resource indexing/searching based on Apache Lucene 
 
 Simulator event logging
 -----------------------
 
-
+* SimDb extension is (currently) called ResDb (Resource DB)
+* SimDb.groovy is used for both SOAP and FHIR simulators
+* Specific FHIR operations are added
+* SimId class
+** Used for both types of simulators
+** Carries _this is FHIR_ status flag
+* Same utilities used to create SOAP and FHIR simulators
+* ==> Same GUI too!
 
 Test client as FHIR client
 --------------------------
@@ -43,21 +53,103 @@ Test client as FHIR client
 * Create Toolkit transactions for each operation
 * Use same logging
 
-Basics
-======
+Client event logging
+--------------------
+
+* TBD
 
 FHIR base
 ---------
 
-* The base URL of a FHIR server  
+* The base URL of a FHIR server - common term in FHIR spec
 * Examples typically show something like http://example.com/fhir
 * Toolkit needs are more complicated - one URL offers multiple servers (simulators)
-* Toolkit base URL for FHIR is http://example.com/fsim/${simId}
-* The Simulator ID is built into the base URL
+* Toolkit base URL for FHIR is http://example.com/xdstools/fsim/${simId}
+* ==> The Simulator ID is built into the base URL
 
 FHIR Operations
 ===============
 
-* Create (HTTP PUT or POST)
-* Read (HTTP GET)
-* Query (HTTP GET with parameters
+See http://hl7.org/fhir/STU3/http.html[FHIR Spec]
+
+On a Resource type
+
+* Create
+* Search
+
+On a Resource instance
+
+* Read
+* Update
+* Delete
+
+(These are a subset of the available operations)
+
+Submission Operations against a server 
+--------------------------------------
+
+* Batch
+* Transaction
+
+This is where you can have multiple Resources in a submission.  With Batch a partial sucesss is possible.  With transaction it is all or none.
+
+We now have two uses of the term _transaction_: an IHE reference and a FHIR reference
+
+MHD (XDS on FHIR) Provide is based on FHIR transaction.
+
+Batch and Transaction operations can include multiple Resource types.
+
+Bundle
+------
+
+* In SOAP we had MTOM to assemble multiple things into one message
+* FHIR uses a Bundle
+* Bundle is defined as part of the FHIR standard
+* Technically it is a Resource (meta-Resource????)
+* Can be coded as XML or JSON
+* Contains zero or more Resources
+* Carries FHIR metadata (details about the bundle)
+** Not to be confused with XDS metadata which is implemented in FHIR using three types of Resources
+
+ResDB
+-----
+
+* Same directory structure as SimDb
+* Separate directory
+
+    External_Cache/
+        environment/
+        actors/
+        simdb/
+        TestLogCache/
+        resdb/
+           
+In resdb
+
+    default__test/
+        fhir/
+           any/
+              2017_06_27_06_53_00_157/
+                  date.ser
+                  Patient/
+                      UUID1.json
+                  request_body.bin
+                  request_body.txt
+                  request_hdr.txt
+        sim_type.txt
+        simId.txt
+        simindex/
+
+default__test names the simulator.  Same as SimDb.
+
+The directory simindex is owned by the Lucene search engine which we use to index the resources in a simulator.  Lucene manages all content in this directory.
+
+The date named directory is the event (reaction to an incoming transaction).  Same as SimDb.
+
+fhir and any directories are the equivalent of the actor and transaction directories in SimDb.  These may change as the implementation gets more sophisticated.  You should only reference them through SimDb.groovy.
+
+There is directory for each Resource type.  Here is shown Patient.  In FHIR resources are managed within their type.  So, there can be a Patient with ID of 1 and an Observation with ID of 1.  It is the type/ID that must be unique.  This is why you frequently see example resource IDs like Patient/8.
+
+FHIR spec mandates that resource ids must be no more that's 64 characters, be alpha-numeric, hyphen, period in construction.  So, it is legal to create a resource id using a UUID without the urn:uuid: prefix.  Toolkit uses this approach.
+
+This is good and bad. We do not have to keep a counter to assign the next id.  But you cannot glance at the IDs and tell the order of creation.  Also, since I need to test MHD using UUIDs does make some things easier.  I cannot comment on whether this will change in the future.  Your code should not depend on it.
