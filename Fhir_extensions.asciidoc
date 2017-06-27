@@ -5,20 +5,43 @@ Goals
 
 * Integrate existing FHIR server into Toolkit
 * Simulator as FHIR server
-* Test client as FHIR client
 * Simulator event logging 
+* Test client as FHIR client
 * Client event logging
 
 FHIR server
 -----------
 
 * Using http://hapifhir.io[HAPI] open source FHIR implementation
-* Integrates as a collection of JAR files
-* Requires integration with a data server
-** Extension of SimDb
-** Search implemented with Lucene
-* We implement each Resource of interest
+* Full HAPI server is a complete FHIR implementation - too much for testing
+* Integrate as a collection of JAR files and a Servlet
+* This approach
+** Requires integration with a data server
+*** Extension of SimDb
+*** Search implemented with Lucene
+** We implement each Resource of interest based on their APIs
 
+Simulator as FHIR server
+------------------------
+
+* Create FHIR server with same ease as we now create a Registry or Repository
+** Two possible names:  FHIR simulator or Resource simulator
+* Data organization is a bit different
+** Use a variation on SimDb
+** FHIR integration is hidden to most of code base
+
+Simulator event logging
+-----------------------
+
+
+
+Test client as FHIR client
+--------------------------
+
+* FHIR client is just HTTP client with content rules
+* FHIR defines collection of operations that map to HTTP operations
+* Create Toolkit transactions for each operation
+* Use same logging
 
 Basics
 ======
@@ -38,4 +61,3 @@ FHIR Operations
 * Create (HTTP PUT or POST)
 * Read (HTTP GET)
 * Query (HTTP GET with parameters
-
