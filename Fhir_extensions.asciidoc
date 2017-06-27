@@ -68,17 +68,16 @@ FHIR base
 * Toolkit base URL for FHIR is http://example.com/xdstools/fsim/${simId}
 * ==> The Simulator ID is built into the base URL
 
-FHIR Operations
----------------
+FHIR operations on a Resource type
+----------------------------------
 
 See http://hl7.org/fhir/STU3/http.html[FHIR Spec]
-
-On a Resource type
 
 * Create
 * Search
 
-On a Resource instance
+FHIR operations on a Resource instance
+--------------------------------------
 
 * Read
 * Update
@@ -154,3 +153,35 @@ There is directory for each Resource type.  Here is shown Patient.  In FHIR reso
 FHIR spec mandates that resource ids must be no more that's 64 characters, be alpha-numeric, hyphen, period in construction.  So, it is legal to create a resource id using a UUID without the urn:uuid: prefix.  Toolkit uses this approach.
 
 This is good and bad. We do not have to keep a counter to assign the next id.  But you cannot glance at the IDs and tell the order of creation.  Also, since I need to test MHD using UUIDs does make some things easier.  I cannot comment on whether this will change in the future.  Your code should not depend on it.
+
+Implementing support for a Resource
+-----------------------------------
+
+* Resource Provider
+** A Java or Groovy class that implements the operations on a single Resource type
+** Implements IResourceProvider interface
+** Key methods are identified by Java annotations
+
+* Primary operations
+** Create
+** Read - GET by Resource ID
+** Search - GET by query parameters
+* Secondary issues
+** Versioning
+** Validation
+* Patient Resource example is found https://github.com/usnistgov/iheos-toolkit2/blob/develop/fhir/src/main/java/gov/nist/toolkit/fhir/server/resourceProvider/PatientResourceProvider.groovy[here]
+
+Implementing Create
+-------------------
+
+TBD
+
+Implementing Read
+-----------------
+
+TBD
+
+Implementing Search
+-------------------
+
+TBD
