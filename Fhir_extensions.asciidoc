@@ -1,9 +1,24 @@
-= FHIR Extensions =
+= Toolkit on FHIR =
 
-Base package
-============
+Goals
+-----
 
-Toolkit FHIR extensions are added by integrating the http://hapifhir.io[HAPI] open source FHIR implementation.
+* Integrate existing FHIR server into Toolkit
+* Simulator as FHIR server
+* Test client as FHIR client
+* Simulator event logging 
+* Client event logging
+
+FHIR server
+-----------
+
+* Using http://hapifhir.io[HAPI] open source FHIR implementation
+* Integrates as a collection of JAR files
+* Requires integration with a data server
+** Extension of SimDb
+** Search implemented with Lucene
+* We implement each Resource of interest
+
 
 Basics
 ======
