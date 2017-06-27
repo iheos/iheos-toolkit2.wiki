@@ -1,0 +1,13 @@
+= FHIR Extensions =
+
+Base package
+============
+
+Toolkit FHIR extensions are added by integrating the http://hapifhir.io[HAPI] open source FHIR implementation.
+
+FHIR Operations
+===============
+
+* Create (HTTP PUT or POST)
+* Read (HTTP GET)
+* Query (HTTP GET with parameters
