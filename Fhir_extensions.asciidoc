@@ -174,12 +174,21 @@ Implementing support for a Resource
 Implementing Create
 -------------------
 
-TBD
+* Most of the implementation is delegated to the support class ToolkitResourceProvider
+* The exception is the resource validation - that is resource specific
+* Create returns status 201 for successful creation
+* Also returns Location HTTP header - the URL of where the newly created Resource can be read from
+* Example:
+
+Location: /xdstools2/sim/default__test/Patient/1ff98d09-r3r4-8883-bd98-994309fce920/_history/1
+
+Note that the host and port are not part of the Locaion. 
 
 Implementing Read
 -----------------
 
-TBD
+* Read is a simple lookup by ID
+* In Toolkit, this is a search
 
 Implementing Search
 -------------------
