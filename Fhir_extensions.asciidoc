@@ -141,19 +141,16 @@ In resdb
         simId.txt
         simindex/
 
-default__test names the simulator.  Same as SimDb.
-
-The directory simindex is owned by the Lucene search engine which we use to index the resources in a simulator.  Lucene manages all content in this directory.
-
-The date named directory is the event (reaction to an incoming transaction).  Same as SimDb.
-
-fhir and any directories are the equivalent of the actor and transaction directories in SimDb.  These may change as the implementation gets more sophisticated.  You should only reference them through SimDb.groovy.
-
-There is directory for each Resource type.  Here is shown Patient.  In FHIR resources are managed within their type.  So, there can be a Patient with ID of 1 and an Observation with ID of 1.  It is the type/ID that must be unique.  This is why you frequently see example resource IDs like Patient/8.
-
-FHIR spec mandates that resource ids must be no more that's 64 characters, be alpha-numeric, hyphen, period in construction.  So, it is legal to create a resource id using a UUID without the urn:uuid: prefix.  Toolkit uses this approach.
-
-This is good and bad. We do not have to keep a counter to assign the next id.  But you cannot glance at the IDs and tell the order of creation.  Also, since I need to test MHD using UUIDs does make some things easier.  I cannot comment on whether this will change in the future.  Your code should not depend on it.
+* _default__test_ names the simulator.  Same as SimDb.
+* Use SimId class for SOAP or FHIR simulators 
+** Has flag indicating which type 
+** Difference managed by SimDb.groovy
+* The directory _simindex_ is owned by the Lucene search engine which we use to index the resources in a simulator.  Lucene manages all content in this directory.
+* The date named directory is the event (reaction to an incoming transaction).  Same as SimDb.
+* _fhir_ and _any_ directories are the equivalent of the actor and transaction directories in SimDb.  These may change as the implementation gets more sophisticated.  You should only reference them through SimDb.groovy.
+* There is directory for each Resource type.  Here is shown Patient.  In FHIR resources are managed within their type.  So, there can be a Patient with ID of 1 and an Observation with ID of 1.  It is the type/ID that must be unique.  This is why you frequently see example resource IDs like Patient/8.
+* FHIR spec mandates that resource ids must be no more that's 64 characters, be alpha-numeric, hyphen, period in construction.  So, it is legal to create a resource id using a UUID without the urn:uuid: prefix.  Toolkit uses this approach.
+* This is good and bad. We do not have to keep a counter to assign the next id.  But you cannot glance at the IDs and tell the order of creation.  Also, since I need to test MHD using UUIDs does make some things easier.  I cannot comment on whether this will change in the future.  Your code should not depend on it.
 
 Implementing support for a Resource
 -----------------------------------
