@@ -4,11 +4,12 @@
 Goals
 -----
 
-* Integrate existing FHIR server into Toolkit
+* Integrate an existing FHIR server into Toolkit
 * Simulator as FHIR server
-* Simulator event logging 
-* Test client as FHIR client
-* Client event logging
+** One instance of Toolkit is many FHIR server instances
+* Extend Simulator event logging to FHIR
+* Use Test client as FHIR client
+* Extend Client event logging to FHIR
 
 FHIR server
 -----------
@@ -174,20 +175,24 @@ Implementing support for a Resource
 Implementing Create
 -------------------
 
+* Implementing method annotated with @Create
 * Most of the implementation is delegated to the support class ToolkitResourceProvider
 * The exception is the resource validation - that is resource specific
+* Submission can be in XML or JSON format
 * Internally all Resource storage is in JSON format
+* Server assigns ID and Version to Resource
 * Create returns status 201 for successful creation
 * Also returns Location HTTP header - the URL of where the newly created Resource can be read from
 * Example:
 
 Location: /xdstools2/sim/default__test/Patient/1ff98d09-r3r4-8883-bd98-994309fce920/_history/1
 
-Note that the host and port are not part of the Locaion. 
+Note that the host and port are not part of the Location. 
 
 Implementing Read
 -----------------
 
+* Implementing method annotated with @Read
 * Read is a simple lookup by ID
 * In Toolkit, this is a search by type and ID
 * Most of the implementation is delegated to the support class ToolkitResourceProvider
@@ -198,4 +203,12 @@ Implementing Read
 Implementing Search
 -------------------
 
-TBD
+* Implementing method annotated with @Search
+* Search parameters are specified in spec https://www.hl7.org/fhir/patient.html#search[Patient example]
+* In the implementing method, parameters are tagged as Required or Optional
+* Search translates into Lucene Boolean Query
+* PatientResourceProvider shows implementation of required and optional parameters
+* There can be multiple @Search methods
+** First one listed that matches the parameters provided in the URL is used
+* Remember that each simulator has its own Lucene index 
+** and it can contain content for multiple Resource types
