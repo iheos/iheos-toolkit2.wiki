@@ -176,6 +176,7 @@ Implementing Create
 
 * Most of the implementation is delegated to the support class ToolkitResourceProvider
 * The exception is the resource validation - that is resource specific
+* Internally all Resource storage is in JSON format
 * Create returns status 201 for successful creation
 * Also returns Location HTTP header - the URL of where the newly created Resource can be read from
 * Example:
@@ -188,7 +189,11 @@ Implementing Read
 -----------------
 
 * Read is a simple lookup by ID
-* In Toolkit, this is a search
+* In Toolkit, this is a search by type and ID
+* Most of the implementation is delegated to the support class ToolkitResourceProvider
+* The exception is the reading of the file and parsing the JSON into a Resource class for returning
+* HAPI framework handles translating into the requested format
+** XML or JSON
 
 Implementing Search
 -------------------
