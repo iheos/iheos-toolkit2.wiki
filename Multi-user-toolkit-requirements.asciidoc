@@ -1,0 +1,5 @@
+= Multi user toolkit requirements =
+:toc:
+
+This documents collected user requirements for making Toolkit a multi-user system with authentication.
+
