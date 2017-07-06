@@ -149,19 +149,20 @@ In resdb
 * The date named directory is the event (reaction to an incoming transaction).  Same as SimDb.
 * _fhir_ and _any_ directories are the equivalent of the actor and transaction directories in SimDb.  These may change as the implementation gets more sophisticated.  You should only reference them through SimDb.groovy.
 * There is directory for each Resource type.  Here is shown Patient.  In FHIR resources are managed within their type.  So, there can be a Patient with ID of 1 and an Observation with ID of 1.  It is the type/ID that must be unique.  This is why you frequently see example resource IDs like Patient/8.
-* FHIR spec mandates that resource ids must be no more that's 64 characters, be alpha-numeric, hyphen, period in construction.  So, it is legal to create a resource id using a UUID without the urn:uuid: prefix.  Toolkit uses this approach.
+* FHIR spec mandates that resource ids must be no more that's 64 characters, be alpha-numeric, hyphen, period in construction.  So, it is legal to create a resource id using a UUID without the urn:uuid: prefix.  Toolkit uses this approach for now...
 * This is good and bad. We do not have to keep a counter to assign the next id.  But you cannot glance at the IDs and tell the order of creation.  Also, since I need to test MHD using UUIDs does make some things easier.  I cannot comment on whether this will change in the future.  Your code should not depend on it.
 
-Implementing support for a Resource
------------------------------------
+Implementing support for a Resource in the server
+-------------------------------------------------
 
 * Resource Provider
-** A Java or Groovy class that implements the operations on a single Resource type
+** A Java/Groovy class that implements the operations on a single Resource type
+** This is part of the HAPI/FHIR architecture
 ** Implements IResourceProvider interface
 ** Key methods are identified by Java annotations
 
 * Primary operations
-** Create
+** Create - a resource instance
 ** Read - GET by Resource ID
 ** Search - GET by query parameters
 * Secondary issues
@@ -176,7 +177,7 @@ Implementing Create
 * Most of the implementation is delegated to the support class ToolkitResourceProvider
 * The exception is the resource validation - that is resource specific
 * Submission can be in XML or JSON format
-* Internally all Resource storage is in JSON format
+* Internally (ResDb) all Resource storage is in JSON format
 * Server assigns ID and Version to Resource
 * Create returns status 201 for successful creation
 * Also returns Location HTTP header - the URL of where the newly created Resource can be read from
@@ -186,12 +187,14 @@ Location: /xdstools2/sim/default__test/Patient/1ff98d09-r3r4-8883-bd98-994309fce
 
 Note that the host and port are not part of the Location. 
 
+Later when this is used in a Read, the formal reference is Patient/1ff98d09-r3r4-8883-bd98-994309fce920
+
 Implementing Read
 -----------------
 
 * Implementing method annotated with @Read
 * Read is a simple lookup by ID
-* In Toolkit, this is a search by type and ID
+* Internally (in Toolkit), this is a search by type and ID because of the way we use Lucene
 * Most of the implementation is delegated to the support class ToolkitResourceProvider
 * The exception is the reading of the file and parsing the JSON into a Resource class for returning
 * HAPI framework handles translating into the requested format
@@ -209,3 +212,56 @@ Implementing Search
 ** First one listed that matches the parameters provided in the URL is used
 * Remember that each simulator has its own Lucene index 
 ** and it can contain content for multiple Resource types
+
+Test Client
+-----------
+
+* Support for the Create, Read, and Query operations have been added to the test client
+* These are demonstrated in the test definition FhirTestClientCreate which has a section for each operation
+
+Create Transaction
+------------------
+
+    <TestPlan>
+      <Test>FhirTestClientCreate/create</Test>
+      <TestStep id="create">
+        <ExpectedStatus>Success</ExpectedStatus>
+        <FhirCreateTransaction>
+            <ResourceFile>patient.json</ResourceFile>
+            <UrlExtension>/Patient</UrlExtension>
+        </FhirCreateTransaction>
+      </TestStep>
+    </TestPlan>
+
+* The transaction name is FhirCreateTransaction
+* It requires two parameters as shown
+* ResourceFile points to an input file in the same directory
+* It contains the JSON definition for a single Resource instance to be submitted
+* UrlExtension is part of the FHIR server URL
+** The endpoint managed by Toolkit provides the base address of the FHIR server
+** In the case of a simulator it looks like
+
+    http://localhost:8889/xdstools2/fsim/bill__myfhirsys
+
+** Where bill__myfhirsys is the simulator ID
+** The UrlExtension is appended to the base FHIR server address
+** In this case we are creating a Patient resource so /Patient is required
+** The final URL is 
+
+    http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient
+
+* A significant output of the transaction is the Reports generated, some of which are required by the READ and QUERY transaction
+
+            <Report name="Url">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient</Report>
+            <Report name="FhirIdWithHistory">Patient/36bc13d4-82e2-4407-9d0e-83422afb955f/_history/1</Report>
+            <Report name="RefWithHistory">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient/36bc13d4-82e2-4407-9d0e-83422afb955f/_history/1</Report>
+            <Report name="FhirId">Patient/36bc13d4-82e2-4407-9d0e-83422afb955f</Report>
+            <Report name="Ref">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient/36bc13d4-82e2-4407-9d0e-83422afb955f</Report>
+
+* Url is the _endpoint_ used (to mix REST and SOAP terminology)
+* FhirId is the formal ID of the resource as it sits on the server (simulator in this case)
+* Ref is the combination of the base server URL and the resource ID (FhirID)
+* The two _WithHistory_ reports include the history information
+** Managing history is optional and not yet supported by Toolkit
+
+* The Integration Test fhir/TestClientSpec.groovy demonstrates their use.
