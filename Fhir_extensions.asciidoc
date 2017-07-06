@@ -317,8 +317,8 @@ Query Transaction
 ** For a query this is always a Bundle
 ** In this example the bundle contains a single resource (our query matched a single resource)
 
-Integration test
-----------------
+Integration tests
+-----------------
 
 * The Integration Test fhir/TestClientSpec.groovy demonstrates their use
 * FHIR-based Spock tests are a bit different
