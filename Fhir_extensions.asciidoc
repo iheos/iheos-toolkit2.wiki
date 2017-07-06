@@ -348,13 +348,12 @@ Integration test
 
       def 'do create'() {
         when:
-        def sections = ['create']
-        def params = [ :]
-        List<Result> results = api.runTest(testSession, siteName, testInstance, sections, params, true)
-
+          def sections = ['create']
+          def params = [ :]
+          List<Result> results = api.runTest(testSession, siteName, testInstance, sections, params, true)
         then:
-        results.size() == 1
-        results.get(0).passed()
+          results.size() == 1
+          results.get(0).passed()
     }
  
 * Building a test is identical once the proper test environment is created
