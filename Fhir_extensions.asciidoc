@@ -264,4 +264,97 @@ Create Transaction
 * The two _WithHistory_ reports include the history information
 ** Managing history is optional and not yet supported by Toolkit
 
-* The Integration Test fhir/TestClientSpec.groovy demonstrates their use.
+Read Transaction
+----------------
+
+    <TestPlan>
+      <Test>FhirTestClientCreate/read</Test>
+      <TestStep id="read">
+        <ExpectedStatus>Success</ExpectedStatus>
+        <FhirReadTransaction>
+            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Ref" useAs="Ref"/>
+        </FhirReadTransaction>
+      </TestStep>
+    </TestPlan>
+
+* Note the _UseReport_ references the Create transaction
+* The _reportName_ references the auto-generated Report from the Create transaction
+* The _useAs_ is Ref but there is not metadata file like with SOAP transactions
+** This value _Ref_ is expected by the _FhirReadTransaction_ implementation.
+* The execution of this transaction produces this _Report_
+
+                <Report name="Url">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient/36bc13d4-82e2-4407-9d0e-83422afb955f</Report>
+
+* This is the URL that was read
+* The other significant output is the _Result_ which is the JSON coded resource returned
+
+Query Transaction
+-----------------
+
+    <TestPlan>
+      <Test>FhirTestClientCreate/query</Test>
+      <TestStep id="query">
+        <ExpectedStatus>Success</ExpectedStatus>
+        <FhirQueryTransaction>
+            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Url" useAs="Url"/>
+            <QueryParams>?family=Chalmers</QueryParams>
+        </FhirQueryTransaction>
+      </TestStep>
+    </TestPlan>
+
+* The above _UseReport_ is required and must have the _useAs_ value of _Url_ as shown
+** Note that it references the _create_ section of the test
+* The _QueryParams_ element is also required - it is the query extension to the _Url_
+* Taking the Url reported by the Create transaction above, the resulting query (GET) is
+
+    http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient?family=Chalmers
+
+* The transaction generates a single _Report_ which is the URL it used in the HTTP GET
+
+    <Report name="Url">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient?family=Chalmers</Report>
+
+* And in _Result_ is the JSON encoded response 
+** For a query this is always a Bundle
+** In this example the bundle contains a single resource (our query matched a single resource)
+
+Integration test
+----------------
+
+* The Integration Test fhir/TestClientSpec.groovy demonstrates their use
+* FHIR-based Spock tests are a bit different
+
+    class TestClientSpec extends FhirSpecification
+
+* They extend _FhirSpecification_
+
+    @Shared SimId simId = new SimId(testSession, simIdName).forFhir()
+
+* They use a new extension on SimIds shown with the .forFhir() call which sets a boolean 
+* SimId and SimDb have been extended to support FHIR
+* There are some new FHIR-specific methods exposed for low-level testing, the .forFhir() should get you all the functionality you need
+
+    startGrizzlyWithFhir('8889')
+
+* The Grizzly Servlet container is started with HAPI/FHIR integrated
+
+     spi.delete(spiSimId(simId))
+
+* The Service Programming Interface (SPI) has been extended
+* Note the SimId translation needed (SPI and GWT have to use different implementations)
+
+    spi.createFhirServer(simId.id, simId.user, 'default')
+
+* Create a FHIR server (simulator) with the SimId shown and the _default_ environment
+
+      def 'do create'() {
+        when:
+        def sections = ['create']
+        def params = [ :]
+        List<Result> results = api.runTest(testSession, siteName, testInstance, sections, params, true)
+
+        then:
+        results.size() == 1
+        results.get(0).passed()
+    }
+ 
+* Building a test is identical once the proper test environment is created
