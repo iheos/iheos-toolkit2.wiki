@@ -357,3 +357,31 @@ Integration tests
     }
  
 * Building a test is identical once the proper test environment is created
+
+FHIR Context - expensive to build
+---------------------------------
+
+* The HAPI code base relies on a structure called FhirContext
+* With references to this structure the code is made to implement multiple versions of FHIR standard
+
+    FhirContext ourCtx = FhirContext.forDstu3()
+
+* is the incantation to establish an environment for DSTU3
+* Creating this context is expensive and the server should only do it once
+* Towards that we have
+
+    class ToolkitFhirContext {
+      static private FhirContext ourCtx
+
+      public static FhirContext get() {
+        if (!ourCtx)
+            ourCtx = FhirContext.forDstu3()
+        return ourCtx
+      }
+    }
+
+* so to get the current context
+
+    ToolkitFhirContext.get()
+
+* This will need extension as we start to play with multiple versions
