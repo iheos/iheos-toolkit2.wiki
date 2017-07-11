@@ -55,3 +55,14 @@ For example the repository actor has
  10. def 'Number of failed tests count should be zero.'
  	This method looks for the failed test count cell by the 'testFail' CSS class in the HTML test summary table.
  
+## Viewing the test output
+Since all of the automated tests are run behind the scenes, viewing the log output is critical to troubleshooting.
+
+The log output of the server startup and the spock tests are saved off to the disk in the webui-tests module's target folder. For example, on a Windows machine, it would look like this: C:\tk\webui-tests\target\2017_07_03.stderrout.log.
+
+### Logging configuration
+See webui-tests\src\test\etc\jetty-logging.xml
+
+and
+
+The jetty-maven-plugin bound to the `pre-integration-test` and `post-integration-test` phases of the maven build lifecycle in the webui-tests maven module POM file. 
