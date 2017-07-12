@@ -1,3 +1,11 @@
+== Add FHIR Location resource support to iheos-toolkit2
+as defined in 3.Y1.4.1.2.3 http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_Suppl_mCSD_Rev1.0_PC_2017_05-17.pdf[Location Option Message Semantics]
+
+
+Make changes to iheos-toolkit2 at https://github.com/usnistgov/iheos-toolkit2.git
+
+commit id - fe4d76297d5fca1ca06690f700cefd9429735a76
+
 == Source
 === ./fhir/src/main/groovy/gov/nist/toolkit/fhir/resourceIndexer/LocationIndexer.groovy
 [source,groovy]
