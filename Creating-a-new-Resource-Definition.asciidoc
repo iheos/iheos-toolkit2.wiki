@@ -1,0 +1,327 @@
+== Source
+=== ./fhir/src/main/groovy/gov/nist/toolkit/fhir/resourceIndexer/LocationIndexer.groovy
+[source,groovy]
+----
+package gov.nist.toolkit.fhir.resourceIndexer
+
+import gov.nist.toolkit.fhir.support.ResourceIndex
+import gov.nist.toolkit.fhir.support.ResourceIndexItem
+import org.hl7.fhir.dstu3.model.DomainResource
+import org.hl7.fhir.dstu3.model.Location
+/**
+ *
+ */
+class LocationIndexer implements IResourceIndexer {
+    /**
+     * Index the Location index attributes
+     * @param json - JsonSlurper representation of index
+     * @param simResource - details about where the index will be stored
+     * @return newly built index
+     */
+    @Override
+    ResourceIndex build(DomainResource theResource, String id) {
+        ResourceIndex resourceIndex = new Base().build(theResource, id)
+
+        // Add specialization here
+
+        Location location = (Location) theResource
+
+        resourceIndex.add(new ResourceIndexItem(Location.SP_ADDRESS_CITY, location.getAddress().city))
+
+        return resourceIndex
+    }
+}
+----
+
+
+=== ./fhir/src/main/java/gov/nist/toolkit/fhir/server/resourceProvider/LocationResourceProvider.groovy
+[source,groovy]
+----
+package gov.nist.toolkit.fhir.server.resourceProvider
+
+import ca.uhn.fhir.rest.annotation.Create
+import ca.uhn.fhir.rest.annotation.ResourceParam
+import ca.uhn.fhir.rest.api.MethodOutcome
+import ca.uhn.fhir.rest.method.RequestDetails
+import ca.uhn.fhir.rest.server.IResourceProvider
+import org.hl7.fhir.dstu3.model.Location
+import org.hl7.fhir.instance.model.api.IBaseResource
+/*
+{doco
+  "resourceType" : "Location",
+  // from Resource: id, meta, implicitRules, and language
+  // from DomainResource: text, contained, extension, and modifierExtension
+  "identifier" : [{ Identifier }], // Unique code or number identifying the location to its users
+  "status" : "<code>", // active | suspended | inactive
+  "operationalStatus" : { Coding }, // The Operational status of the location (typically only for a bed/room)
+  "name" : "<string>", // Name of the location as used by humans
+  "alias" : ["<string>"], // A list of alternate names that the location is known as, or was known as in the past
+  "description" : "<string>", // Additional details about the location that could be displayed as further information to identify the location beyond its name
+  "mode" : "<code>", // instance | kind
+  "type" : { CodeableConcept }, // Type of function performed
+  "telecom" : [{ ContactPoint }], // Contact details of the location
+  "address" : { Address }, // Physical location
+  "physicalType" : { CodeableConcept }, // Physical form of the location
+  "position" : { // The absolute geographic location
+    "longitude" : <decimal>, // R!  Longitude with WGS84 datum
+    "latitude" : <decimal>, // R!  Latitude with WGS84 datum
+    "altitude" : <decimal> // Altitude with WGS84 datum
+  },
+  "managingOrganization" : { Reference(Organization) }, // Organization responsible for provisioning and upkeep
+  "partOf" : { Reference(Location) }, // Another Location this one is physically part of
+  "endpoint" : [{ Reference(Endpoint) }] // Technical endpoints providing access to services operated for the location
+}
+ */
+
+class LocationResourceProvider implements IResourceProvider{
+    @Override
+    Class<? extends IBaseResource> getResourceType() {
+        return Location.class
+    }
+
+    @Create()
+    public MethodOutcome createLocation(@ResourceParam Location theLocation,
+                                       RequestDetails requestDetails) {
+
+        validateResource(theLocation);
+
+        return new ToolkitResourceProvider(Location.class, requestDetails).createOperation(theLocation)
+    }
+
+    def validateResource(Location theLocation) {}
+}
+----
+
+=== ./fhir/src/main/java/gov/nist/toolkit/fhir/servlet/RestfulServlet.java
+==== Add resource to this file by including the following lines.
+[source,java]
+----
+import gov.nist.toolkit.fhir.server.resourceProvider.LocationResourceProvider;
+
+resourceProviders.add(new LocationResourceProvider());
+----
+
+== Test Definitions
+==== ./it-tests/src/test/groovy/gov/nist/toolkit/itTests/fhir/TestClientLocationSpec.groovy
+[source,groovy]
+----
+package gov.nist.toolkit.itTests.fhir
+
+import ca.uhn.fhir.context.FhirContext
+import gov.nist.toolkit.itTests.support.FhirSpecification
+import gov.nist.toolkit.results.client.Result
+import gov.nist.toolkit.results.client.TestInstance
+import gov.nist.toolkit.simcommon.client.SimId
+import gov.nist.toolkit.simcommon.server.SimDb
+import gov.nist.toolkit.testengine.scripts.BuildCollections
+import gov.nist.toolkit.toolkitApi.SimulatorBuilder
+import spock.lang.Shared
+/**
+ *
+ */
+class TestClientLocationSpec extends FhirSpecification {
+    @Shared SimulatorBuilder spi
+
+    @Shared def testSession = 'bill'
+    @Shared def simIdName = 'myfhirsys'
+    @Shared def siteName = "${testSession}__${simIdName}"
+
+    @Shared SimId simId = new SimId(testSession, simIdName).forFhir()
+    @Shared FhirContext ourCtx = FhirContext.forDstu3()
+
+    @Shared SimDb simDb
+
+    @Shared TestInstance testInstance = new TestInstance('FhirTestClientCreateLocation')
+
+
+    def setupSpec() {
+        startGrizzlyWithFhir('8889')
+
+        // Initialize remote api for talking to toolkit on Grizzly
+        // Needed to build simulators
+        spi = getSimulatorApi(remoteToolkitPort)
+
+        // local customization
+
+        new BuildCollections().init(null)
+
+        // SimId must be translated into SPI variety
+        spi.delete(spiSimId(simId))   // if you use the form spi.delete(simIdName, testSession) it will look in the SimDb instead of ResDb
+
+        spi.createFhirServer(simId.id, simId.user, 'default')
+
+    }
+
+    def 'do create'() {
+        when:
+        def sections = ['create']
+        def params = [ :]
+        List<Result> results = api.runTest(testSession, siteName, testInstance, sections, params, true)
+
+        then:
+        results.size() == 1
+        results.get(0).passed()
+    }
+
+    def 'do read'() {
+        when:
+        def sections = ['read']
+        def params = [ :]
+        List<Result> results = api.runTest(testSession, siteName, testInstance, sections, params, true)
+
+        then:
+        results.size() == 1
+        results.get(0).passed()
+    }
+
+    def 'do query'() {
+        when:
+        def sections = ['query']
+        def params = [ :]
+        List<Result> results = api.runTest(testSession, siteName, testInstance, sections, params, true)
+
+        then:
+        results.size() == 1
+        results.get(0).passed()
+    }
+}
+----
+
+=== ./it-tests/src/test/resources/war/toolkitx/testkit/tests/FhirTestClientCreateLocation/create/location.json
+[source,json]
+----
+{
+  "resourceType": "Location",
+  "id": "1",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Burgers UMC, South Wing, second floor</div>"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/location-alias",
+      "valueString": "Burgers University Medical Center, South Wing, second floor"
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/location-alias",
+      "valueString": "BU MC, SW, F2"
+    }
+  ],
+  "identifier": [
+    {
+      "value": "B1-S.F2"
+    }
+  ],
+  "status": "active",
+  "name": "South Wing, second floor",
+  "description": "Second floor of the Old South Wing, formerly in use by Psychiatry",
+  "mode": "instance",
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "2328",
+      "use": "work"
+    },
+    {
+      "system": "fax",
+      "value": "2329",
+      "use": "work"
+    },
+    {
+      "system": "email",
+      "value": "second wing admissions"
+    },
+    {
+      "system": "url",
+      "value": "http://sampleorg.com/southwing",
+      "use": "work"
+    }
+  ],
+  "address": {
+    "use": "work",
+    "line": [
+      "Galapagosweg 91, Building A"
+    ],
+    "city": "Den Burg",
+    "postalCode": "9105 PZ",
+    "country": "NLD"
+  },
+  "physicalType": {
+    "coding": [
+      {
+        "system": "http://hl7.org/fhir/location-physical-type",
+        "code": "wi",
+        "display": "Wing"
+      }
+    ]
+  },
+  "position": {
+    "longitude": -83.6945691,
+    "latitude": 42.25475478,
+    "altitude": 0
+  },
+  "managingOrganization": {
+    "reference": "Organization/f001"
+  },
+  "endpoint": [
+    {
+      "reference": "Endpoint/example"
+    }
+  ]
+}
+----
+
+=== ./it-tests/src/test/resources/war/toolkitx/testkit/tests/FhirTestClientCreateLocation/create/testplan.xml
+[source,xml]
+----
+<TestPlan>
+    <Test>FhirTestClientCreateLocation/create</Test>
+    <TestStep id="create">
+        <ExpectedStatus>Success</ExpectedStatus>
+        <FhirCreateTransaction>
+            <ResourceFile>location.json</ResourceFile>
+            <UrlExtension>/Location</UrlExtension>
+        </FhirCreateTransaction>
+    </TestStep>
+</TestPlan>
+----
+
+=== ./it-tests/src/test/resources/war/toolkitx/testkit/tests/FhirTestClientCreateLocation/index.idx
+[source,text]
+----
+create
+read
+query
+----
+
+=== ./it-tests/src/test/resources/war/toolkitx/testkit/tests/FhirTestClientCreateLocation/query/testplan.xml
+[source,xml]
+----
+<TestPlan>
+    <Test>FhirTestClientCreate/query</Test>
+    <TestStep id="query">
+        <ExpectedStatus>Success</ExpectedStatus>
+        <FhirQueryTransaction>
+            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Url" useAs="Url"/>
+            <QueryParams>?family=Chalmers</QueryParams>
+        </FhirQueryTransaction>
+    </TestStep>
+</TestPlan>
+----
+
+=== ./it-tests/src/test/resources/war/toolkitx/testkit/tests/FhirTestClientCreateLocation/read/testplan.xml
+[source, xml]
+----
+<TestPlan>
+    <Test>FhirTestClientCreate/read</Test>
+    <TestStep id="read">
+        <ExpectedStatus>Success</ExpectedStatus>
+        <FhirReadTransaction>
+            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Ref" useAs="Ref"/>
+        </FhirReadTransaction>
+    </TestStep>
+</TestPlan>
+----
+
+=== ./it-tests/src/test/resources/war/toolkitx/testkit/tests/FhirTestClientCreateLocation/readme.txt
+[source,text]
