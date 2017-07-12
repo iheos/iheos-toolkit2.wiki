@@ -333,3 +333,15 @@ query
 
 === ./it-tests/src/test/resources/war/toolkitx/testkit/tests/FhirTestClientCreateLocation/readme.txt
 [source,text]
+----
+blank
+----
+
+=== Note: The following lines may need to be committed out, if the created resource doesn't contain history.
+[source,groovy]
+====
+//        reportManager.add("FhirIdWithHistory", fhirId.toString())
+//        reportManager.add('RefWithHistory', "${endpoint}/${fhirId}")
+//        reportManager.add("FhirId", fhirId.withoutHistory())
+//        reportManager.add('Ref', "${endpoint}/${fhirId.withoutHistory()}")
+====
