@@ -3,6 +3,28 @@
 
 The test client FHIR support includes transaction for CREATE, READ, and SEARCH. Here we show the support code and examples.
 
+== Introduction
+
+Much of the flexibility of the test client is in the Report/UseReport (Pub/Sub) model for sharing values between transaction executions.  One this that is new with the adaption of test client to FHIR is that FHIR has some standardized naming for the things we need to pass around using Report/UseReport.  
+
+As a reference, the https://www.hl7.org/fhir/http.html[HTML] reference page of the FHIR spec can be handy.
+
+FHIR defines the following concepts which we will use:
+
+Base Address - The root of the URL described as http(s)://server{/path}
+
+Base with type - Resource Manager - All the interactions for a type of resource go here.  This adds the resource name to the base address as in _https://server/path/Patient_ where _https://server/path_ is the base address and _Patient_ is the resource type. In toolkit (with the inclusion of HAPI) it is the ResourceProvider class that implements the Resource Manager.
+
+Type_ID - this is not specifically called out as a type in the spec, but the idea of identifying a resource instance by the combination of resource type and the ID within that type is prevalent in FHIR.  Many FHIR examples reference Patient/1 which is the Patient resource with assigned ID of 1. This is the server independent name of a resource instance.  (Obviously if you preface it with the Base Address it is then server specific). Within Toolkit source code this type is represented by the class FhirId.
+
+Ref - FHIR talks frequently about a reference to a resource.  This is the URL of an instance of a type of resource. Using the above definitions this is Base_Address + Type_ID.  A typical example is _http://example.com/fhir/Patient/1_.
+
+In the Report/UseReport documentation below, these terms are used.  Specifically, the names (with examples) are:
+
+* Base_Addr - address of a server - _http://example.com/fhir_
+* Base_Type - combination of Base_Addr + resource type -  _http://example.com/fhir/Patient_
+* Ref - reference to a resource instance - Base_Adder + resource type + ID - _http://example.com/fhir/Patient/1_
+
 == CREATE
 
 === TestPlan
@@ -137,3 +159,28 @@ log.xml looks like
 
 * Report Url - the URL used in the READ operation.
 * Result - the full JSON representation returned.  Here we have removed that content to make the rest of the example readable.
+
+
+== SEARCH
+
+=== TestPlan
+
+A FHIR SEARCH testplan looks like
+
+[source,xml]
+----
+<TestPlan>
+    <Test>FhirTestClientCreate/query</Test>
+    <TestStep id="query">
+        <ExpectedStatus>Success</ExpectedStatus>
+        <FhirQueryTransaction>
+            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Url" useAs="Url"/>
+            <QueryParams>?family=Chalmers</QueryParams>
+        </FhirQueryTransaction>
+    </TestStep>
+</TestPlan>
+----
+
+* Test element - the value MUST be test-name/section-name
+* FhirQueryTransaction - this runs the FHIR SEARCH transaction
+* UseReport useAs="Url" - this is a required UseReport that provides the URL to 
