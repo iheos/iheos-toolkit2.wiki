@@ -39,7 +39,7 @@ This class must announce what Resource it manages:
     }
 ----
 
-== Adding a Create method
+=== Adding a Create method
 
 [source,java]
 ----
@@ -55,7 +55,7 @@ This class must announce what Resource it manages:
 
 ToolkitResourceProvider is a utility class containing support code for building resource provider classes.  The RequestDetails class, defined by HAPI, is an extension of the HTTPRequest class from the Servlet specification.  The extensions include REST specific things and FHIR specific things.
 
-== Index the Resource
+=== Index the Resource
 
 From within the utility ToolkitResourceProvider.createOperation is code to both add the new resource instance to the resource database and add its details to index that supports searches.  The next step is to code the indexer: gov.nist.toolkit.fhir.resourceIndexer.LocationIndexer. Note that there is support code that knows to look in this package to find resource indexers so if you put your indexer in a different place in the package tree then the index engine must be modified to look there.  The class name must be a composite of the resource name and the string Indexer as shown in this example.
 
@@ -89,7 +89,7 @@ class LocationIndexer implements IResourceIndexer {
 }
 ----
 
-== Adding the ResourceProvider class to the configuration
+=== Adding the ResourceProvider class to the configuration
 
 The ResourceProvider class must be added to the HAPI configuration so it can find it. This is done by adding a line to the class gov.nist.toolkit.fhir.servlet.RestfulServlet.
 
@@ -100,61 +100,70 @@ import gov.nist.toolkit.fhir.server.resourceProvider.LocationResourceProvider;
 resourceProviders.add(new LocationResourceProvider());
 ----
 
+== Add FHIR Read method
 
-=== ./fhir/src/main/java/gov/nist/toolkit/fhir/server/resourceProvider/LocationResourceProvider.groovy
-[source,groovy]
+The Read method takes a resource type and id and returns the contents of the resource. Add the Read method to the ResourceProvider class (LocationResourceProvider.groovy in this case).
+
+[source,java]
 ----
-package gov.nist.toolkit.fhir.server.resourceProvider
+    @Read()
+    public Location getResourceById(@IdParam IdType theId,
+                                   RequestDetails requestDetails) {
 
-import ca.uhn.fhir.rest.annotation.Create
-import ca.uhn.fhir.rest.annotation.ResourceParam
-import ca.uhn.fhir.rest.api.MethodOutcome
-import ca.uhn.fhir.rest.method.RequestDetails
-import ca.uhn.fhir.rest.server.IResourceProvider
-import org.hl7.fhir.dstu3.model.Location
-import org.hl7.fhir.instance.model.api.IBaseResource
-/*
-{doco
-  "resourceType" : "Location",
-  // from Resource: id, meta, implicitRules, and language
-  // from DomainResource: text, contained, extension, and modifierExtension
-  "identifier" : [{ Identifier }], // Unique code or number identifying the location to its users
-  "status" : "<code>", // active | suspended | inactive
-  "operationalStatus" : { Coding }, // The Operational status of the location (typically only for a bed/room)
-  "name" : "<string>", // Name of the location as used by humans
-  "alias" : ["<string>"], // A list of alternate names that the location is known as, or was known as in the past
-  "description" : "<string>", // Additional details about the location that could be displayed as further information to identify the location beyond its name
-  "mode" : "<code>", // instance | kind
-  "type" : { CodeableConcept }, // Type of function performed
-  "telecom" : [{ ContactPoint }], // Contact details of the location
-  "address" : { Address }, // Physical location
-  "physicalType" : { CodeableConcept }, // Physical form of the location
-  "position" : { // The absolute geographic location
-    "longitude" : <decimal>, // R!  Longitude with WGS84 datum
-    "latitude" : <decimal>, // R!  Latitude with WGS84 datum
-    "altitude" : <decimal> // Altitude with WGS84 datum
-  },
-  "managingOrganization" : { Reference(Organization) }, // Organization responsible for provisioning and upkeep
-  "partOf" : { Reference(Location) }, // Another Location this one is physically part of
-  "endpoint" : [{ Reference(Endpoint) }] // Technical endpoints providing access to services operated for the location
-}
- */
+        ToolkitResourceProvider tk = new ToolkitResourceProvider(getResourceType(), requestDetails)
 
-class LocationResourceProvider implements IResourceProvider{
-    
+        // Find the resource in the resource database
+        File f = tk.readOperation(theId)
 
-    @Create()
-    public MethodOutcome createLocation(@ResourceParam Location theLocation,
-                                       RequestDetails requestDetails) {
-
-        validateResource(theLocation);
-
-        return new ToolkitResourceProvider(Location.class, requestDetails).createOperation(theLocation)
+        try {
+            // The local storage is in JSON - return it as a Location resource model object
+            return tk.jsonParser.parseResource(getResourceType(), new FileReader(f));
+        } catch (FileNotFoundException e) {
+            throw new InternalErrorException("File " + f + " not found");
+        }
     }
-
-    def validateResource(Location theLocation) {}
-}
 ----
+
+The Read operation is a search based on resource type and ID.
+
+== Add FHIR Search method
+
+The Search method is the implementation of all queries against a resource.  In the call parameters to the method below are listed the Required and Optional parameters of the search.  These should follow the requirements of the FHIR standard and the profile of interest.
+
+[source,java]
+----
+    @Search()
+    public List<Location> getLocation(
+            @RequiredParam(name = Location.SP_ADDRESS_CITY) StringParam theAddressCity,
+/*            @OptionalParam(name = Patient.SP_GIVEN) StringParam theGivenName,   */
+            RequestDetails requestDetails) {
+        ToolkitResourceProvider tk = new ToolkitResourceProvider(getResourceType(), requestDetails)
+
+        // query builder
+        BooleanQuery.Builder builder = new BooleanQuery.Builder()
+
+        Term term
+        TermQuery termQuery
+
+        // Add a required term to the query builder
+        term = new Term(Location.SP_ADDRESS_CITY, theAddressCity)
+        termQuery = new TermQuery(term)
+        builder.add ( termQuery, BooleanClause.Occur.MUST )   // here MUST indicates it is a required parameter
+
+/*        if (theGivenName) {
+            term = new Term(Patient.SP_GIVEN, theGivenName.value)
+            termQuery = new TermQuery(term)
+            builder.add(termQuery, BooleanClause.Occur.SHOULD)  //  this is the coding for an optional parameter
+        }  */
+
+        // BaseQuery.execute runs the Lucene query
+        // tk.searchResults takes that output and generates a FHIR bundle to return
+        return tk.searchResults(new BaseQuery(tk.simContext).execute(builder))
+
+    }
+----
+
+In the above code is shown a second, optional parameter (commented out) just to provide an example of how to code an optional parameter.  The search is built up by adding each parameter to the query builder.  Note that each parameter is labeled with either Required or Optional status which matches the semantics of FHIR searches.
 
 === ./fhir/src/main/java/gov/nist/toolkit/fhir/servlet/RestfulServlet.java
 ==== Add resource to this file by including the following lines.
