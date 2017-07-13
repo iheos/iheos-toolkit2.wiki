@@ -165,15 +165,6 @@ The Search method is the implementation of all queries against a resource.  In t
 
 In the above code is shown a second, optional parameter (commented out) just to provide an example of how to code an optional parameter.  The search is built up by adding each parameter to the query builder.  Note that each parameter is labeled with either Required or Optional status which matches the semantics of FHIR searches.
 
-=== ./fhir/src/main/java/gov/nist/toolkit/fhir/servlet/RestfulServlet.java
-==== Add resource to this file by including the following lines.
-[source,java]
-----
-import gov.nist.toolkit.fhir.server.resourceProvider.LocationResourceProvider;
-
-resourceProviders.add(new LocationResourceProvider());
-----
-
 == Test Definitions
 ==== ./it-tests/src/test/groovy/gov/nist/toolkit/itTests/fhir/TestClientLocationSpec.groovy
 [source,groovy]
