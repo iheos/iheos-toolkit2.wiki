@@ -1,24 +1,64 @@
-== Add FHIR Location resource support to iheos-toolkit2
-as defined in 3.Y1.4.1.2.3 http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_Suppl_mCSD_Rev1.0_PC_2017_05-17.pdf[Location Option Message Semantics]
+= Creating a new Resource Definition in Toolkit FHIR support =
+:toc:
 
+Examples shown on this page are focused on adding support for the FHIR http://hl7.org/fhir/location.html[Location] Resource. This example is generated as support is starting to be developed for 
+http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_Suppl_mCSD_Rev1.0_PC_2017_05-17.pdf[mCSD Location Option Message Semantics] profile (section 3.Y1.4.1.2.3).
 
-Make changes to iheos-toolkit2 at https://github.com/usnistgov/iheos-toolkit2.git
+The individual changes are made to iheos-toolkit2 at https://github.com/usnistgov/iheos-toolkit2.git in commit id - fe4d76297d5fca1ca06690f700cefd9429735a76???????.
 
-commit id - fe4d76297d5fca1ca06690f700cefd9429735a76
+All code described below is added to the fhir module in Toolkit.
 
-== Source
-=== ./fhir/src/main/groovy/gov/nist/toolkit/fhir/resourceIndexer/LocationIndexer.groovy
-[source,groovy]
+== Add FHIR Create method
+
+This has the following parts:
+
+* Creating a ResourceProvider class for the Location resource
+* Adding a Create method
+* Adding hooks to index the new resource instance in the resource db index
+* Adding the ResourceProvider class to the configuration
+
+=== Create the ResourceProvider class
+
+This is the handler for all processing on the Location resource.  The class name is LocationResourceProvider and in the package gov.nist.toolkit.fhir.server.resourceProvider.
+
+This class is defined by
+
+[source,java]
 ----
-package gov.nist.toolkit.fhir.resourceIndexer
+    class LocationResourceProvider implements IResourceProvider {
+    }
+----
 
-import gov.nist.toolkit.fhir.support.ResourceIndex
-import gov.nist.toolkit.fhir.support.ResourceIndexItem
-import org.hl7.fhir.dstu3.model.DomainResource
-import org.hl7.fhir.dstu3.model.Location
-/**
- *
- */
+This class must announce what Resource it manages:
+
+[source,java]
+----
+    @Override
+    Class<? extends IBaseResource> getResourceType() {
+        return Location.class
+    }
+----
+
+The Create FHIR method is defined as
+
+[source,java]
+----
+    @Create()
+    public MethodOutcome createLocation(@ResourceParam Location theLocation,
+                                       RequestDetails requestDetails) {
+
+        validateResource(theLocation);
+
+        return new ToolkitResourceProvider(getResourceType(), requestDetails).createOperation(theLocation)
+    }
+----
+
+ToolkitResourceProvider is a utility class containing support code for building resource provider classes.  The RequestDetails class, defined by HAPI, is an extension of the HTTPRequest class from the Servlet specification.  The extensions include REST specific things and FHIR specific things.
+
+From within ToolkitResourceProvider.createOperation is a code to both add the new resource instance to the resource database and add its details to index that supports searches.  The next step is to code the indexer: gov.nist.toolkit.fhir.resourceIndexer.LocationIndexer. Note that there is support code that knows to look in this package to find resource indexers so if you put your indexer in a different place in the package tree then the index engine must be modified to look there.  The class name must be a composite of the resource name and the string Indexer as shown in this example.
+
+[source,java]
+----
 class LocationIndexer implements IResourceIndexer {
     /**
      * Index the Location index attributes
@@ -28,12 +68,18 @@ class LocationIndexer implements IResourceIndexer {
      */
     @Override
     ResourceIndex build(DomainResource theResource, String id) {
-        ResourceIndex resourceIndex = new Base().build(theResource, id)
+        ResourceIndex resourceIndex = new Base().build(theResource, id)  // adds the type and id to the index
 
-        // Add specialization here
+        // Add specialization here - the other fields you want to be able to search on
+        // If they are not added here then they will not be found in the Search operation
 
         Location location = (Location) theResource
 
+        // Add city name
+        // Note that we use the name Location.SP_ADDRESS_CITY for the attribute.  This definition comes out
+        // of HAPI and actually is the string that will be used in the URL when a Search operation is coded
+        // so this string is specified in the FHIR standard.  We use it here for the internal
+        // index as well.
         resourceIndex.add(new ResourceIndexItem(Location.SP_ADDRESS_CITY, location.getAddress().city))
 
         return resourceIndex
@@ -82,10 +128,7 @@ import org.hl7.fhir.instance.model.api.IBaseResource
  */
 
 class LocationResourceProvider implements IResourceProvider{
-    @Override
-    Class<? extends IBaseResource> getResourceType() {
-        return Location.class
-    }
+    
 
     @Create()
     public MethodOutcome createLocation(@ResourceParam Location theLocation,
