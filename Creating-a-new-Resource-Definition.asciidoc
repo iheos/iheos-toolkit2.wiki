@@ -39,7 +39,7 @@ This class must announce what Resource it manages:
     }
 ----
 
-The Create FHIR method is defined as
+== Adding a Create method
 
 [source,java]
 ----
@@ -55,7 +55,9 @@ The Create FHIR method is defined as
 
 ToolkitResourceProvider is a utility class containing support code for building resource provider classes.  The RequestDetails class, defined by HAPI, is an extension of the HTTPRequest class from the Servlet specification.  The extensions include REST specific things and FHIR specific things.
 
-From within ToolkitResourceProvider.createOperation is a code to both add the new resource instance to the resource database and add its details to index that supports searches.  The next step is to code the indexer: gov.nist.toolkit.fhir.resourceIndexer.LocationIndexer. Note that there is support code that knows to look in this package to find resource indexers so if you put your indexer in a different place in the package tree then the index engine must be modified to look there.  The class name must be a composite of the resource name and the string Indexer as shown in this example.
+== Index the Resource
+
+From within the utility ToolkitResourceProvider.createOperation is code to both add the new resource instance to the resource database and add its details to index that supports searches.  The next step is to code the indexer: gov.nist.toolkit.fhir.resourceIndexer.LocationIndexer. Note that there is support code that knows to look in this package to find resource indexers so if you put your indexer in a different place in the package tree then the index engine must be modified to look there.  The class name must be a composite of the resource name and the string Indexer as shown in this example.
 
 [source,java]
 ----
@@ -85,6 +87,17 @@ class LocationIndexer implements IResourceIndexer {
         return resourceIndex
     }
 }
+----
+
+== Adding the ResourceProvider class to the configuration
+
+The ResourceProvider class must be added to the HAPI configuration so it can find it. This is done by adding a line to the class gov.nist.toolkit.fhir.servlet.RestfulServlet.
+
+[source,java]
+----
+import gov.nist.toolkit.fhir.server.resourceProvider.LocationResourceProvider;
+
+resourceProviders.add(new LocationResourceProvider());
 ----
 
 
