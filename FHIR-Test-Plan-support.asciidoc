@@ -1,7 +1,7 @@
 = FHIR Test Plan Support
 :toc:
 
-The test client FHIR support includes transaction for CREATE, READ, and SEARCH. Here we show the support code and examples.
+The test client FHIR support includes transactions for CREATE, READ, and SEARCH operations. Here we show example TestPlans and log files.
 
 == Introduction
 
@@ -13,11 +13,11 @@ FHIR defines the following concepts which we will use (some of these are slight 
 
 Base Address - The URL root of a FHIR server described as http(s)://server{/path}
 
-Base with type - Resource Manager - All the interactions for a type of resource go here.  This adds the resource name to the base address as in _https://server/path/Patient_ where _https://server/path_ is the base address and _Patient_ is the resource type. In toolkit (with the inclusion of HAPI) it is the ResourceProvider class that implements the Resource Manager.
+Base with type - a reference to a Resource Manager - All the interactions for a type of resource go here.  This adds the resource name to the base address as in _https://server/path/Patient_ where _https://server/path_ is the base address and _Patient_ is the resource type. In toolkit (with the inclusion of HAPI) it is a ResourceProvider class that implements the Resource Manager.
 
-Type_ID - this is not specifically called out as a type in the spec, but the idea of identifying a resource instance by the combination of resource type and the ID within that type is prevalent in FHIR.  Many FHIR examples reference _Patient/1_ which is the Patient resource with assigned ID of 1. This is the server independent name of a resource instance.  (Obviously if you preface it with the Base Address it is then server specific). Within Toolkit source code this type is represented by the class FhirId.
+Type_ID - this is not specifically called out as a type in the spec, but the idea of identifying a resource instance by the combination of resource type and the ID within that type is prevalent in FHIR.  Many FHIR examples reference _Patient/1_ which is the Patient resource with assigned ID of 1. This is the server independent name of a resource instance.  (If you preface it with the Base Address it is then server specific). Within Toolkit source code this type is represented by the class FhirId.
 
-Ref - FHIR talks frequently about a reference to a resource instance.  This is the URL of an instance of a type of resource. Using the above definitions this is Base_Address + Type_ID.  A typical example is _http://example.com/fhir/Patient/1_. This is the URL you can use in an HTTP GET to read the resource instance.
+Ref - FHIR talks frequently about a reference to a resource instance.  This is the URL of an instance of a resource. Using the above definitions this is Base_Address + Type_ID.  A typical example is _http://example.com/fhir/Patient/1_. This is the URL you can use in an HTTP GET to read the resource instance.
 
 In the Report/UseReport documentation below, these terms are used.  Specifically, the names (with examples) are:
 
@@ -49,7 +49,7 @@ A FHIR CREATE testplan looks like
 * Test element - the value MUST be test-name/section-name
 * FHirCreateTransaction - this runs the FHIR CREATE transaction
 * ResourceFile - a JSON coded resource in the section directory (same directory as the testplan.xml file shown).  The CREATE operation can only encode a single resource so there is only one file and it only contains a single resource.  At the moment we only support JSON coding.
-* UrlExtension - the FHIR server URL is composed of two parts - the Base Url (for the entire server) followed by a slash ('/') and then then name of the resource type (Patient).  UrlExtension is appended to the Base Url when creating the URL to use in the request.
+* UrlExtension - a slash ('/') followed by the resource type (Patient).  UrlExtension is appended to the Base Url when creating the URL to use in the request. The URL used in the CREATE will be Base + UrlExtension.
 
 === Log File
 
@@ -91,7 +91,7 @@ log.xml looks like
 
 * Endpoint - FHIR server Base address
 * Report Base_Type - the URL the request was sent to (since this is a CREATE operation)
-* Report Type_ID - the type and ID returned from the FHIR server (in the Location HTTP Header) - this is the ID that was assigned to the resource by the server. 
+* Report Type_ID - the type and ID returned from the FHIR server (as part of the Location HTTP Header) - this is the ID that was assigned to the resource by the server. 
 * Report Ref - URL reference to the resource on the FHIR server.  This is the value returned by the CREATE operation in the Location Header with the version information, if present, removed. This value can be used in an HTTP GET to retrieve the contents of the resource.
 
 == READ
@@ -175,7 +175,7 @@ A FHIR SEARCH testplan looks like
     <TestStep id="query">
         <ExpectedStatus>Success</ExpectedStatus>
         <FhirQueryTransaction>
-            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Ref" useAs="Ref"/>
+            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Base_Type" useAs="Base_Type"/>
             <QueryParams>?family=Chalmers</QueryParams>
         </FhirQueryTransaction>
     </TestStep>
@@ -184,4 +184,48 @@ A FHIR SEARCH testplan looks like
 
 * Test element - the value MUST be test-name/section-name
 * FhirQueryTransaction - this runs the FHIR SEARCH transaction
-* UseReport useAs="Ref" - this is a required UseReport that provides the URL to 
+* UseReport useAs="Base_Type" - this is a required UseReport that provides the URL to a specific Resource type on a specific FHIR server  
+* UseReport QueryParams - the query params appended to Base_Type.  According to the HTTP spec this must start with a question mark and it is always name=value pairs with an ampersand (&) separator.
+
+=== Log
+
+[source,xml]
+----
+
+<TestResults status="Pass">
+   <Time>20170711134521.402</Time>
+   <Site>bill__myfhirsys</Site>
+   <Xdstest2_version/>
+   <Xdstest2_args/>
+   <testkit_version/>
+   <Test>FhirTestClientCreate/query</Test>
+   <TestStep id="query" status="Pass">
+      <ExpectedStatus>Success</ExpectedStatus>
+      <FhirQueryTransaction step="query">
+         <Endpoint>http://localhost:8889/xdstools2/fsim/bill__myfhirsys</Endpoint>
+         <UseReports>
+            <UseReport test="FhirTestClientCreate"
+                  section="create" step="create" reportName="Url"
+                  useAs="Url" value="http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient"/>
+         </UseReports>
+         <AssignedPatientId/>
+         <AssignedUids/>
+         <AssignedSourceId/>
+         <Result>Content removed </Result>
+         <Reports>
+            <Report name="Url">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient?family=Chalmers</Report>
+         </Reports>
+      </FhirQueryTransaction>
+      <Assertions>
+         <CompiledAssertion>[]</CompiledAssertion>
+         <RawAssertionData>
+            <Data/>
+         </RawAssertionData>
+         <AssertionCount>0</AssertionCount>
+      </Assertions>
+   </TestStep>
+</TestResults>
+----
+
+* Report Url - the URL used in the query
+* Result - JSON representation of the content returned - for the QUERY operation this will always be a (possibly empty) bundle
