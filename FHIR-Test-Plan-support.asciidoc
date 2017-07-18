@@ -180,16 +180,16 @@ A FHIR SEARCH testplan looks like
     <Test>FhirTestClientCreate/query</Test>
     <TestStep id="query">
         <ExpectedStatus>Success</ExpectedStatus>
-        <FhirQueryTransaction>
+        <FhirSearchTransaction>
             <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Base_Type" useAs="Base_Type"/>
             <QueryParams>?family=Chalmers</QueryParams>
-        </FhirQueryTransaction>
+        </FhirSearchTransaction>
     </TestStep>
 </TestPlan>
 ----
 
 * Test element - the value MUST be test-name/section-name
-* FhirQueryTransaction - this runs the FHIR SEARCH transaction
+* FhirSearchTransaction - this runs the FHIR SEARCH transaction
 * UseReport - references a Report in an earlier test step by its test, section, name, and reportName.  The reportName will almost always be _Base_Type_ since the CREATE transaction generates the Report with this name.
 * _QueryParams_ - the _QueryParams_ value is appended to Base_Type to form the URL for the HTTP GET.  According to the HTTP spec this must start with a question mark and it is always name=value pairs with an ampersand (&) separator.
 
@@ -207,7 +207,7 @@ A FHIR SEARCH testplan looks like
    <Test>FhirTestClientCreate/query</Test>
    <TestStep id="query" status="Pass">
       <ExpectedStatus>Success</ExpectedStatus>
-      <FhirQueryTransaction step="query">
+      <FhirSearchTransaction step="query">
          <Endpoint>http://localhost:8889/xdstools2/fsim/bill__myfhirsys</Endpoint>
          <UseReports>
             <UseReport test="FhirTestClientCreate"
@@ -221,7 +221,7 @@ A FHIR SEARCH testplan looks like
          <Reports>
             <Report name="Url">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient?family=Chalmers</Report>
          </Reports>
-      </FhirQueryTransaction>
+      </FhirSearchTransaction>
       <Assertions>
          <CompiledAssertion>[]</CompiledAssertion>
          <RawAssertionData>
