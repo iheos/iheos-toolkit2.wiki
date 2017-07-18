@@ -13,22 +13,20 @@ FHIR defines the following concepts which we will use (some of these are slight 
 
 Base Address - The URL root of a FHIR server described as http(s)://server{/path}.  In Toolkit FHIR simulators the base address has the format http://example.com:port/xdstools/fsim/bill__mysim where fsim is a fixed string and bill__mysim is the simulator id.
 
-Base with type - a reference to a Resource Manager - All the interactions for a type of resource go here.  This adds the resource name to the base address as in _https://server/path/Patient_ where _https://server/path_ is the base address and _Patient_ is the resource type. In toolkit (with the inclusion of HAPI) it is a ResourceProvider class that implements the Resource Manager.
-
 Type_ID - this is not specifically called out as a type in the spec, but the idea of identifying a resource instance by the combination of resource type and the ID within that type is prevalent in FHIR.  Many FHIR examples reference _Patient/1_ which is the Patient resource with assigned ID of 1. This is the server independent name of a resource instance.  (If you preface it with the Base Address it is then server specific). Within Toolkit source code this type is represented by the class FhirId.
 
 Ref - FHIR talks frequently about a reference to a resource instance.  This is the URL of an instance of a resource. Using the above definitions this is Base_Address + Type_ID.  A typical example is _http://example.com/fhir/Patient/1_. This is the URL you can use in an HTTP GET to read the resource instance.
 
 In the Report/UseReport documentation below, these terms are used.  Specifically, the names (with examples) are:
 
-* *Base* - address of a server - _http://example.com/fhir_ 
-* *Base_Type* - combination of Base + resource type -  _http://example.com/fhir/Patient_ 
+* *Base* - address of a server - _http://example.com/fhir_  
 * *Type_ID* - combination of resource type and resource id - _Patient/1_
 * *Ref* - reference to a resource instance - Base + Type_ID - _http://example.com/fhir/Patient/1_ 
+* *Url* - the full URL used in the transaction
 
 == CREATE
 
-The CREATE operation sends an instance of a single resource to a FHIR server resource manager (base address + resource type URL - Base_Type in the above type collection). Returned in the HTTP Location header is the URL of the resource instance created (Ref in the above type collection)
+The CREATE operation sends an instance of a single resource to a FHIR server resource manager which resides at Base + Type. Returned in the HTTP Location header is the URL of the resource instance created (Ref in the above type collection)
 
 === TestPlan
 
@@ -51,7 +49,7 @@ A FHIR CREATE testplan looks like
 * Test element - the value MUST be test-name/section-name
 * FhirCreateTransaction - this runs the FHIR CREATE transaction
 * ResourceFile - a JSON coded resource in the section directory (same directory as the testplan.xml file shown).  The CREATE operation can only encode a single resource so there is only one file and it only contains a single resource.  At the moment we only support JSON coding.
-* UrlExtension - a slash ('/') followed by the resource type (Patient).  UrlExtension is appended to the Base Url when creating the URL to use in the request. The URL used in the CREATE will be Base + UrlExtension.
+* UrlExtension - a slash ('/') followed by the resource type (Patient). The URL used in the CREATE will be Base + UrlExtension. The Base address will be extracted from the system configuration selected when this test is run.
 
 === Log File
 
@@ -75,9 +73,10 @@ log.xml looks like
          <AssignedUids/>
          <AssignedSourceId/>
          <Reports>
-            <Report name="Base_Type">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient</Report>
-            <Report name="Type_ID">Patient/50c105f4-de23-4f01-9102-eb35cad4466f</Report>
-            <Report name="Ref">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient/50c105f4-de23-4f01-9102-eb35cad4466f</Report>
+            <Report name="Base">http://localhost:8889/xdstools2/fsim/bill__myfhirsys</Report>
+            <Report name="Url">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient</Report>
+            <Report name="Type_ID">Patient/77653f43-35e7-4916-8aee-bb88a101c74c</Report>
+            <Report name="Ref">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient/77653f43-35e7-4916-8aee-bb88a101c74c</Report>
          </Reports>
       </FhirCreateTransaction>
       <Assertions>
@@ -91,10 +90,10 @@ log.xml looks like
 </TestResults>
 ----
 
-* _Endpoint_ - FHIR server Base address
-* Report _Base_Type_ - the URL the request was sent to (since this is a CREATE operation)
+* Report _Base_ - server base address - also the URL the request was sent to (since this is a CREATE operation)
 * Report _Type_ID_ - the type and ID returned from the FHIR server (as part of the Location HTTP Header) - this is the ID that was assigned to the resource by the server. 
 * Report _Ref_ - URL reference to the resource on the FHIR server.  This is the value returned by the CREATE operation in the Location Header with the version information, if present, removed. This value can be used in an HTTP GET to retrieve the contents of the resource.
+* Report _Url_ - the URL that this transaction was sent to (same as _Base_ since this was a CREATE operation)
 
 == READ
 
@@ -119,7 +118,7 @@ A FHIR READ testplan looks like
 
 * Test element - the value MUST be test-name/section-name
 * FhirReadTransaction - this runs the FHIR READ transaction
-* UseReport - the test, section, step, reportName address the Report that is being referenced. ReportName will almost always have the value _Ref_ since CREATE transactions automatically generate a Report of that name. The value of _useAs_ will almost always be _Ref_ since the FhirReadTransaction implementation is coded to expect it.
+* UseReport - the test, section, step, reportName address the Report that is being referenced. ReportName will almost always have the value _Ref_ since CREATE transactions automatically generate a Report of that name as a reference to the resource just created. The value of _useAs_ will almost always be _Ref_ since the FhirReadTransaction implementation is coded to expect it.
 
 === Log File
 
@@ -148,7 +147,7 @@ log.xml looks like
          <AssignedSourceId/>
          <Result>FULL JSON CONTENT PLACED HERE - REMOVED FOR EXAMPLE</Result>
          <Reports>
-            <Report name="Ref">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient/50c105f4-de23-4f01-9102-eb35cad4466f</Report>
+            <Report name="Url">http://localhost:8889/xdstools2/fsim/bill__myfhirsys/Patient/50c105f4-de23-4f01-9102-eb35cad4466f</Report>
          </Reports>
       </FhirReadTransaction>
       <Assertions>
@@ -168,7 +167,7 @@ log.xml looks like
 
 == SEARCH
 
-This is the generic FHIR query operation. The URL used is ${Base_Type}?name1=value1&name2=value2...  A search returns a Bundle with zero or more resources inside it.
+This is the generic FHIR query operation. The URL used is ${Base}/${ResourceType[}?name1=value1&name2=value2...  A search returns a Bundle with zero or more resources inside it.
 
 === TestPlan
 
@@ -181,8 +180,8 @@ A FHIR SEARCH testplan looks like
     <TestStep id="query">
         <ExpectedStatus>Success</ExpectedStatus>
         <FhirSearchTransaction>
-            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Base_Type" useAs="Base_Type"/>
-            <QueryParams>?family=Chalmers</QueryParams>
+            <UseReport test="FhirTestClientCreate" section="create" step="create" reportName="Base" useAs="Base"/>
+            <QueryParams>/Patient?family=Chalmers</QueryParams>
         </FhirSearchTransaction>
     </TestStep>
 </TestPlan>
@@ -190,8 +189,8 @@ A FHIR SEARCH testplan looks like
 
 * Test element - the value MUST be test-name/section-name
 * FhirSearchTransaction - this runs the FHIR SEARCH transaction
-* UseReport - references a Report in an earlier test step by its test, section, name, and reportName.  The reportName will almost always be _Base_Type_ since the CREATE transaction generates the Report with this name.
-* _QueryParams_ - the _QueryParams_ value is appended to Base_Type to form the URL for the HTTP GET.  According to the HTTP spec this must start with a question mark and it is always name=value pairs with an ampersand (&) separator.
+* UseReport - references a Report in an earlier test step by its test, section, name, and reportName.  The reportName will almost always be _Base_ since the CREATE transaction generates the Report with this name.
+* _QueryParams_ - the _QueryParams_ value is appended to Base and the Resource Type to form the URL for the HTTP GET.  According to the HTTP spec this must start with a question mark and it is always name=value pairs with an ampersand (&) separator.
 
 === Log
 
