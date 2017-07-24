@@ -1,0 +1,11 @@
+FAQ
+===
+:toc:
+
+Can I update the codes.xml file in the default environment?
+-----------------------------------------------------------
+
+No. The contents of the default environment are shipped with Toolkit and copied to the External Cache when needed.  Toolkit will update the External Cache copy at times so any updates you make to this environment may be lost.  
+
+If you need a custom environment, create a new one yourself.
+
