@@ -30,6 +30,9 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    * I have had some issues with the tools just after this step. I recommend you close the ConfTests tab at this point and then select the Conformance Tests control again.
 1. Run the first Document Registry conformance test. That test should complete successfully and the test line turn green.
 1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
+1. Cleanup after the tests are completed:
+   * Delete the registry simulator you created (alpha__sim-rr). You should use the Simulator Manager in the toolkit.
+   * Delete the test logs for the registry tests. You will have to do this from the command line on the VM. Look in the TestLogCache folder in the XDSTools external cache. There will be a folder with the name of the test session you created (alpha). Remove that folder and everything under it.
 
 ## Document Repository
 1. Create a Test Session (beta).
