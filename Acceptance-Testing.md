@@ -39,14 +39,15 @@ There should be no reason for the XDSTools software to receive an external HL7 V
 1. In that Test Session, create a Document Repository simulator. Use the value "sim-rep" for Simulator ID. The simulator name will be "beta__sim-rep".
 1. Select the Conformance Tests control and then Document Repository from the pane that is displayed.
    * The system will open a window to ask you to enter Test Context. Select the repository simulator you created as the system under test. Make sure the proper test session is selected.
-1. Inside the Document Repository pane, activate the button to initialize the test environment.
-1. Close the ConfTests tab and open the Simulator control tab.
+1. Inside the Document Repository pane, activate the button to initialize the test environment. Make sure you have the Reset option checked. This will direct the tools to send ADT messages to the supporting registry simulator. These ADT messages are needed for the test procedure.
 1. Configure the Document Repository simulator you created to use the Document Registry simulator created when you initialized the test environment.
    * In the simulator tab, edit the Document Registry simulator and copy the HTTP URL for the **Register endpoint**.
-   * Uncheck the box for the Document Registry simulator that says Validate Against Patient Identity Feed. Save this configuration.
    * Edit the Document Repository simulator; paste the value you just copied into the **Register endpoint** for this repository simulator.
 1. Run the first Document Repository conformance test. That test should complete successfully and the test line turn green.
 1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession and the status should be green for each one.
+1. Cleanup after the tests are completed:
+   * Delete the repository simulator you created (beta__sim-rep). You should use the Simulator Manager in the toolkit.
+   * Delete the test logs for the registry tests. You will have to do this from the command line on the VM. Look in the TestLogCache folder in the XDSTools external cache. There will be a folder with the name of the test session you created (beta). Remove that folder and everything under it. Note that the XDSTools software may create an empty session folder (beta) because it has that context. To really remove that folder, you will need to stop tomcat, remove the folder, and restart tomcat.
 
 ## Initiating Gateway
 1. Create a Test Session (gamma).
