@@ -9,3 +9,13 @@ No. The contents of the default environment are shipped with Toolkit and copied 
 
 If you need a custom environment, create a new one yourself.
 
+How do I create a Repository/Registry simulator?
+------------------------------------------------
+
+1. Open Simulators tool
+2. Select the Repository/Registry type off the list 
+3. Enter a name
+4. Click Create
+
+The simulator will be shown in the list below.  There are buttons to view the logs, view the configuration etc. to the right.
+
