@@ -1,0 +1,194 @@
+= Source Actor Test Support =
+:toc:
+
+== Introduction  ==
+
+Marker support has been built and tested, now to figure out how to use it.
+
+It has to be integrated into conformance tool.  The architectural principles to date are:
+
+Testing is specified as a collection of challenges.  When the challenges are met the testing is done. An example challenge is "submit a PnR with a single document.  To test this we need:
+
+A start to the testing session
+
+A detector for each challenge
+
+Ability to maintain state - set of challenges and their status
+
+Ability to scan interactions and evaluate what challenges have been met.
+
+Summary of status - are we done yet?
+
+
+
+== Technology needed ==
+
+Sim logs - the test environment is a set of sim logs and the evaluation is had by scanning the logs
+
+The test session start is labeled with markers
+
+This implies that we need to maintain state beyond the supporting simulators.  At a minimum we need to keep the marker id and associate it with a test session (used generically here). Actually we need the marker id and the collection of simulators that are supporting the test session.
+
+A challenge must be computable.  Given the current state, has this challenge been met? A challenge must also include documentation so that if a challenge is not currently met the user can be informed.
+
+Where is the state info kept?  I presume there is an object, or maybe a property list, describing the state of the test session. If a property list is used, the marker id would be a property and the sim id list would be another property.
+
+Orchestration would originally create the property list.
+
+Instead of listing tests, there are no test plans involved here, the list would be used to display challenges.  A challenge could still have a run button but it would run the challenge evaluation.  The run all button would evaluate all the primary challenges.
+
+A challenge could be a class based on an abstract base class. The base class provides the linkage to toolkit elements and the main class would be required to implement an "evaluate" method.  
+
+A challenge can be reusable.  A simple challenge like "submit a PnR with a single document" could define a test or could a component of a larger challenge like "First submit a PnR with a single document and then issue a replacement". There are lots of things worth reporting here: 
+
+* proper PnR submitted
+* it was successful
+* it include a single document
+* replacement was submitted
+* it was successful
+* it replacement the single document
+
+There is no need to validate the operation of the simulators, just the SUT. All of these challenges are decided based on simulator logs and markers.
+
+If a challenge is a class based on a particular abstract base class then the documentation could be had via a method.  If coded in Groovy this could be very convenient.  Same formatting rules as we have for readme files.
+
+It might be useful to define an AST for challenges, kind of like Spock does for unit and integration tests.
+
+It must be possible to generate static web pages from the challenge documentation.
+
+== Pilot 1 ==
+
+To test this approach, the initial pilot should be of a Document Source test that requires the Document Source SUT to submit a single DocumentEntry.
+
+=== Orchestration ===
+
+Create a Repository/Registry simulator with Patient ID validation turned off.
+
+The test session state is established as a property file.  Where is this stored?
+
+The challenge list is populated by orchestration. The challenge list is a portion of the test session state file.
+
+=== Challenges ===
+
+Submit PnR to Repository.
+
+It is successful.
+
+It contains a single Document Entry.
+
+Challenges with descriptions starting with "It" are sub-challenges in that they are dependent of the main challenge to establish context. This is similar to the Given/When clauses in Spock. We will need to have sub-challenges that depend on multiple main challenges but that is for later.
+
+ 
+
+
+== Pilot 2 ==
+
+This pilot adds nothing to the Orchestration.
+
+It adds the following challenges
+
+=== Challenges === 
+
+Submit PnR to Repository
+
+It is successful
+
+It contains a Document Replacement
+
+Which references a Document Entry in this test session but not in this transaction
+
+Depends on Pilot 1
+
+
+"In this test session" refers to content submitted since the marker.
+
+"Document Replacement" refers to a Document Entry and a RPLC Assoc that properly references the replacement and the original Document Entries.
+
+== Discussion ==
+
+These two will provide the combined list of challenges:
+
+Submit PnR to Repository.
+
+It is successful.
+
+It contains a single Document Entry.
+
+Submit PnR to Repository
+
+It is successful
+
+It contains a Document Replacement
+
+Which references a Document Entry in this test session but not in this transaction
+
+Depends on Pilot 1
+
+This list of challenges is what would be displayed in the conformance tool. Given our current layout of sections within tests, that format would be applied here as:
+
+The primary challenge is listed were the test name is shown
+
+The secondary challenges are listed where sections are shown
+
+The dependency is listed as with the secondary challenges 
+
+It is interesting to see what is not specified:
+
+Query transactions are irrelevant.
+
+There could be a hundred other submissions.
+
+Unsuccessful submissions are simply ignored.  Work until successful. No resetting necessary.
+
+
+== Implementing a Challenge ==
+
+For a particular test, the challenges are listed in the state object.  Already here we have a terminology problem.  There are no tests, only challenges (there is no spoon).  So it would be more correct to say for the testing of source actor X there is a state object that is constructed during orchestration that lists all the challenges.
+
+In an earlier section is discussed a proposed potential class structure for a challenge. 
+
+Something that needs to be defined is the granularity of a challenge.  In the discussion on the pilots, we referred to primary and secondary challenges. In that context the primaries were used to identify a piece of content in the sim logs and the secondaries were used to impose a condition on that content.
+
+This implies that primaries and secondaries should be implemented separately and linked.  A primary challenge identifies all objects in the targeted logs (results of searching logs based on markers) that match some criteria and the secondaries act as filters.  Running the primary starts with a scan of the logs and the building of a working set of entries, one entry for each log entry that matches the primary challenge.  The secondary challenges work to remove items from the working set.  When all the secondaries have run, if the working set is empty then the challenge, primary and secondary, fails. 
+
+So, primary and secondary challenges are run together.
+
+Can there be linkage between primary challenges? By this I mean can a primary challenge be dependent on another primary challenge, using its working set as a starting point in its operation.  I have not yet developed an example of this situation to evaluate the issue.
+
+When do challenges have to be re-run?
+
+Frequently.  Possibly after each interaction from the SUT since each interaction has the potential to update the state of the collection of simulators. An example is XDS Document Replacement.  The replacement operation changes the status of an existing object.  If a challenge was met only because of that objects former status this operation invalidates that challenge. This means that challenge validation is dependent on the overall state of the supporting simulators and may require re-evaluation after each interaction if you want to gauge testing progress.
+
+== Maintaining State ==
+
+We have introduced the idea of having a state object which we described as a test session state object.  Needs a better name but for the moment I will use state object.
+
+A test session focuses on the testing of a single actor or collection of actors but the focus is on a single implementation.
+
+The state object maintains both static and dynamic information about a test session.  The list of challenges is an example of static information. The sim log marker is an example of the dynamic.
+
+To start the testing of a source actor we need a prototype state object.  Part of the work to develop a source test is to build the prototype state object.  In some ways this is equivalent to a test plan, actually a collection of test plans, except that there is both a prototype and a running copy that gets updated as testing proceeds.
+
+I propose that a new directory be added to the testkit directory to hold prototype state objects.  The name "sourcetests" fits.  Each file in this directory would be named
+
+Source_actor_type.properties
+
+And would be formatted as a Java properties file. The file name would be taken from the ActorType class.
+
+Starting a test, which happens in the orchestration phase, would see the copying of the state file from sourcetests to EC/testlogcache/testsession/ where its active state would be maintained. This implies that a toolkit test session could maintain the state of testing a single source actor of a particular type.  This is consistent with other practices in toolkit.
+
+== Terminology ==
+
+Primary challenge - a search of supporting simulators for an object or objects that match some basic criteria.  The result of running a primary challenge is a working set of objects (simulator log entries or elements taken from simulator log entries such as a DocumentEntry)
+
+Secondary challenge - identified with and dependent on a primary challenge.  It works to eliminate entries from a working set. The primary challenge is successful is when the primary challenge and all of its secondary challenges have been run, the working set is not empty.
+
+Test session state object - a combination of static and dynamic elements that make up the state of the testing of a single source actor.  Example static elements are the list of challenges.  Example dynamic element is the set of sim log markers. A source actor test, for example one targeted at an XDS Document Source, is defined by a prototype test session state object.  When the test is started a copy is made and maintained with necessary updates to track the testing.
+
+Marker - a simulator log element that marks in time the start of the test.  Simulators are not shared between tests so a test owns the marker. If the test uses multiple simulators the time stamp on all the markers is identical.  The marker is identified by the combination of a simulator id and the time stamp.
+
+Evaluation - The evaluation process is the execution of all challenges listed in the state object against the simulator logs also referenced in the state object. The UI will list all the challenges and after an evaluation this display will be updated to show testing progress.
+
+== Relation to Work Flow ==
+
+Earlier I started a discussion on an architectural approach to building test tools I referred to as work flow.  The approach discussed in this document is an example of work flow.
