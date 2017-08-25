@@ -3,11 +3,11 @@
 
 == Introduction  ==
 
-Marker support has been built and tested, now to figure out how to use it.
+Marker support has been built and tested, now to figure out how to use it to test source actors, vendor actor implementations that start their work by issueing a transaction. An example is the Document Source.
 
-It has to be integrated into conformance tool.  The architectural principles to date are:
+Marker technology is a key component since it allows us to analyse the history of the interactions with a source actor. To be useful it has to be integrated into conformance tool.  The architectural principles to date are:
 
-Testing is specified as a collection of challenges.  When the challenges are met the testing is done. An example challenge is "submit a PnR with a single document.  To test this we need:
+Testing is specified as a collection of technical challenges instead of tests.  When the challenges are met the testing is done. An example challenge is "submit a PnR with a single document.  To test this we need:
 
 A start to the testing session
 
@@ -19,23 +19,24 @@ Ability to scan interactions and evaluate what challenges have been met.
 
 Summary of status - are we done yet?
 
+Why call them challenges instead of tests.  Two reasons.  First, it is nice to distinguish them from tests and second, they are implemented in a very different way.  With challenges we do not give the vendor a script to follow.  We tell them to use their implementations to accomplish the following challenges.  Then we scour the logs looking to see they did what they were told to do. With tests we organize the operation.  With challenges the vendor organizes the interactions based on the capabilities of their implementation.
 
 
 == Technology needed ==
 
-Sim logs - the test environment is a set of sim logs and the evaluation is had by scanning the logs
+Sim logs - the test environment is a set of sim logs and the evaluation is had by scanning the logs.
 
-The test session start is labeled with markers
+The test session start is labeled with markers.
 
 This implies that we need to maintain state beyond the supporting simulators.  At a minimum we need to keep the marker id and associate it with a test session (used generically here). Actually we need the marker id and the collection of simulators that are supporting the test session.
 
-A challenge must be computable.  Given the current state, has this challenge been met? A challenge must also include documentation so that if a challenge is not currently met the user can be informed.
+The evaluation of a challenge must be computable.  Given the current state (simulator logs), has this challenge been met? A challenge must also include documentation so that if a challenge is not currently met the user can be informed.
 
 Where is the state info kept?  I presume there is an object, or maybe a property list, describing the state of the test session. If a property list is used, the marker id would be a property and the sim id list would be another property.
 
 Orchestration would originally create the property list.
 
-Instead of listing tests, there are no test plans involved here, the list would be used to display challenges.  A challenge could still have a run button but it would run the challenge evaluation.  The run all button would evaluate all the primary challenges.
+Instead of listing tests, there are no test plans involved here, the listing would be used to display challenges.  A challenge could still have a run button but it would run the challenge evaluation.  The run all button would evaluate all the primary challenges.
 
 A challenge could be a class based on an abstract base class. The base class provides the linkage to toolkit elements and the main class would be required to implement an "evaluate" method.  
 
@@ -76,11 +77,9 @@ It is successful.
 
 It contains a single Document Entry.
 
-Challenges with descriptions starting with "It" are sub-challenges in that they are dependent of the main challenge to establish context. This is similar to the Given/When clauses in Spock. We will need to have sub-challenges that depend on multiple main challenges but that is for later.
+Challenges with descriptions starting with "It" are sub-challenges in that they are dependent on the main challenge to establish context. This is similar to the Given/When clauses in Spock. We will need to have sub-challenges that depend on multiple main challenges but that is for later.
 
  
-
-
 == Pilot 2 ==
 
 This pilot adds nothing to the Orchestration.
@@ -95,34 +94,34 @@ It is successful
 
 It contains a Document Replacement
 
-Which references a Document Entry in this test session but not in this transaction
+Which references a Document Entry in this test session but not in this transaction.
 
-Depends on Pilot 1
+Here "test session" refers to the collection of simulator(s) state since the last marker event. We need a new term for this.
+
+Depends on Pilot 1 - This primary challenge depends on the successful completion of another challenge. (Each Pilot is kind of like a test at the moment.  I'm making up terms here because we have no vocabulary for this yet.
 
 
-"In this test session" refers to content submitted since the marker.
+"In this test session" refers to content submitted since the marker. So this is a refinement of what is mentioned above. So what we refer to as "in this test session" when testing servers becomes "since the last marker" when testing clients.  Yes, I'll work on the terminology.
 
 "Document Replacement" refers to a Document Entry and a RPLC Assoc that properly references the replacement and the original Document Entries.
 
 == Discussion ==
 
-These two will provide the combined list of challenges:
+These two Pilots, combined, contribute the following list of challenges:
 
-Submit PnR to Repository.
+    Submit PnR to Repository.
 
-It is successful.
+    It is successful.
 
-It contains a single Document Entry.
+    It contains a single Document Entry.
 
-Submit PnR to Repository
+    Submit PnR to Repository
 
-It is successful
+    It is successful
 
-It contains a Document Replacement
+    It contains a Document Replacement
 
-Which references a Document Entry in this test session but not in this transaction
-
-Depends on Pilot 1
+    Which references a Document Entry in this test session but not in this transaction
 
 This list of challenges is what would be displayed in the conformance tool. Given our current layout of sections within tests, that format would be applied here as:
 
@@ -130,7 +129,7 @@ The primary challenge is listed were the test name is shown
 
 The secondary challenges are listed where sections are shown
 
-The dependency is listed as with the secondary challenges 
+The dependency is listed with the secondary challenges 
 
 It is interesting to see what is not specified:
 
@@ -151,19 +150,19 @@ Something that needs to be defined is the granularity of a challenge.  In the di
 
 This implies that primaries and secondaries should be implemented separately and linked.  A primary challenge identifies all objects in the targeted logs (results of searching logs based on markers) that match some criteria and the secondaries act as filters.  Running the primary starts with a scan of the logs and the building of a working set of entries, one entry for each log entry that matches the primary challenge.  The secondary challenges work to remove items from the working set.  When all the secondaries have run, if the working set is empty then the challenge, primary and secondary, fails. 
 
-So, primary and secondary challenges are run together.
+So, primary and secondary challenges are run together in this way.
 
 Can there be linkage between primary challenges? By this I mean can a primary challenge be dependent on another primary challenge, using its working set as a starting point in its operation.  I have not yet developed an example of this situation to evaluate the issue.
 
 When do challenges have to be re-run?
 
-Frequently.  Possibly after each interaction from the SUT since each interaction has the potential to update the state of the collection of simulators. An example is XDS Document Replacement.  The replacement operation changes the status of an existing object.  If a challenge was met only because of that objects former status this operation invalidates that challenge. This means that challenge validation is dependent on the overall state of the supporting simulators and may require re-evaluation after each interaction if you want to gauge testing progress.
+Frequently.  Possibly after each interaction from the SUT since each interaction has the potential to update the state of the collection of simulators. An example is XDS Document Replacement.  The replacement operation changes the status of an existing object.  If a challenge was met only because of that object's former status this operation invalidates that challenge. This means that challenge validation is dependent on the overall state of the supporting simulators and may require re-evaluation after each interaction if you want to gauge testing progress.
 
 == Maintaining State ==
 
 We have introduced the idea of having a state object which we described as a test session state object.  Needs a better name but for the moment I will use state object.
 
-A test session focuses on the testing of a single actor or collection of actors but the focus is on a single implementation.
+A test session focuses on the testing of a single actor or collection of actors but the focus for the moment is on a single actor implementation.
 
 The state object maintains both static and dynamic information about a test session.  The list of challenges is an example of static information. The sim log marker is an example of the dynamic.
 
