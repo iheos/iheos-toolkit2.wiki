@@ -70,3 +70,11 @@ Writing ...
 ----
 Toolkit contains an internal Test Kit and users can install a local Test Kit inside each environment definition in the External Cache.  A master index of tests is created at startup.  This index can be updated through controls in the Toolkit Configuration tool.
 
+.Updating the External Cache
+----
+Initialize external cache check
+Environments exist - not updating.
+Datasets exist - not updating.
+Resource cache exists - not updating.
+----
+Each of these dataset areas in the External Cache need to exist for Toolkit to function. A base set of data for each is included inside Toolkit and if any of these areas don't exist in the External Cache the base set is installed.  We never overwrite an existing data set.
