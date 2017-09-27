@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Toolkit Initialization]] - 9/29/2017
+
 [[Testing source actors]] - 8/25/2017
 
 [[Multi-user toolkit requirements]] - 7/3/2017
