@@ -78,3 +78,12 @@ Datasets exist - not updating.
 Resource cache exists - not updating.
 ----
 Each of these dataset areas in the External Cache need to exist for Toolkit to function. A base set of data for each is included inside Toolkit and if any of these areas don't exist in the External Cache the base set is installed.  We never overwrite an existing data set.
+
+.Simulator Types are loaded
+----
+Loading Actor Factories
+Loading ActorType XDR Document Source
+Loading ActorType Document Registry
+Loading ActorType Document Repository
+...
+----
