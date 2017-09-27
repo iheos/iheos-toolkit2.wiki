@@ -1,6 +1,6 @@
 = Toolkit Initialization 
 
-Toolkit does a lot of work initializing itself when started in Tomcat.  Here we describe the steps that are visible in the Tomcat log file.
+Toolkit does a lot of work initializing itself when started in Tomcat.  Here we describe the steps that are visible in the Tomcat log file. Note that this has been updated for Toolkit 5.0.
 
 .Internal FHIR Server
 ----
@@ -11,7 +11,7 @@ Scanning resource class: org.hl7.fhir.dstu3.model.DecimalType
 ...
 A FHIR has been lit on this server
 ----
-Toolkit, as of version 5.0, includes portions of the HAPI FHIR server.
+Toolkit includes portions of the HAPI FHIR server.
 
 .HTTP Simulators
 ----
@@ -58,7 +58,7 @@ Allocate thread pool item for 5001
 Starting Sim Proxy on...
 Listening on port 7297
 ----
-Starting in version 5.0, we are using an internal reverse proxy integrated with the simulator infrastructure. The port number used is controlled through toolkit.properties.
+We are using an internal reverse proxy integrated with the simulator infrastructure. The port number used is controlled through toolkit.properties.
 
 .Indexing the Test Kit(s)
 ----
