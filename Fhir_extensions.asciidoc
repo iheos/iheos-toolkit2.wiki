@@ -1,6 +1,14 @@
 = Toolkit on FHIR =
 :toc:
 
+Updates
+-------
+
+Since this was first presented, several key things have changed.
+
+* FHIR simulator URLs no longer use fsim, they use sim just like SOAP based simulators.
+* ResDb has gone away.  FHIR simulators live in SimDb just like SOAP based simulators.
+
 Goals
 -----
 
