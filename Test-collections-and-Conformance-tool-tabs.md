@@ -40,6 +40,34 @@ Tab example:
 ```
 In the above example, there is an actor tab with the label “Repository”, with the profile being “XDS” and two options: Required and XUA Option. The system uses the tcCode hierarchy to locate the matching test collections. 
 
+Test:
+
+Xdstools2 module has a unit test ToolTabConfigVerifyTcCodesTest#'Verify if Tc codes in ToolTabConfig match values in ActorType' which can be run to verify if all codes are valid in the ConfTestsTabs.xml file.
+
+Sample output of the unit test is shown below.
+
+```
+Checking actor Registry... 8 xds option(s) verified using ActorType enum.
+Checking actor Repository... 2 xds option(s) verified using ActorType enum.
+Checking actor Document Recipient... 2 xds option(s) verified using ActorType enum.
+1 mhd option(s) verified using ActorType enum.
+Checking actor Initiating Gateway... 3 xds option(s) verified using ActorType enum.
+Checking actor Responding Gateway... 3 xds option(s) verified using ActorType enum.
+Checking actor Imaging Document Consumer... 1 xds-i option(s) verified using ActorType enum.
+Checking actor Imaging Document Source... 1 xds-i option(s) verified using ActorType enum.
+Checking actor Initiating Imaging Gateway... 1 xca-i option(s) verified using ActorType enum.
+Checking actor Responding Imaging Gateway... 1 xca-i option(s) verified using ActorType enum.
+
+Process finished with exit code 0
+```
+
+Known issues:
+There is a bug with `actor_profile` where profile is not XDS.
+
 New changes coming soon:
+
 Test collection naming conventions change from `actor_profile_option` to `actor(profile)_option`.
-Note: There was a 1:1 relationship between test collection actor and the ActorType. This 1:1 relationship was introduced by BuildCollections#findActorType(collectionName). This was Ok when there was one type of simulator per actor. With the introduction of multiple profiles for the same actor, the 1:1 relationship broke due to possibility of using separate simulators for another profile/option. To fix the problem, we used the tabConfig entirely to map test collections to actor tab in the conformance tool. The actor type has a new actorCode field, which is the test collection code, in case it is needed.
+Note: There was a 1:1 relationship between test collection actor and the ActorType. This 1:1 relationship was introduced by BuildCollections#findActorType(collectionName). This was Ok when there was one type of simulator per actor. With the introduction of multiple profiles for the same actor, the 1:1 relationship broke due to possibility of using separate simulators for another profile/option. To fix the problem, we used the tabConfig entirely to map test collections to actor tab in the conformance tool. The actor type has a new actorCode field, which is the test collection code, in case it is needed. If the actorCode is null, the Getter method returns the shortName, else it returns the actorCode.
+
+Fix `actor_profile` bug where profile is not XDS.
+
