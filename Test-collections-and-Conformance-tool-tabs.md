@@ -1,4 +1,4 @@
-The collections.txt in a test plan tells which actor/option to target. In the Conformance tool, tests are loaded from collections.txt which follow a specific naming convention. There are three parts to this convention. Actor, profile, and option. Actor is always required but the profile and option are optional. If they are excluded, profile will default to XDS, and option will default to Required. 
+The collections.txt in a test plan tells which actor/profile/option to target. In the Conformance tool, tests are loaded from collections.txt which follow a specific naming convention. There are three parts to this convention. Actor, profile, and option. Actor is always required but the profile and option are optional. If they are excluded, profile will default to XDS, and option will default to Required. 
 
 The simplest collection is `actor`.  It means that a default profile (XDS) and option (Required) will be applied. 
 
