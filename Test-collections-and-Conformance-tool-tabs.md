@@ -1,24 +1,38 @@
-The collections.txt in a test plan tells which actor/profile/option to target. In the Conformance tool, tests are loaded from collections.txt which follow a specific naming convention. There are three parts to this convention. Actor, profile, and option. Actor is always required but the profile and option are optional. If they are excluded, profile will default to XDS, and option will default to Required. 
+There are three parts to the Conformance tool tab configuration. 
 
-The simplest collection is `actor`.  It means that a default profile (XDS) and option (Required) will be applied. 
+* Test plan `collections.txt` file
+* ActorType Java enum class
+* Tab configuration XML file
 
-If a test plan targets a specific profile, such as the XCA-I, it can be appended with an underscore to the actor like so: (Omitting the option defaults to the Required option.)
+## The Collections.txt file
+The `collections.txt` in a test plan tells which actor/profile/option to target. In the Conformance tool, tests are loaded from collections.txt which follow a specific naming convention. There are three parts to this convention. Actor, profile, and option. Actor is always required but the profile and option are optional. If they are excluded, profile will default to XDS, and option will default to Required. 
 
-`actor_xca-i`.
+The simplest collection is `actor`.  
+
+It means that a default profile (XDS) and option (Required) will be applied. 
+
+If a test plan targets a specific profile, such as the XCA-I, it can be appended with an open-parenthesis, profile string, and close-parenthesis to the actor like so: 
+
+`actor(xca-i)`.
+
+Omitting the option defaults to the Required option.
 
 If a test plan targets a specific option, such as the XUA, it can be appended with an underscore to the actor like so:
 
 `actor_xua`.
 
-When both the profile and option need to be specified, use all three parts. For example:
+When both the profile and option need to be specified, use the following convention. For example:
 
-`actor_profile_option`.
+`actor(profile)_option`.
 
-Actor code is keyed off the ActorType#shortName and ConfTestsTabs.xml actor tab tcCode (test collection code) attribute.
-Profile is keyed of the ConfTestsTabs.xml profile tab tcCode attribute. This is free text for now.
-Option is keyed off the ConfTestsTabs.xml option tab tcCode attribute. This is free text for now.
+## ActorType
 
-Tabs:
+- Actor code is keyed off the ActorType#actorCode value. If this value is `null`, ActorType#shortName will be used instead. This value must match the `collections.txt` actor code.
+- Profile is keyed off the ActorType#profile. This value must match the `collections.txt` profile code.
+    * Only one profile can be specified for an ActorType. If the same actor is needed for multiple profiles, another ActorType may be used with the same ActorType#actorCode. (Unlike the actorCode, the ActorType#shortName should always be unique.)
+- Option is keyed off the ActorType#options list. This value must match the `collections.txt` option code.
+
+## Tab configuration
 Conformance test tool uses a three-tier menu system, with the Actor being the top-level, followed by Profile, and then Option.
 Each tab is represented by a Tab element.
 The top level tab must be an Actor. Next, the Profiles tab element is defined. There can be more than one profile tab. Finally the Option tab is nested under the Profile. There can be more than one option.
@@ -40,7 +54,7 @@ Tab example:
 ```
 In the above example, there is an actor tab with the label “Repository”, with the profile being “XDS” and two options: Required and XUA Option. The system uses the tcCode hierarchy to locate the matching test collections. 
 
-Test:
+### Unit test:
 
 Xdstools2 module has a unit test ToolTabConfigVerifyTcCodesTest#'Verify if Tc codes in ToolTabConfig match values in ActorType' which can be run to verify if all codes are valid in the ConfTestsTabs.xml file.
 
@@ -61,13 +75,11 @@ Checking actor Responding Imaging Gateway... 1 xca-i option(s) verified using Ac
 Process finished with exit code 0
 ```
 
-Known issues:
-There is a bug with `actor_profile` where profile is not XDS.
 
-New changes coming soon:
+
+### History behind some uses of the ActorType#shortName:
 
 Test collection naming conventions change from `actor_profile_option` to `actor(profile)_option`.
 Note: There was a 1:1 relationship between test collection actor and the ActorType. This 1:1 relationship was introduced by BuildCollections#findActorType(collectionName). This was Ok when there was one type of simulator per actor. With the introduction of multiple profiles for the same actor, the 1:1 relationship broke due to possibility of using separate simulators for another profile/option. To fix the problem, we used the tabConfig entirely to map test collections to actor tab in the conformance tool. The actor type has a new actorCode field, which is the test collection code, in case it is needed. If the actorCode is null, the Getter method returns the shortName, else it returns the actorCode.
 
-Fix `actor_profile` bug where profile is not XDS.
 
