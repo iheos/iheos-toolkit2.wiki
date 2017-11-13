@@ -7,7 +7,7 @@ There are three parts to the Conformance tool tab configuration.
 ## The Collections.txt file
 The `collections.txt` in a test plan tells which actor/profile/option to target. In the Conformance tool, tests are loaded from collections.txt which follow a specific naming convention. There are three parts to this convention. Actor, profile, and option. Actor is always required but the profile and option are optional. If they are excluded, profile will default to XDS, and option will default to Required. 
 
-The simplest collection is `actor`.  
+The simplest collection is `actor`.  This value must be lower-cased. 
 
 It means that a default profile (XDS) and option (Required) will be applied. 
 
@@ -27,7 +27,7 @@ When both the profile and option need to be specified, use the following convent
 
 ## ActorType
 
-- Actor code is keyed off the ActorType#actorCode value. If this value is `null`, ActorType#shortName will be used instead. This value must match the `collections.txt` actor code.
+- Actor code is keyed off the ActorType#actorCode value. If this value is `null`, ActorType#shortName will be used instead. This value must match the `collections.txt` actor code. This value must be lower-cased.
 - Profile is keyed off the ActorType#profile. This value must match the `collections.txt` profile code.
     * Only one profile can be specified for an ActorType. If the same actor is needed for multiple profiles, another ActorType may be used with the same ActorType#actorCode. (Unlike the actorCode, the ActorType#shortName should always be unique.)
 - Option is keyed off the ActorType#options list. This value must match the `collections.txt` option code.
