@@ -11,13 +11,13 @@ The simplest collection is `actor`.  This value must be lower-cased.
 
 It means that a default profile (XDS) and option (Required) will be applied. 
 
-If a test plan targets a specific profile, such as the XCA-I, it can be appended with an open-parenthesis, profile string, and close-parenthesis to the actor like so: 
+If a test plan targets a specific profile, such as the XCA-I, it should be appended with an open-parenthesis, profile string, and close-parenthesis to the actor like so: 
 
 `actor(xca-i)`.
 
 Omitting the option defaults to the Required option.
 
-If a test plan targets a specific option, such as the XUA, it can be appended with an underscore to the actor like so:
+If a test plan targets a specific option, such as the XUA, it should be appended with an underscore to the actor like so:
 
 `actor_xua`.
 
