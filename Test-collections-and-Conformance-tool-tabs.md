@@ -55,7 +55,7 @@ Tab example:
 In the above example, there is an actor tab with the label “Repository”, with the profile being “XDS” and two options: Required and XUA Option. The system uses the tcCode hierarchy to locate the matching test collections. 
 
 ### Multiple profiles per actor 
-If a separate simulator is needed to support another profile for the same actor, use the configuration as shown below.
+If a separate simulator is needed to support another profile for the same actor, use the example configuration as shown below.
 
 #### Tab configuration
 ```
@@ -81,7 +81,7 @@ To map test plans to the XDS profile use:
 To map test plans to the MHD profile use:
 `src(mhd)`
 
-#### ActorType.java psuedocode showing only the relevant fields
+#### ActorType.java pseudo code showing only the relevant fields
 `DOC_SOURCE_XDS(...,actorCode:="src",profile:="XDS",...)`
 
 `DOC_SOURCE_MHD(...,actorCode:="src",profile:="MHD",...)`
