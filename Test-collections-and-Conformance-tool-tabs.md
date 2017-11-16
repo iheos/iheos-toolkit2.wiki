@@ -54,8 +54,41 @@ Tab example:
 ```
 In the above example, there is an actor tab with the label “Repository”, with the profile being “XDS” and two options: Required and XUA Option. The system uses the tcCode hierarchy to locate the matching test collections. 
 
-### Unit test:
+### Multiple profiles per actor 
+If a separate simulator is needed to support another profile for the same actor, use the configuration as shown below.
 
+#### Tab configuration
+```
+<tab label="Document Source" type="actor" tcCode="src" displayColorCode="#D0E4F6">
+   <tabs label="Profiles">
+      <tab label="XDS" type="profile" tcCode="xds">
+         <tabs label="Options">
+            <tab label="Required"  type="option" tcCode="" externalStart="false"/>
+         </tabs>
+      </tab>
+      <tab label="MHD" type="profile" tcCode="mhd">
+         <tabs label="Options">
+            <tab label="Required"  type="option" tcCode="" externalStart="false"/>
+         </tabs>
+      </tab>
+   </tabs>
+</tab>
+```
+#### Collections.txt
+To map test plans to the XDS profile use:
+`src(xds)`
+
+To map test plans to the MHD profile use:
+`src(mhd)`
+
+#### ActorType.java psuedocode showing only the relevant fields
+`DOC_SOURCE_XDS(...,actorCode:="src",profile:="XDS",...)`
+
+`DOC_SOURCE_MHD(...,actorCode:="src",profile:="MHD",...)`
+
+Notice how the actorCode is the same for both actors.
+
+### Unit test:
 Xdstools2 module has a unit test ToolTabConfigVerifyTcCodesTest#'Verify if Tc codes in ToolTabConfig match values in ActorType' which can be run to verify if all codes are valid in the ConfTestsTabs.xml file.
 
 Sample output of the unit test is shown below.
