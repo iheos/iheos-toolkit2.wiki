@@ -8,5 +8,5 @@
 
 [[Version 5.0 Release Notes]]
 
-[[MHD Testing Release Notes 5.0]]
+[[MHD Release Notes 5.0]]
 
