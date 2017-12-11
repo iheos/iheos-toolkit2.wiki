@@ -42,7 +42,7 @@ Some users will not easily transition to the new codes.xml file content because 
 
 If the new version in default causes you problem you can switch to the alternate environment in the GUI or just move files in the external cache/environment/.  Note that the simulators do not look to the external cache for codes.xml.  They look to the toolkit internal copy at toolkitx/environment.  So if you need to back out or change the codes reference used by simulators you need to alter this copy as well.
 
-== Major Deficiencies
+== Major Deficiencies of this release
 
 * No query tool
 * No server support for Find Document Manifests
