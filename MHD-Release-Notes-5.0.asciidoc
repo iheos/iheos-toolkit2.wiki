@@ -6,7 +6,7 @@ In the 5.0 release support is included to test the following actor configuration
 
 *MHD Document Source* - Provide Document Bundle transaction with Comprehensive Metadata
 
-*MHD Document Recipient* - Provide Document Bundle transaction with Comprehensive Metadata
+//*MHD Document Recipient* - Provide Document Bundle transaction with Comprehensive Metadata
 
 *MHD Document Recipient/Responder with Comprehensive Metadata*
 
