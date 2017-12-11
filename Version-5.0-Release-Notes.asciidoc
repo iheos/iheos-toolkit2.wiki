@@ -1,7 +1,7 @@
 = Version 5.0 Release Notes
 
 This covers the general release notes. For MHD release notes see
-link:MHD_Release_Notes_5.0.html.
+link:MHD-Release-Notes-5.0.html.
 
 *New system selection display*
  This is part of Find Documents/Get Documents/Retrieve style tools.
