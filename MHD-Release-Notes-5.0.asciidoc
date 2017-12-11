@@ -1,5 +1,13 @@
 = MHD Testing Release Notes 5.0
 
+== Upgrade to toolkit.properties
+
+There is a new required property that controls the port used by the Proxy:
+
+----
+Proxy_Port=7297
+----
+
 == Test Support for MHD actors
 
 In the 5.0 release support is included to test the following actor configurations.
