@@ -56,6 +56,11 @@ These parameters are optional.
 
 **system** is the system name. 
 
+The coding with profile and option omitted (default values) looks like:
+
+    http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep///system
+
+
 ## Supporting details in toolkit
 
 All of the above state is maintained in the External Cache in toolkit. In the directory specs below EC represents the location of the External Cache.
