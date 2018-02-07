@@ -34,17 +34,27 @@ When this URL is used Toolkit is launched and instead of the Home Tab being pres
 ## URL Syntax
 The URL looks like
 
-    http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep
+    http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep/profile/option/system
 
 Every thing before the # is the location of toolkit.
 
 **ConfActor** is a keyword telling toolkit to launch the Conformance test tool and organize the test display by Actor (all tests for that actor are displayed.  None are selected.)
+
+These parameters are required.
 
 **default** is the Environment selection - must be pre-configured into toolkit
 
 **42** is the Test Session which maps to the Gazelle Test Session per discussion last week.
 
 **rep** is the code word for Document Repository.  The applicable codes are listed above.
+
+These parameters are optional.
+
+**profile** is the profile code.  Examples are xds, mhd, xca-i, xds-i.  These codes are defined in IheItiProfile.java
+
+**option** is the option code. Examples are Required, Metadata Update, XUA.  These codes are defined in OptionType.java
+
+**system** is the system name. 
 
 ## Supporting details in toolkit
 
