@@ -35,6 +35,9 @@ When this URL is used Toolkit is launched and instead of the Home Tab being pres
 The URL looks like
 
     http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep/profile/option/system
+The coding with profile and option omitted (default values) looks like:
+
+    http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep///system
 
 Every thing before the # is the location of toolkit.
 
@@ -55,10 +58,6 @@ These parameters are optional.
 **option** is the option code. Examples are Required, Metadata Update, XUA.  These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/client/OptionType.java
 
 **system** is the system name. 
-
-The coding with profile and option omitted (default values) looks like:
-
-    http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep///system
 
 
 ## Supporting details in toolkit
