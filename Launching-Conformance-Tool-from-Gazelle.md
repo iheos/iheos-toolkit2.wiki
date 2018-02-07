@@ -50,9 +50,9 @@ These parameters are required.
 
 These parameters are optional.
 
-**profile** is the profile code.  Examples are xds, mhd, xca-i, xds-i.  These codes are defined in IheItiProfile.java
+**profile** is the profile code.  Examples are xds, mhd, xca-i, xds-i.  These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/client/IheItiProfile.java
 
-**option** is the option code. Examples are Required, Metadata Update, XUA.  These codes are defined in OptionType.java
+**option** is the option code. Examples are Required, Metadata Update, XUA.  These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/client/OptionType.java
 
 **system** is the system name. 
 
