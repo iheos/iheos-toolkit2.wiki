@@ -1,3 +1,5 @@
+:toc:
+
 The Conformance Test tool can be launched via URL.  This is intended to be used by Gazelle to coordinate the tool operation for the CAS environment.
 
 In the URL is specified:
@@ -31,10 +33,11 @@ The values for Actor Type, taken from ActorType.java in toolkit are:
 
 When this URL is used Toolkit is launched and instead of the Home Tab being presented the Conformance Test Tool is displayed. The Environment and Test Session are selected according to the URL parameters. If this Test Session has been used in this way before then it knows the system (site) under test and that is selected. If this is the first time then the system can be chosen from a pop-up that will be displayed.  Once the System Under Test has been chosen for a Test Session it is stored and will not be asked for again. One implication is that the system must be configured into toolkit before this launch.
 
-## URL Syntax
+== URL Syntax
 The URL looks like
 
     http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep/profile/option/system
+
 The coding with profile and option omitted (default values) looks like:
 
     http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep///system
@@ -60,7 +63,7 @@ These parameters are optional.
 **system** is the system name. 
 
 
-## Supporting details in toolkit
+== Supporting details in toolkit
 
 All of the above state is maintained in the External Cache in toolkit. In the directory specs below EC represents the location of the External Cache.
 
@@ -80,7 +83,7 @@ EC/TestLogCache/42/orchestration/rep/orchestration.properties - contains state i
 
 which is the Patient ID used by the orchestration module to test this Repository.
 
-## Retrieving test status via the Toolkit API
+== Retrieving test status via the Toolkit API (TBD)
 
 This function has not yet been built but it will be a small extension to the existing API that is documented at
 https://github.com/usnistgov/iheos-toolkit2/wiki/toolkit_api.
