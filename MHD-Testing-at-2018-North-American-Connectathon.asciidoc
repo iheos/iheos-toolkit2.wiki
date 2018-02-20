@@ -40,7 +40,7 @@ In XDS and older versions of the HL7 standard the focus was on building messages
 
 So, for some, they came in thinking of MHD as a new way to code XDS and left realizing they have a much larger problem to solve, manage referential integrity of health data, even at this low level of the overall health data architecture.
 
-== ITI Resolution
+=== ITI Resolution
 The use of referenceIdList is probably a bad idea. An extension to sourcePatientId or sourcePatientInfo should be developed.
 
 == Light weight multiple repository support
