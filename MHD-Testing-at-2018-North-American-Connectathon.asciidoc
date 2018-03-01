@@ -5,6 +5,9 @@ MHD Testing at 2018 North American Connectathon
 
 Below are issues that came up in Cleveland.  Along with each issue I have included comments from the ITI Technical Committee discussion on Thursday February 22 in Oslo.
 
+== Status
+These issues have been submitted to the ITI Technical committee as Change Proposals.
+
 == The alignment of MHD and FHIR Transactions is not quite right.
 
 FHIR transactions are all or nothing.  This is the classical definition of a transaction.  But when it comes to document relations it seems to mean something else in MHD which is a problem. I’ll use document replace as an example but it applies equally to other document relationships and linkage to Folders/Lists.
