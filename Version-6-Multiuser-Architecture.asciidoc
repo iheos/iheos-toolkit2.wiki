@@ -1,4 +1,5 @@
-== Multiuser Architecture
+Multiuser Architecture
+======================
 :toc:
 :toclevels: 3
 
@@ -45,4 +46,21 @@ We have added an inheritance mechanism for Test Sessions.  This affects what con
 
 All new objects (system definitions, simulators, test logs) are always written to the Test Session (directory) selected.
 
-* In multuser and cas modes any changes to the contents of the default Test Session require administrator login
+== Test Session Access Permissions
+* The contents of default and your current Test Session are always readable
+* You can only change the contents of your current Test Session
+* In multiuser and cas modes the administrator password is required to select the default Test Session
+
+== Creating and selecting Test Sessions
+
+* In single-user mode there are no restrictions
+* In multiuser and cas mode you are not allowed to name Test Sessions. Instead Toolkit assigns names.
+* In multiuser mode you request (via a button) a new Test Session.  The Test Session is created and the name displayed.
+* You can delete the Test Session when you want and enter/re-enter that test session by typing or copy/paste the name in the appropriate box.
+* In cas mode the administrator must create Test Sessions.  You will be informed of the Test Session you are to use.  You do not have permission to create or delete Test Sessions. You can enter any Test Session you own at any time.
+
+== Test Session Names in multiuser and cas modes
+
+Test Session names are a hex values of between 5 and 31 characters in length.  Toolkit.properties governs the length generated.  By default the names are 5 characters long.  The reason for the obscure names is to make it difficult to guess the names of the Test Sessions created by other users.  This provides a degree of privacy. 
+
+Test Session names in single-user mode are created by the user and not restricted in size/content (other than constrains necessary because we use them as directory names on your local filesystem).
