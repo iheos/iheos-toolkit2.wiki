@@ -47,6 +47,7 @@ We have added an inheritance mechanism for Test Sessions.  This affects what con
 All new objects (system definitions, simulators, test logs) are always written to the Test Session (directory) selected.
 
 == Test Session Access Permissions
+
 * The contents of default and your current Test Session are always readable
 * You can only change the contents of your current Test Session
 * In multiuser and cas modes the administrator password is required to select the default Test Session
