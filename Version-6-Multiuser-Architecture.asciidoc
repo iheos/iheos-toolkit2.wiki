@@ -1,0 +1,26 @@
+== Multiuser Architecture
+:toc:
+:toclevels: 3
+
+== Why Multiuser?
+There are a number of motivations.
+
+At Connectathon there is a need to give vendors additional control over their system configurations in Toolkit. This includes adding features not available in the download from Gazelle.
+
+During Pre-Connectathon season we have offered the Public Registry for client testing.  This summer the Public Registry Internet server will go away.  Toolkit, in multiuser mode, will replace it. Public Registry was last updated in 2011 and it does not offer support for many widely used profiles and transactions.  Also, it is known for giving out very bad error messages. Since it is no longer in development we have not made any updated/fixes available. 
+
+At Connectathon we offer the RED/GREEN/BLUE copies of Public Registry on the test floor. Starting in April 2018 in The Hague we will use Toolkit simulators instead of copies of the Public Registry.
+
+Various testing programs, such as IHE CAS, use toolkit and need to isolate multiple concurrent testing efforts.
+
+== What is different when I download and install a local copy?
+Very little.  In toolkit.properties there are new configuration parameters named for multiuser and cas.  As delivered these are both set to false.  With both of these properties set to false we now refer to this mode of operation as single-user. In single-user mode the operation of the UI is unchanged.
+
+In single-user mode there are changes to the structure of the External Cache. We have to isolate the work of multiple users more so than in the past.  In the past we have offered a feature called Test Sessions.  Creation/deletion/selection of a Test Session is done from the UI.  This has been useful to run multiple users/projects from one copy of Toolkit.  Now with the need to offer addition separation and additional management functions for that data.  The following areas of the External Cache are changed:
+
+* actors directory (system configurations)
+* simdb directory (simulator state)
+
+Each of these directories have a new directory level added.  So a system configuration that was (in version 5 toolkit and before) in the file External_Cache/prod.xml will now be in External_Cache/default/prod.xml where default is the Test Session name that owns the system.
+
+The change to simdb is the same.  A simulator that was in the directory External_Cache/simdb/reg/ would now be in External_Cache/simdb/default/reg assuming it is owned by the Test Session default.
