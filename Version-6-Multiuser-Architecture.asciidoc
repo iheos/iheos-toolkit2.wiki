@@ -22,7 +22,7 @@ As of Version 6 there are three modes:  single-user, multiuser, and cas.  As you
 
 Very little.  In toolkit.properties there are new configuration parameters named for multiuser and cas.  As delivered these are both set to false.  With both of these properties set to false we now refer to this mode of operation as single-user. In single-user mode the operation of the UI is unchanged.
 
-In single-user mode there are changes to the structure of the External Cache. We have to isolate the work of individual users more so than in the past.  In the past we have offered a feature called Test Sessions.  Creation/deletion/selection of a Test Session is done from the UI.  This has been useful to run multiple users/projects from one copy of Toolkit.  Now with the need to offer addition separation and additional management functions for that data, the following areas of the External Cache are changed:
+In single-user mode there are changes to the structure of the External Cache. We have to isolate the work of individual users more so than in the past.  In the past we have offered a feature called Test Sessions.  Creation/deletion/selection of a Test Session (remember - delete is permanent - no undo) is done from the UI.  This has been useful to run multiple users/projects from one copy of Toolkit.  Now with the need to offer addition separation and additional management functions for that data, the following areas of the External Cache are changed:
 
 * actors directory (system configurations)
 * simdb directory (simulator state)
@@ -56,8 +56,9 @@ We have added an inheritance mechanism for Test Sessions.  This affects what con
 * In single-user mode there are no restrictions
 * In multiuser and cas mode you are not allowed to name Test Sessions. Instead Toolkit assigns names.
 * In multiuser mode you request (via a button) a new Test Session.  The Test Session is created and the name displayed.
-* You can delete the Test Session when you want and enter/re-enter that test session by typing or copy/paste the name in the appropriate box.
+* You can delete (remember - permanent delete) the Test Session when you want and enter/re-enter that test session by typing or copy/paste the name in the appropriate box.
 * In cas mode the administrator must create Test Sessions.  You will be informed of the Test Session you are to use.  You do not have permission to create or delete Test Sessions. You can enter any Test Session you own at any time.
+* You must keep track of your Test Sessions in multiuser and cas modes.  The name must be pasted into a box.  It will not be listed for selection.
 
 == Test Session Names in multiuser and cas modes
 
