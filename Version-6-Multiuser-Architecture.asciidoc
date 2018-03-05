@@ -74,3 +74,7 @@ The first time you install Version 6, assuming you have run Version 5 or earlier
 == Other changes in Version 6
 
 Administrator sign-in - in the past administrator sign-in was handled in a very lazy way.  The password was asked for when needed. Also, your sign-in status was displayed in a few places.  Now your sign-in status and the button to allow you to sign-in as administrator are located in the upper-right corner of the display. Instead of asking you to sign-in at important times you will be told to sign-in and repeat the operation.
+
+== Why isn't authentication included?
+
+Toolkit is installed in various environments were authentication is already provided.  So, since we are trying to keep Toolkit installation light-weight and also don't want to introduce conflicts were have left out authentication - for now.  We may re-address this in the future.
