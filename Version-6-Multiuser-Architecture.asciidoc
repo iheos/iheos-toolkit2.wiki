@@ -70,3 +70,7 @@ Test Session names in single-user mode are created by the user and not restricte
 The first time you install Version 6, assuming you have run Version 5 or earlier in the past, you should delete these directories from the External Cache. Without these deletions the UI will produce some very confusing error messages:
 
 * External_Cache/simdb
+
+== Other changes in Version 6
+
+Administrator sign-in - in the past administrator sign-in was handled in a very lazy way.  The password was asked for when needed. Also, your sign-in status was displayed in a few places.  Now your sign-in status and the button to allow you to sign-in as administrator are located in the upper-right corner of the display. Instead of asking you to sign-in at important times you will be told to sign-in and repeat the operation.
