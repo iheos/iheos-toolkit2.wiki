@@ -13,10 +13,15 @@ At Connectathon we offer the RED/GREEN/BLUE copies of Public Registry on the tes
 
 Various testing programs, such as IHE CAS, use toolkit and need to isolate multiple concurrent testing efforts.
 
+== What modes of operation does Toolkit offer now?
+
+As of Version 6 there are three modes:  single-user, multiuser, and cas.  As you go from single-user to multiuser to cas more functions require administrator access to perform. These are discussed below.
+
 == What is different when I download and install a local copy?
+
 Very little.  In toolkit.properties there are new configuration parameters named for multiuser and cas.  As delivered these are both set to false.  With both of these properties set to false we now refer to this mode of operation as single-user. In single-user mode the operation of the UI is unchanged.
 
-In single-user mode there are changes to the structure of the External Cache. We have to isolate the work of multiple users more so than in the past.  In the past we have offered a feature called Test Sessions.  Creation/deletion/selection of a Test Session is done from the UI.  This has been useful to run multiple users/projects from one copy of Toolkit.  Now with the need to offer addition separation and additional management functions for that data.  The following areas of the External Cache are changed:
+In single-user mode there are changes to the structure of the External Cache. We have to isolate the work of individual users more so than in the past.  In the past we have offered a feature called Test Sessions.  Creation/deletion/selection of a Test Session is done from the UI.  This has been useful to run multiple users/projects from one copy of Toolkit.  Now with the need to offer addition separation and additional management functions for that data.  The following areas of the External Cache are changed:
 
 * actors directory (system configurations)
 * simdb directory (simulator state)
@@ -24,3 +29,20 @@ In single-user mode there are changes to the structure of the External Cache. We
 Each of these directories have a new directory level added.  So a system configuration that was (in version 5 toolkit and before) in the file External_Cache/prod.xml will now be in External_Cache/default/prod.xml where default is the Test Session name that owns the system.
 
 The change to simdb is the same.  A simulator that was in the directory External_Cache/simdb/reg/ would now be in External_Cache/simdb/default/reg assuming it is owned by the Test Session default.
+
+Note that External_Cache/TestLogCache/ has always had the Test Session name as the next directory in the file path and this is unchanged.
+
+== Test Session Inheritance
+
+We have added an inheritance mechanism for Test Sessions.  This affects what content you can see in the UI in multiuser and cas modes. The inheritance rules are:
+
+* The default Test Session must always exist. On startup Toolkit will create it if necessary. A Test Session "exists" if it is present as a directory name under actors/, simdb/, or TestLogCache/ in the External Cache.
+* For backwards compatibility system definitions is the base actors/ directory belong to the default Test Session
+* If you are working in a non-default Test Session, say the name is foo, then:
+** System definitions from actors/, actors/default/, and actors/foo are available in the UI
+** Simulators from simdb/default/ and simdb/foo are available in the UI
+** Test results from TestLogCache/default and TestLogCache/foo are available to the Conformance Tool
+
+All new objects (system definitions, simulators, test logs) are always written to the Test Session (directory) selected.
+
+* In multuser and cas modes any changes to the contents of the default Test Session require administrator login
