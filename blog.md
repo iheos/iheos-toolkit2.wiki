@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Version 6 Multiuser Architecture]]
+
 [[Test collections and Conformance tool tabs]] - 10/18/2017
 
 [[Toolkit Initialization]] - 9/29/2017
