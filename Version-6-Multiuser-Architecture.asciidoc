@@ -64,3 +64,9 @@ We have added an inheritance mechanism for Test Sessions.  This affects what con
 Test Session names are a hex values of between 5 and 31 characters in length.  A setting in toolkit.properties governs the length generated.  By default the names are 5 characters long.  The reason for the obscure names is to make it difficult to guess the names of the Test Sessions created by other users.  This provides a degree of privacy. 
 
 Test Session names in single-user mode are created by the user and not restricted in size/content (other than constrains necessary because we use them as directory names on your local filesystem).
+
+== Transitioning to Version 6 Toolkit
+
+The first time you install Version 6, assuming you have run Version 5 or earlier in the past, you should delete these directories from the External Cache. Without these deletions the UI will produce some very confusing error messages:
+
+* External_Cache/simdb
