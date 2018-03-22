@@ -6,6 +6,11 @@ Managing System Configurations at Connectathon
 === How do I transfer my System configuration from Gazelle to Toolkit?
 At the beginning of the event the Toolkit administrator will automatically pull all Document Sharing system configurations from Gazelle into Toolkit.
 
+=== Why are there multiple Systems in Toolkit with my name and a suffix?
+A single Gazelle system frequently maps to multiple Toolkit systems.  See
+link:Managing-System-Configurations-at-Connectathon[]
+for why and what the names mean.
+
 === What if my System configuration in Toolkit is wrong?
 First, is it correct in Gazelle? If not update it in Gazelle and then pull your updates to Toolkit. See below for how.
 
@@ -39,19 +44,23 @@ Yes.
 Select the configuration and press the *Promote* button. It is now visible to all participants.
 
 === How do I create and use Test Sessions?
-See [[Managing Test Sessions in Multiuser Toolkit]] for details.
+See
+link:Managing-Test-Sessions-in-Multiuser-Toolkit[] for details.
 
 === How can I tell who owns a System configuration?
-This is displayed in the *System Configuration* tool. With a system selected the top row of the display has *System Name* on the left and *Owner* on the right. You will see the following values:
+This is displayed in the *System Configuration* tool. With a system selected
+the top row of the display has *System Name* on the left and *Owner* on the right.
+You will see the following values:
 
-default: Toolkit owns - it is part of the base operation of Toolkit
+*default* - Toolkit owns - it is part of the base operation of Toolkit
 
-gazelle - Gazelle owns - it will be updated each time we reload all configurations from Gazelle 
+*gazelle* - Gazelle owns - it will be updated each time we reload all configurations from Gazelle
 
-cat - Toolkit owns - a Connectathon support system.  Examples are cat__red, cat__green, cat__blue which are simulator replacements for the old RED, GREEN, BLUE copies of the Public Registry (no longer used) 
+*cat* - Toolkit owns - a Connectathon support system.  Examples are cat__red, cat__green, cat__blue which are simulator replacements for the old RED, GREEN, BLUE copies of the Public Registry (no longer used)
 
-This Test Session - you are in a private Test Session and you own the configuration 
+*This Test Session* - you are in a private Test Session and you own the configuration
 
 ++++
-***** - a private Test Session owns the configuration (not the current Test Session)
+***** - a private Test Session owns the configuration (not the current Test
+Session).  Its name is hidden from view.
 ++++
