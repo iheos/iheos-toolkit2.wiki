@@ -18,7 +18,7 @@ When Toolkit is run in multiuser mode a user must sign in to a Test Session to s
 Test Sessions are managed via the command bar at the top of the window. At Connectathon it looks like this:
 
 === At Connectathon
-Notice that the Test Session is showing the value *cat*.  This is the default Test Session for Connectathon.  When Toolkit is launched at the event you are automatically logged into this Test Session. Normally in multiuser mode there would be no Test Session displayed and you would have to login to a Test Session to user any tooling.
+Notice that the Test Session is showing the value *cat*.  This is the default Test Session for Connectathon.  When Toolkit is launched at the event you are automatically logged into this Test Session. Normally in multiuser mode there would be no Test Session displayed and you would have to login to a Test Session to use any tooling.
 
 === Create a Test Session
 A user can create any number of Test Sessions. To create a Test Session push the *Create New* button. This will
