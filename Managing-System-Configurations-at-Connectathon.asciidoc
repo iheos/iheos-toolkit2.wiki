@@ -44,8 +44,14 @@ See ... for details.
 === How can I tell who owns a System configuration?
 This is displayed in the *System Configuration* tool. With a system selected the top row of the display has *System Name* on the left and *Owner* on the right. You will see the following values:
 
-default - Toolkit owns - it is part of the base operation of Toolkit + 
-gazelle - Gazelle owns - it will be updated each time we reload all configurations from Gazelle +
-cat - Toolkit owns - a Connectathon support system.  Examples are cat__red, cat__green, cat__blue which are simulator replacements for the old RED, GREEN, BLUE copies of the Public Registry (no longer used) +
-This Test Session - you are in a private Test Session and you own the configuration +
+default: Toolkit owns - it is part of the base operation of Toolkit
+
+gazelle - Gazelle owns - it will be updated each time we reload all configurations from Gazelle 
+
+cat - Toolkit owns - a Connectathon support system.  Examples are cat__red, cat__green, cat__blue which are simulator replacements for the old RED, GREEN, BLUE copies of the Public Registry (no longer used) 
+
+This Test Session - you are in a private Test Session and you own the configuration 
+
+++++
 ***** - a private Test Session owns the configuration (not the current Test Session)
+++++
