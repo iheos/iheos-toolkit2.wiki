@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Managing System Configurations at Connectathon]] - 3/22/2018
+
 [[Version 6 Multiuser Architecture]]
 
 [[Test collections and Conformance tool tabs]] - 10/18/2017
