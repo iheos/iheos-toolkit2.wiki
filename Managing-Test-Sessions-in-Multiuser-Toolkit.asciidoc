@@ -1,0 +1,18 @@
+Starting with Version 6, Toolkit has a multiuser mode. The core feature of multiuser mode is the way it uses Test Sessions.
+
+In Version 4 Test Sessions were a way to isolate test results in the Conformance Tool.  In Version 6 this is expanded and a simple form of authentication is added to enable multiple users to work in isolation on a common copy of Toolkit.
+
+The rest of this note will discuss the features present in Version 6.
+
+Three areas of the External Cache are organized by Test Session:
+
+*actors* - holds System configurations 
+
+*simdb* - holds simulators
+
+*TestLogCache* - holds test results from the Conformance Tool
+
+When Toolkit is run in multiuser mode a user must sign in to a Test Session to see any content or use any tools.
+
+== Major Controls
+Test Sessions are managed via the command bar at the top of the window.
