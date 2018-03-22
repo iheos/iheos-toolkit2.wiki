@@ -39,7 +39,7 @@ Yes.
 Select the configuration and press the *Promote* button. It is now visible to all participants.
 
 === How do I create and use Test Sessions?
-See ... for details.
+See [[Managing Test Sessions in Multiuser Toolkit]] for details.
 
 === How can I tell who owns a System configuration?
 This is displayed in the *System Configuration* tool. With a system selected the top row of the display has *System Name* on the left and *Owner* on the right. You will see the following values:
