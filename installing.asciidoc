@@ -2,7 +2,7 @@
 
 ## Download
 
-The downloads are found [here](https://github.com/usnistgov/iheos-toolkit2/releases). Grab the most recent.
+The downloads are found at https://github.com/usnistgov/iheos-toolkit2/releases. Grab the most recent.
 
 ## System set up
 
@@ -78,4 +78,49 @@ As of Version 4 Toolkit is distributed with the most recent version of codes.xml
 
 ## Configuring Tomcat
 
+If you are not using TLS then Tomcat requires no configuration.
 
+## Configuring Tomcat for TLS
+
+Within the Tomcat installation edit the file
+
+    conf/server.xml
+
+In Tomcat a Connector is a construct that links a port to a configuration.  Since a non-TLS port and a TLS port are needed we need two Connectors.
+
+For TLS we use the following
+
+-------
+<Connector port="9443"
+           maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
+           enableLookups="false" disableUploadTimeout="true"
+           acceptCount="100" debug="0" scheme="https" secure="true"
+           clientAuth="true" sslProtocol="TLS"
+           log4jConfFile="/usr/local/tomcat1/conf/log4j-trustmanager.properties"
+           ciphers="TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA"
+       keystoreFile="/Users/bill/ec/environment/default/keystore/keystore"
+           keystorePass="changeit" 
+       truststoreFile="/Users/bill/ec/environment/default/keystore/keystore"
+           truststorePass="changeit" />
+-------
+
+The actual port number used is not important as long as: it is the only Connector configuration for that port and this port number is configured into the Toolkit configuration.
+
+The important parts of this configuration are:
+* clientAuth - true means bi-directional authentication which is required for ATNA
+* scheme="https"
+* sslProtocol="TLS"
+
+We configure the ciphers shown because one is known to work on Windows and the other is known to work on MAC and Linux.  Project that you are engaged may have different requirements here.
+
+The keystoreFile and truststoreFile, along with the passwords, link the Connector to certificates stored on your machine. The locations shown in the above example are from my development machine.  The keystore installed in the External Cache (as shown) is used for outgoing TLS connections. I link the Tomcat Connector to the same configuration file. Note that if your work requires testing with multiple certificates or cipher configurations then you should create multiple environments in your External Cache and link a Tomcat Connector to each.  Remember that each Connector requires a unique port.
+
+## Configuring Tomcat for non-TLS
+
+I use the default non-TLS configuration that comes with Tomcat.
+
+---------
+<Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8443" />
+---------
