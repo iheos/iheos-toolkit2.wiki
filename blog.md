@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Configuring Toolkit]] - 4/5/2018
+
 [[Managing Test Sessions in Multiuser Toolkit]] - 3/22/2018
 
 [[Managing System Configurations at Connectathon]] - 3/22/2018
