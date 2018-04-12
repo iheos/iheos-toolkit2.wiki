@@ -65,11 +65,7 @@ Retrieve Document Set endpoints
     http://xdstools:8080/toolkit/sim/cat__ig/ig/igr
     https://xdstools:8443/toolkit/sim/cat__ig/ig/igr
 
-Repository Unique ID
-
-    1.2.900.453.1.3.9.76.2
-
-These endpoints are present in Toolkit with the system name **NIST HCI**.
+These endpoints are present in Toolkit with the system name **cat__ig**.
 
 Test with this patient ID:   
 
