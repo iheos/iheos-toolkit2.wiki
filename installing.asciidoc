@@ -88,20 +88,22 @@ Within the Tomcat installation edit the file
 
 In Tomcat a Connector is a construct that links a port to a configuration.  Since a non-TLS port and a TLS port are needed we need two Connectors.
 
-For TLS we use the following
+For TLS we use the following (Tested on Tomcat 8/Java 8/Ubuntu)
 
 -------
-<Connector port="9443"
-           maxThreads="150" minSpareThreads="25"
+<Connector port="8443"
+          protocol="org.apache.coyote.http11.Http11NioProtocol"
+           maxThreads="150" minSpareThreads="25" 
            enableLookups="false" disableUploadTimeout="true"
            acceptCount="100" scheme="https" secure="true"
            clientAuth="true" sslProtocol="TLS"
-           log4jConfFile="/usr/local/tomcat1/conf/log4j-trustmanager.properties"
+           SSLEnabled="true"
            ciphers="TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA"
-       keystoreFile="/Users/bill/ec/environment/default/keystore/keystore"
-           keystorePass="changeit" 
-       truststoreFile="/Users/bill/ec/environment/default/keystore/keystore"
+       keystoreFile="/home/bill/ec/environment/cat/keystore/keystore"
+           keystorePass="changeit"
+       truststoreFile="/home/bill/ec/environment/cat/keystore/keystore"
            truststorePass="changeit" />
+
 -------
 
 The actual port number used is not important as long as: it is the only Connector configuration for that port and this port number is configured into the Toolkit configuration.
