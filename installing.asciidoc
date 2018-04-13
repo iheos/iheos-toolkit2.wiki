@@ -92,9 +92,9 @@ For TLS we use the following
 
 -------
 <Connector port="9443"
-           maxThreads="150" minSpareThreads="25" maxSpareThreads="75"
+           maxThreads="150" minSpareThreads="25"
            enableLookups="false" disableUploadTimeout="true"
-           acceptCount="100" debug="0" scheme="https" secure="true"
+           acceptCount="100" scheme="https" secure="true"
            clientAuth="true" sslProtocol="TLS"
            log4jConfFile="/usr/local/tomcat1/conf/log4j-trustmanager.properties"
            ciphers="TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA"
