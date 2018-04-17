@@ -9,7 +9,7 @@ All the Patient IDs created by the user in this tool are stored in browser cooki
 
     gov.nist.registry.xdstools2.FavoritePidsCookie
 
-
+Normally this Patient ID collection is maintained through the **Manage Patient IDs** tool.
 
 ## External cache Patient IDs
 Patient IDs stored in the external cache are located in the environment(s). Each environment can have its own list of Patient IDs that will be stored at the following location:
