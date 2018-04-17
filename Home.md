@@ -2,6 +2,8 @@
 
 [[FAQ]]
 
+[[Documentation for individual tools|tooldocs]]
+
 [[Developer's blog|blog]]
 
 [[FHIR Work]]
