@@ -14,7 +14,11 @@ The following properties are managed through the Toolkit configuration tool.
 
 **Use_Actors_File** - system definitions are either stored in one big file or in a directory with one file per system. The use of the one big file approach is deprecated so the only valid value for this setting is false.
 
-**Gazelle_Config_URL** - at testing events where toolkit is used along side Gazelle this is the base URL for Gazelle.
+**Gazelle_Config_URL** - at testing events where toolkit is used along side Gazelle this is the base URL for Gazelle. Example value is 
+
+    https://gazelle.ihe.net/EU-CAT/systemConfigurations.seam
+
+**Gazelle_testing_session** - at testing events where toolkit is used along side Gazelle this is the Test Session in Gazelle.
 
 **Gazelle_Assertions_for_Connectathon_URL** - URL for documentation on Gazelle STS service.
 
@@ -29,3 +33,17 @@ The following properties are managed through the Toolkit configuration tool.
 **Archive_Logs** - if true all transactions are logged to the archive directory under the [[External Cache]]. This includes outgoing transactions initiated by the test client and incoming transactions received by simulators.
 
 **Wiki_Base_URL** - location of wiki holding toolkit documentation.  If wiki is moved all links from within toolkit can be updated by changing this setting. See [[Documentation references from toolkit]].
+
+**Proxy_Port** - port number for the internal proxy.
+
+**Using_SSL** - ????
+
+**Multiuser_mode** - enables multiuser mode (true/false)
+
+**Nonce_size** - in multiuser mode this is the size of the Test Session ID generated. Default is 6.
+
+**Default_Test_Session** - in multiuser mode this is the Test Session the user is placed in when Toolkit is launched in their browser.
+
+**Default_Test_Session_is_Protected** - 
+
+**Cas_mode** - special restrictive mode for CAS operations. Value is true/false.  If set to true then Multiuser_mode must be true.
