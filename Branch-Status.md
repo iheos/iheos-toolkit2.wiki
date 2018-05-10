@@ -2,6 +2,7 @@
 | Owner         | Date Created  | Branch                       | Comments
 | ------------- | ------------- | ---------------------------- | ------------- |
 | Moore         | 2017.03.17    | feature/xcai-orchestration   | To test an Imaging Document Consumer in XCA-I. No code has been integrated into develop or master.
+| Moore         | 2017.12.06    | bugfix/imaging-342           | Created for this specific bug. Need to confirm the fix has been pulled over into master.
 
 ## Branches To Be Deleted
 These are branches that have probably outlived their usefulness. They are listed here and should be reviewed to determine if they should actually be deleted and/or merged back in.
