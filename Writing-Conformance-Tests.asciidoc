@@ -16,7 +16,7 @@ in the user interface code running in the browser. It has no server side element
 ### Test engine
 
 The test engine is the server side engine for running and evaluating tests.  Test definitions are stored a testkit.  A
-testkit is a directory containing test definitions.  There a main testkit that resides in the toolkit WAR file which
+testkit is a directory containing test definitions.  There is a main testkit that resides in the toolkit WAR file which
 contains all the tests delivered with toolkit.  Users can create their own tests in a testkit that resides in the
 External Cache.
 
@@ -34,7 +34,7 @@ a simulator is a server and the test engine is a client. Each simulator implemen
 simulator implements multiple actors is it because it is convenient, from a testing perspective, to do so.
 
 A simulator, once created, is always running as long as toolkit is running.  All simulator state is kept in the
-filesystem (external cache).
+filesystem (external cache/simdb).
 
 ### Orchestration
 
@@ -195,29 +195,45 @@ all transactions understand. First the base set.
 
 #### Basic transaction
 
-*MetadataFile* -
+All transactions inherit from Basic Transaction. It offers the following tags:
 
-*AssignUuids* -
+*MetadataFile* - file holding the transaction contents (PnR, SQ, etc).  Except for FHIR based
+content this is always XML.
 
-*NoAssignUids* -
+*AssignUuids* - By convention ebRIM metadata is authored with symbolic IDs that are
+eventually translated to UUIDs.  If this instruction is missing has value false the
+symbolic IDs are submitted as coded.  If true then UUIDs are generated and replace
+the ID attributes in a way consistent with ebRIM.
 
-*NoConvert* -
+*NoAssignUids* - XDS/XCA require Documents be assigned DocumentEntry.uniqueIds.  This
+happens by default.  If the parameter is true then UniqueIds are not assigned which
+means the value coded in the XML is used.
 
-*Report* -
+*NoConvert* - By default ebRIM metadata is cleaned up and converted to ebRIM 3.0 (Tests
+can be coded in ebRIM 2.0). The conversion includes correcting Schema relevant
+attribute ordering.  IF true this clean up is not performed.  This can be used to
+generated invalid/mis-formatted requests.
+
+*Report* - Report/UseReport is a pub/sub mechanism for sharing details between tests.
+A test can publish a name/value pair using Report.  A later test can consume this value
+using UseReport. If a UseReport instruction is executed referencing a test/section
+that has not been run (no log.xml file) then a test execution error occurs.
 
 *UseReport* -
 
-*ParseMetadata* -
+*ParseMetadata* - If false no attempt is made to parse or interpret the metadata.  Default
+is true.
 
-*NoMetadata* -
+*NoMetadata* - all metadata preparations are bypassed.
 
-*SOAPHeader* -
+*SOAPHeader* - contains one or more valid XML elements that are added to the SOAP header.
 
-*UseId* -
+*UseId* - An older Report/UseReport mechanism that is only applied to IDs (UUID, uniqueId).
 
-*UseRepositoryUniqueId* -
+*UseRepositoryUniqueId* - used in a Retrieve transaction.  Points to a step result/metadata
+where a repositoryUniqueId should be extracted for use in the Retrieve.
 
-*Assertions* -
+*Assertions* - validations run on test results.
 
 *XDSb* - Back when XDS.a was a thing, this instruction triggered SOAP and metadata element ordering according to
 XDS.b rules.  XDS.a is deprecated and XDSb is now the default.
@@ -356,3 +372,10 @@ Pub-sub model
 ## Where to put documentation
 
 ## Relationship between actors in conformance tool and simulators
+
+## Buiding your own Testkit
+
+## Writing assertions
+
+Assertions are validations run at the end of a test step.
+See [[Writing Assertions]].

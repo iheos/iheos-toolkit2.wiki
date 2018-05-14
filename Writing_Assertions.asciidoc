@@ -1,0 +1,85 @@
+# Writing Assertions
+
+Assertions can be added to the end of any test step.  An assertion-only test
+step can be created by wrapping the assertions in a NullTransaction transaction.
+
+There are two types of assertions in Toolkit - built-in and custom.
+
+## Built-in assertions
+
+Built-in assertions are implemented in Java in Toolkit and are invoked in a Test Step.
+An example is
+
+[source,xml]
+----
+    <StoredQueryTransaction>
+      <XDSb/>
+      <UseId testdir="../submit" id="SubmissionSet01" symbol="$ssuid$" step="submit" section="AssignedUids"/>
+      <MetadataFile>query.xml</MetadataFile>
+      <ExpectedContents>
+        <SSwithOneDoc/>
+        <DocApp/>
+      </ExpectedContents>
+    </StoredQueryTransaction>
+----
+
+*ExpectedContents* is the built in assertion.  In this case it is looking for a SubmissionSet
+containing a Single DocumentEntry (<SSwithOneDoc>) and the DocumentEntry has status
+Approved (<DocApp>).
+
+Quite a few transactions offer this instrution.  The StoredQuery instruction
+(gov.nist.toolkit.testengine.engine.Validator)
+offers the
+following sub-instructions:
+
+*SSwithOneDoc* - submission with single DocumentEntry and SubmissionSet is approved.
+
+*NoSubmissionSet* - results contains no SubmissionSet objects.
+
+*NoDocument* - results contains no DocumentEntry objects.
+
+*SSApproved* - SubmissionSet is approved.
+
+*DocDep* - all returned DocumentEntries are Deprecated.
+
+*DocApp* - all returned DocuentEntries are Approved.
+
+*HasRPLC* - RPLC association found
+
+*DocRplcDoc* - Two DocumentEntries and one Association returned.  One DocumentEntry
+is the replacement for the other.  The replaced DocumentEntry is deprecated.
+
+*OneDocDep* - Of the DocumentEntries returned, only one is deprecated.
+
+*OneDocApp* - of the DocumentEntries returned, onle one is approved.
+
+*FolApp* - All folders returned have status Approved.
+
+*SSwithTwoDoc* - Contains SubmissionSet properly linked to two DocumentEntries and
+SubmissionSet has status Approved.
+
+*SSwithOneDocOneFol* - Contents returned is SubmissionSet containing one DocumentEntry
+and one Folder, Folder contains DocumentEntry.
+
+*SSwithTwoDocOneFol* - Contents returned is SubmissionSet containing two DocumentEntries
+and one Folder, Folder contains both DocumentEntries.
+
+*SSwithTwoDocOneFolOneDocInFol* - Contains SubmissionSet which contains
+two DocumentEntries and one
+Folder. One of the DocumentEntries is in the Folder.
+
+*SSwithOneFol* - SubmissionSet containing one Folder.
+
+*ObjectRefs* - contains the specified number of ObjectRefs.
+
+*Documents* - contains the specified number of Documents.
+
+*Folders* - contains the specified number of Folders.
+
+*SubmissionSets* - contains the specified number of SubmissionSets.
+
+*Associations* - contains the specified number of Associations.
+
+*DocumentEntries* - contains the specified number of DocumentEntries.
+
+## Custom Assertions
