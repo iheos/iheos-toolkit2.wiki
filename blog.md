@@ -2,6 +2,8 @@
 
 Many of these pages are listed on the [[Toolkit]] page which is the public toolkit documentation. So, these should not be renamed!
 
+[[Writing Conformance Tests]] - 5/15/2018
+
 [[Writing_Assertions]] - 5/15/2018
 
 [[Configuring Toolkit]] - 4/5/2018
@@ -31,8 +33,6 @@ Many of these pages are listed on the [[Toolkit]] page which is the public toolk
 [[Test documentation service]] - 5/24/2017
 
 [[Adding a transaction]] - 4/27/2017
-
-[[Writing Conformance Tests]] - 4/12/2017
 
 [[Master branch commit log]] - 4/10/2017
 
