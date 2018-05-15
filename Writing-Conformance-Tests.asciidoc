@@ -378,4 +378,4 @@ Pub-sub model
 ## Writing assertions
 
 Assertions are validations run at the end of a test step.
-See [[Writing Assertions]].
+See link:Writing_Assertions[].
