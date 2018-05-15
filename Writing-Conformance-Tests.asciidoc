@@ -303,7 +303,48 @@ Adding tests to the conformance tool
 Extending the test client
 Extending the conformance tool
 
-## Designing a test
+## Designing/writing a test
+
+This section documents what could be considered *best practices* for test design
+in toolkit.
+
+1. Write all your tests in the external cache.  The Toolkit Configuration tool can be
+used to build a testkit in your environment.  Write all your tests here even if they will
+later be integrated into the internal testkit.  Why?  Because you edit/save/run these
+tests very fast. If they reside in the internal testkit then you have to redeploy
+Toolkit between edit and run.
+
+2. Make sure all the actors and transactions you need are constructed first.  Again,
+cycling between big builds and test writing is time consuming.
+
+3. Link your new tests to an actor/option in the Conformance tool early.  This allows
+them to be run in the tool as you write them.  Even if you partition up the test wrong
+the first time, they are easy to move.
+
+4. There are two major parts to the Conformance tool - orchestration and tests.
+Orchestration builds the test environment for a collection of tests.  This usually
+consists of creating and submitting Patient IDs and loading test data. It's more painful
+to write orchestration steps than it is actual tests so think through what you need.
+Orchestration setup requires coding Java/Groovy and rebuilding Toolkit.  So if you can
+get all your orchestration done first and then build tests.
+
+5. A test should be an independent thing.  Order of execution should not be depended on.
+If you have several things that must be done in order then you should be thinking about
+one of two approaches.  First, the things you depend on could be done in orchestration.
+These should be low risk.  Orchestration should never fail and should be very generic.
+If your idea does not fit here then you should be looking at multi-part tests.
+
+6. Most tests are multi-part tests.  A well written test is a collection of sections
+each with a single step.  If you write a section with multiple steps that means
+you never want these steps to be run on their own - always together. Sections can be run
+independently but always in order.  If you have 5 transactions to run to accomplish
+a test you should start your organization as a single test with 5 sections, each
+section containing a single step (remember a step runs a single transaction).
+
+7. Another consideration is that if the test user gets stuck because his application
+is broken, he can run an re-run a section over and over until his code is fixed. If
+a section is a single step (and therefore a single transaction) this makes system
+debugging easier.
 
 ### Concepts
 
