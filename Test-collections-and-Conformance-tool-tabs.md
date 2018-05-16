@@ -5,7 +5,11 @@ There are three parts to the Conformance tool tab configuration.
 * Tab configuration XML file
 
 ## The Collections.txt file
-The `collections.txt` in a test plan tells which actor/profile/option to target. In the Conformance tool, tests are loaded from collections.txt which follow a specific naming convention. There are three parts to this convention. Actor, profile, and option. Actor is always required but the profile and option are optional. If they are excluded, profile will default to XDS, and option will default to Required. 
+The `collections.txt` file in a test definition tells which actor/profile/option(s) to link the test to. 
+The annotations in collections.txt' follow a strict naming convention.
+There are three parts to this convention. Actor, profile, and 
+option. Actor is always required but the profile and option are optional. If they are 
+excluded, profile will default to XDS, and option will default to Required. 
 
 The simplest collection is `actor`.  This value must be lower-cased. 
 

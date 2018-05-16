@@ -312,7 +312,8 @@ in toolkit.
 used to build a testkit in your environment.  Write all your tests here even if they will
 later be integrated into the internal testkit.  Why?  Because you edit/save/run these
 tests very fast. If they reside in the internal testkit then you have to redeploy
-Toolkit between edit and run.
+Toolkit between edit and run. At least this is the way WAR deploys operate in IntelliJ
+and Eclipse.
 
 2. Make sure all the actors and transactions you need are constructed first.  Again,
 cycling between big builds and test writing is time consuming.
@@ -328,21 +329,25 @@ to write orchestration steps than it is actual tests so think through what you n
 Orchestration setup requires coding Java/Groovy and rebuilding Toolkit.  So if you can
 get all your orchestration done first and then build tests.
 
-5. A test should be an independent thing.  Order of execution should not be depended on.
+5. A test should be an independent thing.  Order of execution of tests
+should not be depended on.
 If you have several things that must be done in order then you should be thinking about
 one of two approaches.  First, the things you depend on could be done in orchestration.
 These should be low risk.  Orchestration should never fail and should be very generic.
 If your idea does not fit here then you should be looking at multi-part tests.
 
 6. Most tests are multi-part tests.  A well written test is a collection of sections
-each with a single step.  If you write a section with multiple steps that means
+each with a single step.  Let's review - a step runs a single transaction. A
+section can contain multiple steps.  You can choose to run, or re-run, a section. When
+a section runs it runs all steps it contains in order.
+If you write a section with multiple steps that means
 you never want these steps to be run on their own - always together. Sections can be run
 independently but always in order.  If you have 5 transactions to run to accomplish
 a test you should start your organization as a single test with 5 sections, each
 section containing a single step (remember a step runs a single transaction).
 
-7. Another consideration is that if the test user gets stuck because his application
-is broken, he can run an re-run a section over and over until his code is fixed. If
+7. Another consideration is that if the user gets stuck because his application
+is broken, he can run a section over and over until his code is fixed. If
 a section is a single step (and therefore a single transaction) this makes system
 debugging easier.
 
@@ -350,25 +355,35 @@ debugging easier.
 
 #### Transaction
 
+IHE concept for a message - usually the message has a response.
+
 #### Step
+
+Toolkit concept for the configuration and running of a single transaction.
 
 #### Section
 
+Smallest independently runnable thing.  May contain one or more steps.
+
 #### Test
+
+Packages one or more sections.  Has meaning to the user.
 
 #### Test collection
 
-### Organizing your tests
+Now obsolete concept for an arbitrary group of tests.  Organization imposed by
+Conformance Tool makes this test engine concept go the way of the dodo.
 
+## Writing a new test
 
-Tests should be independent
-Dependencies should be only between sections and steps
-Sections can be run one at a time
-All steps in a section are run together
-
-## Writing a test
+Find an old test that is similar, copy and rename, hack.
 
 ## Linking a test into the conformance tool
+
+A test in one of the testkits is not runable until it is linked to an
+actor/profile/transaction
+combination.
+See link:Test-collections-and-Conformance-tool-tabs[] for details.
 
 ## Structure of a test
 
