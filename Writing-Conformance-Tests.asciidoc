@@ -383,7 +383,7 @@ Find an old test that is similar, copy and rename, hack.
 A test in one of the testkits is not runable until it is linked to an
 actor/profile/transaction
 combination.
-See link:Test-collections-and-Conformance-tool-tabs[] for details.
+See link:Test-collections-and-Conformance-tool-tabs[here] for details.
 
 ## Structure of a test
 
