@@ -18,3 +18,7 @@ These are branches that have probably outlived their usefulness. They are listed
 | Moore         | 2018.05.10    | feature/imaging-test-documentation | Last WUSTL commits were 1/11/2017
 
 
+## Branches To Be Merged
+| Owner         | Date          | From Branch                       |  To Branch                       |Comments
+| ------------- | ------------- | --------------------------------- | --------------------------------- | ------------- |
+| Sunil         | 2018.05.17    | merge/sunil-dev6-sequoia435s3     | develop                           | Applied patch from Anne-Gaelle. Plus newer updates such as remap of XCQ/XCR transaction types in Sequoia test plans and bypass MU on response-message option. Replaced PicketLink with GazelleSts. To do: Some XUA usernames were deprecated, test plans using these XUA usernames will need to be removed/udpated with new user names. |
