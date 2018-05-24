@@ -1,0 +1,11 @@
+# Toolkit Hosting Requirements
+
+Java 8
+
+Tomcat 7 or later
+
+Linix or MAC or Windows
+
+The XDS Toolkit download is a single WAR file suitable for hosting
+on Tomcat.  For installation instructions see
+link:installing[here].

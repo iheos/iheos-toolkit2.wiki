@@ -389,11 +389,28 @@ See link:Test-collections-and-Conformance-tool-tabs[here] for details.
 
 ### Order of section execution
 
+Subdirectories within a test definition hold section definitions.  The full requirements
+for a test section are:
+
+* Directory inside a test directory
+
+* Section directory contains testplan.xml and readme.txt files
+
+* Test's index.idx file contains name of section directory
+
+The order of section directory names in index.idx determines order of execution.
+
 ## Structure of a section
+
+* testplan.xml file
+
+* reademe.txt file
+
+* Other files referenced by testplan.xml
 
 ### Order of step execution
 
-## Structure of a step
+Steps are executed in the order they are coded in the testplan.xml file.
 
 ## Sharing values between test steps
 

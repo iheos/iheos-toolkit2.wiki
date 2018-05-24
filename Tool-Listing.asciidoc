@@ -1,0 +1,80 @@
+# Tool Listing
+
+This is an index of the tools hosted in XDS Toolkit. Toolkit
+hosts several types of tools.
+
+## Administration and configuration
+
+link:Tool-Toolkit-Configuration[Toolkit Configuration] - general configuration
+
+link:Tool-System-Configuration[System Configuration] - SUT configuration
+
+link:Tool-Patient-ID-Manager[Patient ID Manager]
+
+link:Tool-Repository-Listing[Repository Listing]
+
+link:Tool-Connectathon-Tools[Connectathon Tools]
+
+## Query tools
+
+These tools offer a user interface in front of a
+Query or Retrieve type function.
+
+link:Tool-Find-Documents[Find Documents] - FindDocuments query - works with Registries
+and Gateways (XDS and XCA) but offers only a minimal set of parameters.
+
+link:Tool-Find-Documents-All[Find Documents (All Parameters)] - FindDocuments Query -
+supports all parameters but only in an XDS environment.
+
+link:Tool-FindDocuemntsByRefId[Find Documents by RefId]
+
+link:Tool-MPQ-FindDocuments[Multi-Patient Query]
+
+link:Tool-GetDocuments[GetDocuments Query]
+
+link:Tool-GetRelated[GetRelated Query]
+
+link:Tool-FindFolders[FindFolders Query]
+
+link:Tool-GetFolders[GetFolders Query]
+
+link:Tool-GetFolder-and-Contents[GetFolderAndContents Query]
+
+link:Tool-GetSubmissionSet-and-Contents[GetSubmissionSetAndContents Query]
+
+link:Tool-GetAll[GetAll Query]
+
+link:Tool-Retrieve-Documents[Retrieve Documents]
+
+link:Tool-Retrieve-Imaging-Document-Set[Retrieve Imaging Document Set]
+
+link:Tool-FHIR-Search[FHIR Search]
+
+
+## Submission tools
+These tools offer canned content that can be useful for loading a system.
+
+link:Tool-XDS-Register[XDS Register transaction]
+
+link:Tool-XDS-Provide-and-Register[XDS Provide and Register transaction]
+
+link:Tool-XDR-Provide-and-Register[XDR Provide and Register transaction] - same
+transaction as above but targets a Document Recipient.
+
+link:Tool-Submit-Resource[Submit Resource] - submit canned FHIR resource
+
+
+## Conformance testing
+There is only one conformance testing tool but it is really a full ecosystem of
+conformance testing capabilities.  See the details for the Profile/Actor/Transaction
+coverage of this tool.
+
+link:Tool-Conformance-Tool[Conformance Tool]
+
+
+## Simulators
+
+link:Tool-Simulator-Manager[Simulator Manager]
+
+link:Tool-Simulator-Log-Viewer[Simulator-Log-Viewer]
+

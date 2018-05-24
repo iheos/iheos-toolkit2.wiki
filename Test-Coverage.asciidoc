@@ -1,0 +1,31 @@
+# XDS Toolkit Test Coverage
+
+XDS Toolkit include tests and tools for Document Sharing
+profiles in IHE ITI and Radiology committees.
+
+## ITI Profiles
+
+XDS.b
+
+XDS.b/Metadata Update option
+
+XDS.b/Multi-Patient Query option
+
+XDS.b/On-Demand option
+
+XUA as applied to XDS and XCA
+
+XCA
+
+XCA/On-Demand option
+
+XDR
+
+XDM
+
+MHD
+
+
+## Radiology Profiles
+
+XDS-I
