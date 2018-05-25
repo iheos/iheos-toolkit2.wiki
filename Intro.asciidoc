@@ -1,3 +1,5 @@
+:toc:
+
 # Introduction to XDS Toolkit
 
 XDS Toolkit is an open source tool collection supporting IHE Document Sharing profiles.
