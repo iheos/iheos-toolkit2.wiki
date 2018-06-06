@@ -3,7 +3,7 @@
 | ------------- | ------------- | ---------------------------- | ------------- |
 | Moore         | 2017.03.17    | feature/xcai-orchestration   | To test an Imaging Document Consumer in XCA-I. No code has been integrated into develop or master.
 | Moore         | 2017.12.06    | bugfix/imaging-342           | Created for this specific bug. Need to confirm the fix has been pulled over into master.
-| Moore         | 2018.06.05    | feature/ids-conformance-orchestration | When testing Imaging Document Source, create separate Repository and Registry simulators rather than a combined RR simulator. This branch is ready to be merged onto develop. See Merge list below.
+| Moore         | 2018.06.05    | feature/exclude-identifier | New feature allows you to add to <AssignUuids> element in testplan.xml to tell toolkit to not generate an identifier for this specific entry.
 
 ## Branches To Be Deleted
 These are branches that have probably outlived their usefulness. They are listed here and should be reviewed to determine if they should actually be deleted and/or merged back in.
@@ -23,4 +23,4 @@ These are branches that have probably outlived their usefulness. They are listed
 | Owner         | Date          | Status | From Branch                       |  To Branch                       |Comments
 | ------------- | ------------- | -------| --------------------------------- | --------------------------------- | ------------- |
 | Sunil         | 2018.05.22    | Merged | merge/sunil-dev6-sequoia435s3     | develop                           | Applied patch from Anne-Gaelle. Plus newer updates such as remap of XCQ/XCR transaction types in Sequoia test plans and bypass MU on response-message option. Replaced PicketLink with GazelleSts. To do: Some XUA usernames were deprecated, test plans using these XUA usernames will need to be removed/udpated with new user names. |
-| Steve         | 2018.06.06    | Waiting | feature/ids-conformance-orchestration | develop                | Orchestration for testing Imaging Document Source used to create a single Registry/Repository simulator. This caused some issues when searching for Provide and Register transactions. Now create separate simulators.
+| Steve         | 2018.06.06    | Waiting | feature/exclude-identifier | develop                | New feature allows you to add to <AssignUuids> element in testplan.xml to tell toolkit to not generate an identifier for this specific entry.
