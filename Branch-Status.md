@@ -23,6 +23,5 @@ These are branches that have probably outlived their usefulness. They are listed
 ## Branches To Be Merged
 | Owner         | Date          | Status | From Branch                       |  To Branch                       |Comments
 | ------------- | ------------- | -------| --------------------------------- | --------------------------------- | ------------- |
-| Sunil         | 2018.05.22    | Merged | merge/sunil-dev6-sequoia435s3     | develop                           | Applied patch from Anne-Gaelle. Plus newer updates such as remap of XCQ/XCR transaction types in Sequoia test plans and bypass MU on response-message option. Replaced PicketLink with GazelleSts. To do: Some XUA usernames were deprecated, test plans using these XUA usernames will need to be removed/udpated with new user names. |
 | Steve         | 2018.06.06    | Waiting | feature/exclude-identifier | develop                | New feature allows you to add to <AssignUuids> element in testplan.xml to tell toolkit to not generate an identifier for this specific entry.
 | Steve         | 2018.06.06    | Waiting | feature/fix-imaging-simulators | develop                | Previous feature to separate Repository/Registry for testing Imaging Document Source was flawed. This branch repairs that and makes the search for transactions more stable.
