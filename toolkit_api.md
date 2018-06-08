@@ -18,7 +18,8 @@ The API is initialized with the location of the supporting toolkit installation.
 
     http://hostname:port/xdstools2
 
-
+## Runtime Dependencies
+As of Toolkit version 6.3.4, here are the dependencies for using the API.  First, the main module for the API is [toolkit-api](https://github.com/usnistgov/iheos-toolkit2/blob/v6.3.4/toolkit-api/pom.xml). To know versions for external modules look at module [tk-deps](https://github.com/usnistgov/iheos-toolkit2/blob/v6.3.4/tk-deps/pom.xml).
 
 
   

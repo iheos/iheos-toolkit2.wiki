@@ -1,0 +1,45 @@
+# Toolkit Configuration
+
+Publicly available simulator configuration.
+
+For users of the old Public Registry, the replacement service is a simulator that combines
+Responding Gateway/Registry/Repository simulators.
+The logs for this simulator collection are public (everyone
+can see your submitted data). If you want to keep your data private, generate your own
+private Test Session and create a simulator in that Test Session.
+
+[width="100%",options="header"]
+|=========================================================
+|Transaction |TLS |Non-TLS
+
+|Provide and Register
+|https://hit-dev.nist.gov:12091/xdstools/sim/default__rg/rep/prb
+|http://hit-dev.nist.gov:12090/xdstools/sim/default__rg/rep/prb
+
+|Retrieve
+|https://hit-dev.nist.gov:12091/xdstools/sim/default__rg/rep/ret
+|http://hit-dev.nist.gov:12090/xdstools/sim/default__rg/rep/ret
+
+|Register
+|https://hit-dev.nist.gov:12091/xdstools/sim/default__rg/reg/rb
+|http://hit-dev.nist.gov:12090/xdstools/sim/default__rg/reg/rb
+
+|Stored Query
+|https://hit-dev.nist.gov:12091/xdstools/sim/default__rg/reg/sq
+|http://hit-dev.nist.gov:12090/xdstools/sim/default__rg/reg/sq
+
+|Multi-Patient Query
+|https://hit-dev.nist.gov:12091/xdstools/sim/default__rg/reg/mpq
+|http://hit-dev.nist.gov:12090/xdstools/sim/default__rg/reg/mpq
+
+|Update
+|https://hit-dev.nist.gov:12091/xdstools/sim/default__rg/reg/update
+|http://hit-dev.nist.gov:12090/xdstools/sim/default__rg/reg/update
+|=========================================================
+
+[width="100%"]
+|=========================================================
+|repositoryUniqueId|1.1.4567332.1.2
+|homeCommunityId|urn:oid:1.1.4567334.1.1
+|Patient Identity Feed V2 Port|Not availble through Firewall
+|=========================================================
