@@ -17,8 +17,8 @@ in the user interface code running in the browser. It has no server side element
 
 The test engine is the server side engine for running and evaluating tests.  Test definitions are stored a testkit.  A
 testkit is a directory containing test definitions.  There is a main testkit that resides in the toolkit WAR file which
-contains all the tests delivered with toolkit.  Users can create their own tests in a testkit that resides in the
-External Cache.
+contains all the tests delivered with toolkit.  Users can create their own tests in a link:Testkit[Testkit] that resides in the
+link:External-Cache[External Cache].
 
 The test engine implements an actor, or part of an actor, that initiates a transaction. So the focus of the test engine
 is to send a transaction, receive the response, and grade the response. A transaction can be coded so that it depends
@@ -34,7 +34,8 @@ a simulator is a server and the test engine is a client. Each simulator implemen
 simulator implements multiple actors is it because it is convenient, from a testing perspective, to do so.
 
 A simulator, once created, is always running as long as toolkit is running.  All simulator state is kept in the
-filesystem (external cache/simdb).
+filesystem (external cache/simdb). Simulators are not destroyed when Toolkit is stopped.  They will resume
+operation as soon as Tookit is restarted - usually by starting Tomcat.
 
 ### Orchestration
 
@@ -48,27 +49,39 @@ The term orchestration comes of out the literature on Service Oriented Architect
 the coordination and arrangement of multiple services exposed as a single aggregate service. The multiple services
 are the test engine and collection of simulators. Together they construct the test environment around the SUT.
 
-Within the conformance tool, this environment initialization is performed automatically given the actor type. The
+Within the conformance tool, this environment initialization is performed automatically given the actor type and
+possibly option selected. The
 initialization includes building supporting simulators, sending Patient Identity Feed messages to Registry
-actors (either simuulator or SUT), and sending messages that load test data.
+actors (either simuulator or SUT), and sending messages that load known test data.
 
 
 ## Test Engine - writing a test
 
 ### Structure of a test
 
-A single test is composed of three layers: step, section, and test.
+A single test is known by its ID and is composed of three layers: step, section, and test.
 
-A step is the sending of a single transaction. A step specifies this along with detail of how to send the transaction.
+A step is the sending of a single transaction. A step cannot be executed independently.  It is always part
+of a section and can only be run by running the section.
 
 A section is a collection of steps and the order they are to be executed in. When a section is run it attempts
 to run all of its steps. A section terminates when all of
-its steps have been run or one of the steps terminates with an error. A section may be executed independently of
-other sections in the test. Of course this assumes that the section does not depend on the output of another section.
-If a section is dependent on the output of another section and that section has not been run then this section
-will fail.
+its steps have been run or one of the steps terminates with an error.
 
-A test is a collection of sections and the order they will be executed.
+We recommend test authors create test sections containing only a single step.  It displays better in the UI that way.
+If there are two steps (transactions) that must always be executed together that is a good reason to have multiple
+steps in a section.
+
+A section may be executed independently of
+other sections in the test but may be written to be dependent on other sections. An example of this
+dependency is to have the first section submit data and then the second section retrieve that data. Without the
+first the second must fail.
+
+
+A test is a collection of sections and the order they will be executed. Typically a test has an easy to describe
+purpose. This purpose will be displayed in the UI for the user.  Sections are the step-wise implementation of that
+purpose.  It is expected that the sections will only be understood by the user once they comprehend the purpose of
+the test.
 
 ### Content of a test
 
@@ -81,6 +94,16 @@ A test is a directory with the following contents:
 * readme.txt (file)
 * index.idx (file)
 * section (directory)
+
+For example:
+
+    The Test/
+        readme.txt
+        index.idx
+        section1/
+        section2/
+
+The directory name *The Test* is the test ID and will be displayed in the UI.
 
 #### Readme.txt
 
@@ -95,16 +118,68 @@ test bar is clicked.
 The one line title, line 1, is interpreted as plain text. The rest of the file is interpreted as either
 a small subset of Markdown or HTML. The format is determined by examining the file.
 
+Example:
+
+    15800/
+       readme.txt
+
+with
+
+.readme.txt
+----
+DocumentEntry Update
+
+Tests ability of Registry to accept a metadata update which changes a few simple
+attributes of a DocumentEntry. This exercises the basic operation
+of the Update DocumentEntry Metadata operation as defined in section
+3.57.4.1.3.3.1 of the Metadata Update Supplement
+----
+
+generates
+
+image::Test15800.png[]
+
+on the UI
+
 #### index.idx
 
 This file specifies the order in which the sections are executed. The file is formatted as plain text.  Each
 line of the file contains one section name.
 
+Example:
+
+.index.idx
+----
+original
+update
+query_by_uniqueid
+----
+
+where line is the name of a  sub-directory holding that section.
+
 #### section
 
 This is a directory containing the description of a section.  Here _section_ is not the actual name but instead
 a description.  Each section is a directory and the directory name is the section name.  Index.idx contains these
-directory names.
+directory names. A test must contain at least one section.
+
+Example:
+
+.section original
+----
+original/
+  readme.txt
+  single_doc.xml
+  testplan.xml
+----
+
+Readme.txt is the documentation for the section.  It is different in that the first line is not special.
+The entire file is interpreted as Markdown or HTML.
+
+.Section display
+image::SectionDisplay.png[]
+
+testplan.xml is the execution instructions for the test.
 
 #### Other directory contents
 
@@ -179,13 +254,60 @@ most transactions do not use it.
 
 All instructions shown, other than Document, are required.
 
-### Things you need to understand
+Here is an example of connection between MetadataFile and Document elements.
 
-PID management
-UUID management
-SID management
-UID management
-Metadata attribute ordering
+[source,xml]
+----
+<Document id="Document01">filename</Document>   <!--1-->
+----
+<1> Element of TestPlan
+
+[source,xml]
+----
+<rs:SubmitObjectsRequest xmlns:rs="urn:oasis:names:tc:ebxml-regrep:registry:xsd:3.0">
+   <rim:LeafRegistryObjectList xmlns:rim="urn:oasis:names:tc:ebxml-regrep:rim:xsd:3.0">
+      <rim:ExtrinsicObject
+           id="Document01"     <!--1-->
+           objectType="urn:uuid:7edca82f-054d-47f2-a032-9b2a5b5186c1"
+           mimeType="text/plain">
+
+           ...
+
+       </rim:ExtrinsicObject>
+   </rim:LeafRegistryObjectList>
+</rs:SubmitObjectsRequest>
+----
+<1> Note the same ID - Document01
+
+### Metadata processing
+
+The metadata files in the Testkit are templates for real messages. Here is the processing that occurs
+before the message is sent on the wire.
+
+*Patient ID management* - Patient IDs are controlled by Orchestration using the UseId feature of Testplan. Basically
+a Patient Id is created and submitted via a Testplan in the orchestration process.  That Testplan publishes the
+ID via either UseId or Report mechanisms.  Testplans used in tests reference those Patient IDs.
+
+    Note: The term *Test*  is used in two different ways here.  A *Test* can be used as a utility to send data to
+    a system under test or simulator to generate an initial state.  In this case the Test is just really a utility
+    based on the Testplan and test engine as the interpreter of the Testplan. The
+    second form of the term Test is a real test - a challenge you want to succeed at - which is structurally
+    identical but has a different purpose. Of course this real test probably has some added assertions that validate
+    its operation.
+
+
+*UUID management* - by default the test engine sends the entryUUID attributes as they are coded in the Testplan.
+This can be changed by using the <AssignUuids/> instruction within the Test Step.  This instruction causes
+unique UUIDs to be generated and inserted into the submission.
+
+*SubmissionSet.sourceId management* - Toolkit has a single hardcoded sourceId that it uses in all submissions. This
+file is stored in the WAR file at toolkitx/xdstest/sourceid.txt
+
+*DocumentEntry.uniqueId management* - like with UUIDs, these values are uniquely generated at runtime.
+
+*Metadata attribute ordering* -  Metadata attributes (the content inside an ExtrinsicObject for example)
+are automatically sorted into Schema order before submission.  Also, many of the older templates are from the
+XDS.a era.  These will be automatically converted to XDS.b rules before sending.
 
 
 ### What transactions are offered?
@@ -201,7 +323,7 @@ All transactions inherit from Basic Transaction. It offers the following tags:
 content this is always XML.
 
 *AssignUuids* - By convention ebRIM metadata is authored with symbolic IDs that are
-eventually translated to UUIDs.  If this instruction is missing has value false the
+eventually translated to UUIDs by the receiving system.  If this instruction is missing or has value false the
 symbolic IDs are submitted as coded.  If true then UUIDs are generated and replace
 the ID attributes in a way consistent with ebRIM.
 
@@ -218,8 +340,37 @@ generated invalid/mis-formatted requests.
 A test can publish a name/value pair using Report.  A later test can consume this value
 using UseReport. If a UseReport instruction is executed referencing a test/section
 that has not been run (no log.xml file) then a test execution error occurs.
+Report is always coded inside a Transaction element (StoredQueryTransaction for example).
 
-*UseReport* -
+[source,xml]
+----
+<Report name="repuid" section="Result">
+            //*[local-name()='ExtrinsicObject']/*[local-name()='Slot'][@name='repositoryUniqueId']/*[local-name()='ValueList']/*[local-name()='Value']
+      </Report>
+----
+
+This generates a Report in the log file with the name *repuid*. To generate the value it scans the *Result* section
+of the log.xml file and runs the specified XPath to extract a value.
+
+*UseReport* - references a Report.  The value published in the Report is grabbed and inserted into the message
+being generated.
+
+[source,xml]
+----
+<UseReport
+     reportName="repuid" <!-- 1 -->
+     test="1111"         <!-- 2 -->
+     section="original"  <!-- 3 -->
+     step="original"     <!-- 4 -->
+     useAs="orig_uuid"/> <!-- 5 -->
+----
+<1> References a named report
+<2> Test the Report is to be found in (this attribute is optional - if missing it looks in the current test)
+<3> Test section to look in
+<4> Test step to look in
+<5> Text in the message template to be replaced.  This is sometimes coded as $name$ to make sure it is unique.
+The dollar signs are part of the name. When the replacement is done, only the XML element values and attribute
+values are scanned.
 
 *ParseMetadata* - If false no attempt is made to parse or interpret the metadata.  Default
 is true.
@@ -241,7 +392,7 @@ XDS.b rules.  XDS.a is deprecated and XDSb is now the default.
 *NoPatientId* - By default the specified Patient ID is inserted into all the necessary places. This instructions
 says don't alter the template this way.
 
-*WaitBefore* -
+*WaitBefore* - milliseconds of delay to pause before sending this transaction.
 
 #### HttpTransaction -
 

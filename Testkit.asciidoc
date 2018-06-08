@@ -1,0 +1,50 @@
+# Testkit
+
+## Definitions
+
+A Testkit is a collection of tests that can be run by the
+link:Conformance-Test-Tool[Conformance Tool]. Toolkit comes with an internal Testkit.  Private/local
+Testkits can be constructed and installed in the link:External-Cache[External Cache] as well.
+The internal Testkit resides at toolkitx/testkit.
+
+When multiple Testkits are installed, there is a defined search order when looking up a test by
+its name.
+
+A Testkit can be assigned to an link:Environment[Environment] which is shared by all
+link:Test-Session[Test Sessions] using that Environment. A Testkit can be assigned to a specific Test Session
+within an Environment as well. The following search order is used to locate a test by name:
+
+    My Test Session within my Environment
+    Default Test Session within My Environment
+    Default Test session in the default Environment
+    WAR (internal)
+
+The only Testkit that must exist the internal one in the WAR file.
+
+## Locations
+
+[options="header"]
+|=========================
+| Testkit | Location
+| My Test Session within my Environment | EC/environment/<environment>/testkits/<test session>/
+| Default Test Session within My Environment | EC/environment/<environment>/testkits/default/
+| My Test Session within my Environment | EC/environment/default/testkits/default/
+| WAR (internal) | toolkitx/testkit
+|=========================
+
+## Testkit structure
+
+[options="header"]
+|======================
+| Directory | Purpose
+| tests | tests
+| plugins | link:Test-Assertion-Plugins[Test assertion plugins]
+| testdata-registry | static test data used by the *XDS Register* tool
+| testdata-repository | static test data used by the *XDS Provide & Register* tool
+| testdata-xdr | static test data used by the *XDR Provide & Register* tool
+|======================
+
+## Indexing tests for the Conformance Tool
+
+See link:Test-collections-and-Conformance-tool-tabs[here] for details.
+

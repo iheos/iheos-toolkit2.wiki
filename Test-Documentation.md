@@ -1,5 +1,7 @@
 Writing test documentation for XDS Toolkit
 
+*This page is obsolete.  Please see [Writing-Conformance-Tests]() for the current stuff.*
+
 The documentation style documented here is meant to coordinate with the new Conformance Test Tool.
 
 ## Test structure
