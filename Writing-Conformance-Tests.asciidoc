@@ -381,10 +381,90 @@ is true.
 
 *UseId* - An older Report/UseReport mechanism that is only applied to IDs (UUID, uniqueId).
 
+The execution of a Testplan automatically generates a listing of the IDs that were automatically generated.
+This content is put in log.xml.  An example of the listing is:
+
+[source,xml]
+----
+      <AssignedPatientId>
+         <Assign
+               symbol="Document01"
+               id="P0608085456.4^^^&1.3.6.1.4.1.21367.13.20.1000&ISO"/>
+         <Assign
+               symbol="SubmissionSet01"
+               id="P0608085456.4^^^&1.3.6.1.4.1.21367.13.20.1000&ISO"/>
+      </AssignedPatientId>
+      <AssignedUids>
+         <Assign
+               symbol="Document01"
+               id="1.2.42.20180608085458.2"/>
+         <Assign
+               symbol="SubmissionSet01"
+               id="1.2.42.20180608085458.3"/>
+      </AssignedUids>
+      <AssignedSourceId>
+         <Assign
+               symbol="SubmissionSet01"
+               id="1.3.6.1.4.1.21367.4"/>
+      </AssignedSourceId>
+      <AssignedUuids>
+         <Assign
+               symbol="Document01"
+               id="urn:uuid:d72e4b81-9c21-41db-8129-8147b6f627d1"/>
+         <Assign
+               symbol="SubmissionSet01"
+               id="urn:uuid:8785810f-a83f-4737-8df2-c2972ca9a06f"/>
+         <Assign
+               symbol="ID_1358943916_2"
+               id="urn:uuid:aac6d649-6e52-4e79-8bb0-cf54aad8a2c2"/>
+         <Assign
+               symbol="ID_1358943916_1"
+               id="urn:uuid:6ff66b5b-7cc2-4808-99a6-e1164f7cc412"/>
+      </AssignedUuids>
+----
+
+To make use of one of these IDs code a UseId statement
+
+
+[source,xml]
+-----
+<UseId
+    testdir="../original"       <!-- 1 -->
+    id="Document01"             <!-- 2 -->
+    symbol="$uid$"              <!-- 3 -->
+    step="original"             <!-- 4 -->
+    section="AssignedUids"/>    <!-- 5 -->
+-----
+
+<1> Relative directory path (between this test/section and the test/section holding the log of the other test
+<2> The ID to extract from the other test
+<3> Symbol to replace in our test
+<4> Step in the other test
+<5> Section of the log output to pull the ID from
+
+
 *UseRepositoryUniqueId* - used in a Retrieve transaction.  Points to a step result/metadata
 where a repositoryUniqueId should be extracted for use in the Retrieve.
 
 *Assertions* - validations run on test results.
+
+[source,xml]
+----
+      <Assertions>
+        <DataRef file="THIS" as="output"/>   <1>
+        <Assert id="same_logicalId">         <2>
+               count(//*[local-name()='ExtrinsicObject'][@lid="orig_uuid"]) = 2    <3>
+        </Assert>
+      </Assertions>
+
+----
+
+<1> Use this DataRef statement as shown.  It indicates that the assertions reference content in the
+current log file.
+<2> Assert statement - the ID attribute shows up in the log and display so make the name helpful
+<3> XPath statement to evaluate against the <Result> section of the log.
+
+
 
 *XDSb* - Back when XDS.a was a thing, this instruction triggered SOAP and metadata element ordering according to
 XDS.b rules.  XDS.a is deprecated and XDSb is now the default.
@@ -439,20 +519,10 @@ says don't alter the template this way.
 
 ## Linking a test to an actor/option for the Conformance tool
 
-## Conformance tool
 
-### Transaction definitions
+Tests are composed as described above.  To make a test appear in the Conformance tool you must code what
+Profile/Actor/Transaction(2) the test applies to. This is described link:Test-collections-and-Conformance-tool-tabs[here].
 
-### Actor definitions
-
-### Test definitions
-
-### Actor
-
-Test writing
-Adding tests to the conformance tool
-Extending the test client
-Extending the conformance tool
 
 ## Designing/writing a test
 
@@ -529,57 +599,6 @@ Conformance Tool makes this test engine concept go the way of the dodo.
 
 Find an old test that is similar, copy and rename, hack.
 
-## Linking a test into the conformance tool
-
-A test in one of the testkits is not runable until it is linked to an
-actor/profile/transaction
-combination.
-See link:Test-collections-and-Conformance-tool-tabs[here] for details.
-
-## Structure of a test
-
-### Order of section execution
-
-Subdirectories within a test definition hold section definitions.  The full requirements
-for a test section are:
-
-* Directory inside a test directory
-
-* Section directory contains testplan.xml and readme.txt files
-
-* Test's index.idx file contains name of section directory
-
-The order of section directory names in index.idx determines order of execution.
-
-## Structure of a section
-
-* testplan.xml file
-
-* reademe.txt file
-
-* Other files referenced by testplan.xml
-
-### Order of step execution
-
-Steps are executed in the order they are coded in the testplan.xml file.
-
-## Sharing values between test steps
-
-Pub-sub model
-
-## Patient ID management
-
-## Object ID management
-
-## How tests are organized within the Conformance Tool
-
-### Actors
-
-### Options
-
-### Tests
-
-### SUT initialization
 
 ## Defining a new actor
 
@@ -591,15 +610,3 @@ Pub-sub model
 
 ## Linking a test to a actor/option
 
-## Writing a test step
-
-## Where to put documentation
-
-## Relationship between actors in conformance tool and simulators
-
-## Buiding your own Testkit
-
-## Writing assertions
-
-Assertions are validations run at the end of a test step.
-See link:Writing_Assertions[].
