@@ -3,8 +3,7 @@
 | ------------- | ------------- | ---------------------------- | ------------- |
 | Moore         | 2017.03.17    | feature/xcai-orchestration   | To test an Imaging Document Consumer in XCA-I. No code has been integrated into develop or master.
 | Moore         | 2017.12.06    | bugfix/imaging-342           | Created for this specific bug. Need to confirm the fix has been pulled over into master.
-| Moore         | 2018.06.06    | feature/exclude-identifier | New feature allows you to add to <AssignUuids> element in testplan.xml to tell toolkit to not generate an identifier for this specific entry.
-| Moore         | 2018.06.06    | feature/fix-imaging-simulators | Previous feature to separate Repository/Registry for testing Imaging Document Source was flawed. This branch repairs that and makes the search for transactions more stable.
+| Moore         | 2018.06.06    | feature/client-ciphers      | Add toolkit properties to specify the set of allowable cipher suites when initiating a SOAP transaction.
 
 ## Branches To Be Deleted
 These are branches that have probably outlived their usefulness. They are listed here and should be reviewed to determine if they should actually be deleted and/or merged back in.
@@ -21,7 +20,6 @@ These are branches that have probably outlived their usefulness. They are listed
 
 
 ## Branches To Be Merged
-| Owner         | Date          | Status | From Branch                       |  To Branch                       |Comments
-| ------------- | ------------- | -------| --------------------------------- | --------------------------------- | ------------- |
-| Steve         | 2018.06.06    | Waiting | feature/exclude-identifier | develop                | New feature allows you to add to <AssignUuids> element in testplan.xml to tell toolkit to not generate an identifier for this specific entry.
-| Steve         | 2018.06.06    | Waiting | feature/fix-imaging-simulators | develop                | Previous feature to separate Repository/Registry for testing Imaging Document Source was flawed. This branch repairs that and makes the search for transactions more stable.
+| Owner         | Date          | Status | From Branch                       |  To Branch      |Comments
+| ------------- | ------------- | -------| --------------------------------- | --------------- | ------------- |
+| Steve         | 2018.06.13    | Waiting | feature/client-ciphers           | develop  |      | Add toolkit properties to specify the set of allowable cipher suites when initiating a SOAP transaction.
