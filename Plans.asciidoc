@@ -49,6 +49,9 @@ properly indexed, and extended in many ways.
 
 *Integrate new Metadata Update and RMD tests*
 
+*Introduce pluggable assertions to both Test Client and Simulators* - this will allow Test Developers to customize
+both ends.
+
 *Upgrade to use NEW Gazelle SAML Assertion generator* - got to keep up
 
 *Other duties as assigned*
