@@ -1,5 +1,7 @@
 # XDS Toolkit
 
+[[What is XDS Toolkit?|what-is]]
+
 [[Profile Coverage]]
 
 [[Testing Methodology]]
@@ -8,7 +10,7 @@
 
 [[Tool Descriptions|tooldocs]]
 
-[[Downloads]]
+[Downloads/Releases](https://github.com/usnistgov/iheos-toolkit2/releases)
 
 [[Installation]]
 
@@ -20,20 +22,21 @@
 
 [[Relation to IHE and Gazelle]]
 
-[[Release Schedule]]
-
 [[Testing Capabilities]]
 
 [[FAQ]]
 
-[[Developer's blog|blog]]
 
 [[FHIR Work]]
 
 [[MHD Testing Architecture]]
 
-[[Plans and Versions]]
 
 [Home page/Internet installation](https://ihexds.nist.gov)
 
+[[Developer's blog|blog]]
+
+[[Plans and Versions]]
+
+[[Release Schedule]]
 
