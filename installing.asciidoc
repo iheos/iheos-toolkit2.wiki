@@ -1,3 +1,5 @@
+:toc:
+
 # Installing Toolkit
 
 ## Download
@@ -6,7 +8,7 @@ The downloads are found at https://github.com/usnistgov/iheos-toolkit2/releases.
 
 ## System set up
 
-You will need Java version 7 or later and Tomcat version 7 or later. Java 8 is preferred. 
+Java version 8 and Tomcat version 7 or later. We run on Tomcat 8.
 
 **Version 4**: As of Version 4 our development environment is Oracle Java 8 and Tomcat 7.
 
@@ -74,55 +76,43 @@ TLS configuration will be discussed separately.  It is a little more involved.
 
 ## Auto-install of codes.xml and certificates
 
-As of Version 4 Toolkit is distributed with the most recent version of codes.xml and its certificate for Pre-Connectathon and Connectathon testing. These are kept in an environment named *default*. This environment will be automatically installed by Toolkit the first time it boots.  It will not over-write an existing environment named *default*.  If you already have an environment named *default* delete or rename it and restart Tomcat. The new *default* environment will be installed.
+As of Version 4 Toolkit is distributed with the most recent version of codes.xml and its certificate for Pre-Connectathon
+and Connectathon testing. These are kept in an environment named *default*. This environment will be automatically installed
+by Toolkit the first time it boots.  It will not over-write an existing environment named *default*.  If you already
+have an environment named *default* delete or rename it and restart Tomcat. The new *default* environment will be installed.
+
+Note: the auto install of the certificate will only affect Toolkit as client.  When using simualtors (Toolkit as server)
+it is also necessary to configure Tomcat.
 
 ## Configuring Tomcat
 
-If you are not using TLS then Tomcat requires no configuration.
+If you are not using TLS then Tomcat requires no configuration. Just update toolkit.properties with the non-TLS
+port from Tomcat.
 
-## Configuring Tomcat for TLS
+## Configuring for TLS
 
-Within the Tomcat installation edit the file
+Toolkit acts as a client, initiating connectations, and as a server, accepting connections.  Client and server
+must be individually configured for TLS.
 
-    conf/server.xml
+### Client TLS configuration
 
-In Tomcat a Connector is a construct that links a port to a configuration.  Since a non-TLS port and a TLS port are needed we need two Connectors.
+Assuming you are using the *default* Environment, the Java Keystore is stored at
 
-For TLS we use the following (Tested on Tomcat 8/Java 8/Ubuntu)
+----
+    ExternalCache/environment/default/keystore/keystore
+----
 
--------
-<Connector port="8443"
-          protocol="org.apache.coyote.http11.Http11NioProtocol"
-           maxThreads="150" minSpareThreads="25" 
-           enableLookups="false" disableUploadTimeout="true"
-           acceptCount="100" scheme="https" secure="true"
-           clientAuth="true" sslProtocol="TLS"
-           SSLEnabled="true"
-           ciphers="TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA"
-       keystoreFile="/home/bill/ec/environment/cat/keystore/keystore"
-           keystorePass="changeit"
-       truststoreFile="/home/bill/ec/environment/cat/keystore/keystore"
-           truststorePass="changeit" />
+with the keystore password saved in
 
--------
+----
+    ExternalCache/environment/default/keystore/keystore.properties
+----
 
-The actual port number used is not important as long as: it is the only Connector configuration for that port and this port number is configured into the Toolkit configuration.
+When Toolkit automatically builds the default External Cache, the keystore for IHE Connectathon testing is installed.
+These certs are issued by the IHE Gazelle CA.  If you need to install a different cert then do that in a different
+Environment.
 
-The important parts of this configuration are:
-* clientAuth - true means bi-directional authentication which is required for ATNA
-* scheme="https"
-* sslProtocol="TLS"
+### Server TLS configuration
 
-We configure the ciphers shown because one is known to work on Windows and the other is known to work on MAC and Linux.  Project that you are engaged may have different requirements here.
+See link:Tomcat-SSL-configuration-for-HTTPS[here] for instructions.
 
-The keystoreFile and truststoreFile, along with the passwords, link the Connector to certificates stored on your machine. The locations shown in the above example are from my development machine.  The keystore installed in the External Cache (as shown) is used for outgoing TLS connections. I link the Tomcat Connector to the same configuration file. Note that if your work requires testing with multiple certificates or cipher configurations then you should create multiple environments in your External Cache and link a Tomcat Connector to each.  Remember that each Connector requires a unique port.
-
-## Configuring Tomcat for non-TLS
-
-I use the default non-TLS configuration that comes with Tomcat.
-
----------
-<Connector port="8080" protocol="HTTP/1.1"
-               connectionTimeout="20000"
-               redirectPort="8443" />
----------
