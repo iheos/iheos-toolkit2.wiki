@@ -1,9 +1,5 @@
-:toc:
+# What is XDS Toolkit
 
-## External Cache
-
-## Environment
-
-## Test Session
-
-## Simulator
+XDS Toolkit is a collection of test tools focused on the Document Sharing collection of profiles published by Integrating
+the Healthcare Environment (link:ihe.net[IHE]). Toolkit is developed by the National Institute of Standards and Technology
+(link:nist.gov[NIST]).  The software contained is open source, in the public domain, and not covered by copyright.
