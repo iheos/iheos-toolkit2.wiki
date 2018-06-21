@@ -1,20 +1,39 @@
 # XDS Toolkit
 
-[[FAQ]]
+[[Profile Coverage]]
 
-[[Documentation for individual tools|tooldocs]]
+[[Testing Methodology]]
+
+[[Security]]
+
+[[Tool Descriptions|tooldocs]]
+
+[[Downloads]]
+
+[[Installation]]
+
+[[Code System Management]]
+
+[[Operating Modes]]
+
+[[Logging]]
+
+[[Relation to IHE and Gazelle]]
+
+[[Release Schedule]]
+
+[[Testing Capabilities]]
+
+[[FAQ]]
 
 [[Developer's blog|blog]]
 
 [[FHIR Work]]
 
-[[Version 5.0 Release Notes]]
-
-[[MHD Release Notes 5.0]]
-
 [[MHD Testing Architecture]]
 
-[[MHD Testing Notes]]
-
 [[Plans and Versions]]
+
+[Home page/Internet installation](https://ihexds.nist.gov)
+
 
