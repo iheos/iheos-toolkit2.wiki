@@ -1,0 +1,17 @@
+# Release Schedule
+
+Our main releases are:
+
+November 1 - start of North American Pre-Connectathon testing season
+
+Mid January - start of North American Connectathon
+
+Late January - post-Connectathon updates
+
+February 1 - start of European Pre-Connectathon testing season
+
+Mid April - start of European Connectathon
+
+Late April - post Connectathon updates
+
+CAS - as needed

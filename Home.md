@@ -6,13 +6,15 @@
 
 [[Testing Methodology]]
 
+[[Toolkit Structure]]
+
 [[Security]]
 
 [[Tool Descriptions|tooldocs]]
 
 [Downloads/Releases](https://github.com/usnistgov/iheos-toolkit2/releases)
 
-[[Installation]]
+[[Installation|installing]]
 
 [[Code System Management]]
 
@@ -23,6 +25,8 @@
 [[Relation to IHE and Gazelle]]
 
 [[Testing Capabilities]]
+
+[[Test Writing Guide]]
 
 [[FAQ]]
 
@@ -36,7 +40,7 @@
 
 [[Developer's blog|blog]]
 
-[[Plans and Versions]]
+[[Plans]]
 
 [[Release Schedule]]
 
