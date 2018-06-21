@@ -32,14 +32,14 @@ correct.
 
 ## Environment
 
-An environment defines the, well, testing environment.  This includes code management, TLS certificates, locally written
+An environment defines the, well, testing environment.  This includes clinical code management, TLS certificates, locally written
 tests, and frequently used Patients. An installation can have multiple environments defined. Why have a second
-(or third) environment?  You need a second environment if you have:  multiple code sets, certificates from multiple
+(or third) environment?  You need a second environment if you have:  multiple code sets or certificates from multiple
 CAs.
 
 ## Test Session
 
-A Test Session is a type of light weight user definition. A user can own multiple Test Sessions.  They are not tied
+A Test Session is a type of light weight user definition. A real user can own multiple Test Sessions.  They are somewhat tied
 to authentication. A user wants multiple Test Sessions if he is testing multiple devices and wants to keep the
 test results separate.
 
