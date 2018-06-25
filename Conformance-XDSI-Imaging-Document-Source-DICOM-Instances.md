@@ -10,7 +10,7 @@ There are two classes of tests. Both submission tests and retrieval tests are de
 The Imaging Document Source is given multiple imaging studies and asked to create and submit the DICOM KOS object for each imaging study. The tests require that one KOS object is submitted per imaging study. Once the KOS objects are submitted, the validation software reviews the submitted files and tests both the XDS.b metadata associated with each file as well as the content of the KOS objects themselves.
 
 ### Retrieval Tests
-The retrieval tests rely on the same image sets used for the submission tests. As part of the submission process, the Imaging Document Source would naturally make those images available for retrieval through RAD-55 (WADO), RAD-69 (SOAP) or RAD-16 (DICOM Retrieve).
+The retrieval tests rely on the same image sets used for the submission tests. As part of the submission process, the Imaging Document Source would naturally make those images available for retrieval through RAD-55 (WADO) or RAD-69 (SOAP). Tests for RAD-16 transactions (DICOM Retrieve) have been removed in the 2018 version.
 
 There are tests in this category that send retrieve requests and expect the Imaging Document Source under test to return the images successfully. There are also tests in this category that exercise error conditions such as missing UIDs in the request.
 
