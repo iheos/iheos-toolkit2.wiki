@@ -1,4 +1,4 @@
-# Branch usage
+# Building and Releasing
 
 ## Master
 
