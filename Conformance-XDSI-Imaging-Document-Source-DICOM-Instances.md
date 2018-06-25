@@ -24,7 +24,7 @@ There are also patient identifiers for the Affinity Domain defined for the testi
 The tests do not expect you to place the Affinity Domain patient identifier inside the DICOM images.
 
 ### Before Test Execution
-1. Retrieve the set of test images: [ftp://ftp.ihe.net/Connectathon/test_data/RAD-profiles/Image_Sharing_data_sets/IDS-test-images-20170122.zip](ftp://ftp.ihe.net/Connectathon/test_data/RAD-profiles/Image_Sharing_data_sets/IDS-test-images-20170122.zip). You will not need to import all of them. The test instructions will tell you which imaging studies you will need to submit as part of testing.
+1. Retrieve the set of test images: [ftp://ftp.ihe.net/Connectathon/data_sets/xds-i_2018/ids_2018.zip](ftp://ftp.ihe.net/Connectathon/data_sets/xds-i_2018/ids_2018.zip). You will not need to import all of them. The test instructions will tell you which imaging studies you will need to submit as part of testing.
 1. Access the XDSToolkit server that is designated for testing imaging actors.
 
     + For Connectathons, use http://xds-imaging-tools
