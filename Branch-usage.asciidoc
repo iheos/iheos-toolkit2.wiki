@@ -1,0 +1,73 @@
+# Branch usage
+
+## Master
+
+All releases are cut off of master branch.  No actual work is done here.  Merges to this branch come from
+bug fix branches or develop.
+
+## Bugfix
+
+Small production bug fixes are worked
+on bug fix oriented branches made off of master and named bugfix/whatever. When complete these are merged back
+on to master and the release number is advanced.  According to Semanic Versioning, version numbers are formatted
+MAJOR.MINOR.BUGFIX so a bugfix release increases the BUGFIX element of the version number.
+
+## Develop
+
+New development work is focused on the develop branch.  But little actual work is done here.  New features are worked on
+feature branch named with the prefix feature/.  These are merged onto develop only when they individually pass
+Integration Tests.  The "merge to develop" process is:
+
+* Complete new feature development work on feature/* branch.
+* Successfully run unit and integration tests.
+* Merge onto develop and delete the feature/* branch.
+* Rerun the unit and integration tests.
+* Push merge to GitHub.
+
+## Preparing a release
+
+All new release material is on the develop branch.  Merge onto master.  Back on develop advance version number to the
+next SNAPSHOT version number.  Do this with
+
+----
+    sh update-version. MAJOR.MINOR.PATCH[-SNAPSHOT]
+----
+
+This is run in the project root directory.  This updates all POM files. Commit these changes for later.
+
+On the master branch also run update-version but with the release version.  This will usually just remove the -SHAPSHOT.
+Commit these changes.
+
+Re-run all unit and integration tests and manually test the user interface.  Commit any changes.  If any fixes were made
+determine whether they belong on develop.  If they do merge, cherry pick the change set back to develop.
+
+## Making a release
+
+Run the script
+
+----
+    sh build-relese.sh <type>
+----
+
+Where type is a name found in the properties directory.  Each sub-directory under properties/ holds a toolkit.properties
+file.  This selection will cause this configuration file to be placed in the resulting WAR file.
+
+If this script fails complaining about Offline mode and not having access to updates then.
+
+----
+    cd xdstools2
+    mvn site
+----
+
+This will update the site preparation JARs.  It will probably never complete - it does way to much work.  After a while
+just stop it.  Remember the first thing it will do is update JARS that it needs so you don't have to wait very long.
+Then go back to the previous sh build-release.  It should complete this time with *BUILD SUCCESS* displayed at the end.
+Ignore the stack traces.  There are a lot of automatic features we do not use and do not have properly configured.
+
+This will produce
+
+----
+    xdstools2/target/xdstoolsMAJOR.MINOR.PATCH.war
+----
+
+This file can be uploaded to GitHub as part of the release process.
