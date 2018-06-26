@@ -46,11 +46,11 @@ The following properties are managed through the Toolkit configuration tool.
 
 **Cas_mode** - special restrictive mode for CAS operations. Value is true/false.  If set to true then Multiuser_mode must be true.
 
-**Client_Cipher_Suites ** -
+**Client_Cipher_Suites ** - comma separated list of cipher suites that toolkit will use when initiating a TLS connection. If nothing is specified in this property, toolkit software defaults to whatever the Java Runtime Environment uses when it creates a socket connection. An example is: TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA
 
 **Enable_all_ciphers ** - 
 
-**Ignore_internal_testkit ** -
+**Ignore_internal_testkit ** - This should be set to false for production environments. When set to true, the toolkit will ignore test cases that are distributed with the toolkit WAR and will only include test cases that are added to the external cache.
 
 **Bypass_SecurityHeaderMuOnIncomingResponse ** -
 
