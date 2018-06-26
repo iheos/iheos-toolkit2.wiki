@@ -36,8 +36,6 @@ The following properties are managed through the Toolkit configuration tool.
 
 **Proxy_Port** - port number for the internal proxy.
 
-**Using_SSL** - ????
-
 **Multiuser_mode** - enables multiuser mode (true/false)
 
 **Nonce_size** - in multiuser mode this is the size of the Test Session ID generated. Default is 6.
@@ -47,3 +45,19 @@ The following properties are managed through the Toolkit configuration tool.
 **Default_Test_Session_is_Protected** - 
 
 **Cas_mode** - special restrictive mode for CAS operations. Value is true/false.  If set to true then Multiuser_mode must be true.
+
+**Client_Cipher_Suites ** -
+
+**Enable_all_ciphers ** - 
+
+**Ignore_internal_testkit ** -
+
+**Bypass_SecurityHeaderMuOnIncomingResponse ** -
+
+**Using_SSL** - ????
+
+**SSL_Port ** -
+
+**Sts_ActorName ** -
+
+**Sts_TpName ** -
