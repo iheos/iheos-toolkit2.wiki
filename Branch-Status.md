@@ -22,4 +22,5 @@ These are branches that have probably outlived their usefulness. They are listed
 ## Branches To Be Merged
 | Owner         | Date          | Status | From Branch                       |  To Branch      |Comments
 | ------------- | ------------- | -------| --------------------------------- | --------------- | ------------- |
-| Steve         | 2018.06.14    | Waiting | feature/cipher-handshake-failure | develop  |      | Catch and report exception for TLS handshake errors.
+| Steve         | 2018.06.14    | Waiting | feature/cipher-handshake-failure | develop         | Catch and report exception for TLS handshake errors.
+| Sunil         | 2018.06.27    | Completed | feature/prune-conformance-test-tabs  | develop   | Fix Issue #416 Prune actor types from static display. See Issue #420 for side effects.
