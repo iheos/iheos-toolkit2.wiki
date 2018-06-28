@@ -1,0 +1,56 @@
+:toc:
+
+# Operating Modes
+
+These are the key configuration parameters (toolkit.properties) for configuring the operate mode.  Documentation
+for each property is link:Toolkit-properties-help[here].
+
+----
+Default_Environment
+Gazelle_Config_URL
+Gazelle_testing_session
+Multiuser_mode
+Nonce_size
+Default_Test_Session
+Default_Test_Session_is_Protected
+Cas_mode
+Ignore_internal_testkit
+----
+
+## Single User
+
+This was the original and is the default configuration when Toolkit is downloaded and installed. This mode
+is appropriate for a private installation on a personal development machine.  There is a password required
+for viewing/updating the configuration and for saving a system configuration.  All other facilities are
+unrestricted.
+
+Configuration
+
+----
+Default_Environment = default              // this can be changed but this is the factory setting
+Gazelle_Config_URL                         // not used
+Gazelle_testing_session                    // not used
+Multiuser_mode = false
+Nonce_size                                 // not used
+Default_Test_Session = default             // this can be changed but this is the factory setting
+Default_Test_Session_is_Protected = false
+Cas_mode = false
+Ignore_internal_testkit = false            // usually the internal Testkit is the only one
+----
+
+
+## Multi user
+
+Multi user mode defines a level of authentication and adds restrictions on what a user can see and do.  This is the basis
+for Connectathon and CAS modes which introduce additional restrictions.
+
+The main focus of multi user mode is to prevent one user from viewing/modifying the data belonging to another user. The
+primary form of data m
+
+## Connectathon
+
+## CAS
+
+## Restricted Testkit
+
+## Public server
