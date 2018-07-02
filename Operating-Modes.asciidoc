@@ -24,6 +24,8 @@ This includes test logs and simulators. When using a mode other than single user
 test session IDs are secret - somewhat of a secret password that only the owner
 knows. You must know the test session ID to enter.
 
+Definitions for all configuration properties can be found [[Toolkit-properties-help|here]].
+
 
 
 ## Key properties
