@@ -16,6 +16,8 @@
 
 [[Installation|installing]]
 
+[[Configuring|Toolkit-properties-help]]
+
 [[Code System Management]]
 
 [[Operating Modes]]

@@ -41,6 +41,13 @@ The following properties are managed through the Toolkit configuration tool.
 **Nonce_size** - in multiuser mode this is the size of the Test Session ID generated. Default is 6.
 
 **Default_Test_Session** - in multiuser mode this is the Test Session the user is placed in when Toolkit is launched in their browser.
+This property must be configured when using multi user mode or CAS mode.  Toolkit
+will not launch properly otherwise.  The launch will fail early with the
+error message
+
+----
+ToolkitRuntimeException: In toolkit.properties: Multiuser_mode is true therefore Default_Test_Session must be set.
+----
 
 **Default_Test_Session_is_Protected** - 
 
