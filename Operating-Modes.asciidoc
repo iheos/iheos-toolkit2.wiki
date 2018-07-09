@@ -19,6 +19,8 @@ events.
 * CAS -  multi user extensions for Conformity Assessment testing. Users cannot create
 new user accounts and cannot select environment.
 
+* Internet - extension of multi user mode where UI is referenced through SSL.
+
 A user account in Toolkit is called a Test Session.  All data is owned by a Test Session.
 This includes test logs and simulators. When using a mode other than single user
 test session IDs are secret - somewhat of a secret password that only the owner
@@ -41,7 +43,11 @@ Default_Test_Session
 Default_Test_Session_is_Protected
 Cas_mode
 Ignore_internal_testkit
+Using_SSL
+SSL_Port
 ----
+
+# Modes
 
 ## Single User
 
@@ -62,6 +68,8 @@ Default_Test_Session = default             // not used
 Default_Test_Session_is_Protected = false
 Cas_mode = false
 Ignore_internal_testkit = false            // internal Testkit us usually enabled in single user
+Using_SSL = false                          // UI not running on SSL
+SSL_Port                                   // not used
 ----
 
 
@@ -103,6 +111,8 @@ Default_Test_Session = default             // this is a required parameter in mu
 Default_Test_Session_is_Protected = false
 Cas_mode = false
 Ignore_internal_testkit = false            // internal Testkit us usually enabled in single user
+Using_SSL = false                          // UI not running on SSL
+SSL_Port                                   // not used
 ----
 
 
@@ -146,6 +156,8 @@ Default_Test_Session = cat             // this is a required parameter in multi 
 Default_Test_Session_is_Protected = true
 Cas_mode = false
 Ignore_internal_testkit = false            // internal Testkit us usually enabled in single user
+Using_SSL = false                          // UI not running on SSL
+SSL_Port                                   // not used
 ----
 
 
@@ -156,6 +168,21 @@ CAS mode (short for Conformity Assessment) is a restricted form of multi user mo
 * Environment is not changeable or displayed
 
 * Admin access is required to create Test Sessions.
+
+# Other Features
+
+## Internet (user interface over https)
+
+This is multi user with the UI using SSL which means the Toolkit URL is https instead of http. Actually these
+properties can be mixed with any mode so this is really a feature and not a mode.
+
+Configuration
+
+----
+Using_SSL = true                          // UI running on SSL
+SSL_Port  = 8081                          // UI port for SSL (must align with Tomcat configuration)
+----
+
 
 ## Restricted Testkit
 

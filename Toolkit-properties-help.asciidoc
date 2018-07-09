@@ -61,9 +61,9 @@ ToolkitRuntimeException: In toolkit.properties: Multiuser_mode is true therefore
 
 **Bypass_SecurityHeaderMuOnIncomingResponse ** -
 
-**Using_SSL** - ????
+**Using_SSL** - set to true if the UI is running on SSL (true/false)
 
-**SSL_Port ** -
+**SSL_Port ** - if the UI is running on SSL this is the SSL port. Used to generate external HTTP references.
 
 **Sts_ActorName ** -
 
