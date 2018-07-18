@@ -23,5 +23,5 @@ These are branches that have probably outlived their usefulness. They are listed
 | Owner         | Date          | Status | From Branch                       |  To Branch      |Comments
 | ------------- | ------------- | -------| --------------------------------- | --------------- | ------------- |
 | Steve         | 2018.06.14    | Waiting | feature/cipher-handshake-failure | develop         | Catch and report exception for TLS handshake errors.
-| Sunil         | 2018.06.28    | In-progress |  merge/simConfig-ToolWrapper-dev-latest     | develop         | Fix Issue #421  Access SimConfig tool through URL. Fix Toolkit UI initialization (esp. Conformance Tool): ConfActor Place was loaded before Toolkit Sign-In Selector. Test session changed event fired from SignIn widget overwrote test session.
+| Sunil         | 2018.06.28    | In-progress | merge/simConfig-ToolWrapper-dev-latest     | develop         | Fix Issue #421  Access SimConfig tool through URL. Fix Toolkit UI initialization (esp. Conformance Tool): ConfActor Place was loaded before Toolkit Sign-In Selector. Test session changed event fired from SignIn widget overwrote test session.
 | Sunil         | 2018.07.18    | In-progress | feature/confTestLogSpeedUp-Part1            | develop         | In the Conformance Overview/Index page, quick-scan logs to retrieve pass/fail status for all TestInstances.
