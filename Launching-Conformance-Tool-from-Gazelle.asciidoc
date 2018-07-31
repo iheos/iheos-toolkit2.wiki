@@ -1,7 +1,5 @@
 :toc:
 
-*Note: Changes to the URL coming soon.* (See commit 54d54445e859696789d8a770672a1d781a7bec64.)
-
 The Conformance Test tool can be launched via URL.  This is intended to be used by Gazelle to coordinate the tool operation for the CAS environment.
 
 In the URL is specified:
