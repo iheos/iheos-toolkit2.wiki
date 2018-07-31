@@ -35,7 +35,37 @@ The values for Actor Type, taken from ActorType.java in toolkit are:
 
 When this URL is used Toolkit is launched and instead of the Home Tab being presented the Conformance Test Tool is displayed. The Environment and Test Session are selected according to the URL parameters. If this Test Session has been used in this way before then it knows the system (site) under test and that is selected. If this is the first time then the system can be chosen from a pop-up that will be displayed.  Once the System Under Test has been chosen for a Test Session it is stored and will not be asked for again. One implication is that the system must be configured into toolkit before this launch.
 
-== URL Syntax
+== URL Syntax 
+The new URL syntax uses name=value. Names are defined as a Token enumeration in the package gov.nist.toolkit.xdstools2.client.util.activitiesAndPlaces.toolContext.
+
+ConfActor tool is backward compatible with old slash format. Using this format automatically converts to new format.
+
+Example of launching Conformance tool using ConfActor place (using old syntax)
+
+    http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/dev/reg/xds/xua/reg1
+
+ConfActor tool new format
+
+    http://127.0.0.1:8888/Xdstools2.html#ConfActor:env=default;testSession=dev;actor=reg;profile=xds;option=xua;systemId=reg1;
+
+These parameters are required.
+
+**env** is the Environment selection - must be pre-configured into toolkit
+
+**testSession** is the Test Session which maps to the Gazelle Test Session per discussion last week.
+
+**actor** Actor code "reg" is used for Document Registry.  The applicable codes are listed above.
+
+These parameters are optional.
+
+**profile** is the profile code.  Examples are xds, mhd, xca-i, xds-i.  These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/client/IheItiProfile.java
+
+**option** is the option code. Examples are Required, Metadata Update, XUA.  These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/client/OptionType.java
+
+**systemId** is the system name. 
+
+
+== URL Syntax (Deprecated)
 The URL looks like
 
     http://127.0.0.1:8888/Xdstools2.html#ConfActor:default/42/rep/profile/option/system
@@ -84,6 +114,13 @@ EC/TestLogCache/42/orchestration/rep/orchestration.properties - contains state i
     pid=P20160918162635.4^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
 
 which is the Patient ID used by the orchestration module to test this Repository.
+
+== Launching Other Tools
+
+Example of launching a Tool using the Tool place and the toolId token
+
+    http://127.0.0.1:8888/Xdstools2.html#Tool:toolId=SimConfig;testSession=default;systemId=ig;
+
 
 == Retrieving test status via the Toolkit API (TBD)
 
