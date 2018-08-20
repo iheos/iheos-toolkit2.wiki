@@ -4,6 +4,7 @@
 | Moore         | 2017.03.17    | feature/xcai-orchestration   | To test an Imaging Document Consumer in XCA-I. No code has been integrated into develop or master.
 | Moore         | 2017.12.06    | bugfix/imaging-342           | Created for this specific bug. Need to confirm the fix has been pulled over into master.
 | Moore         | 2018.06.14    | feature/cipher-handshake-failure | Catch and report exception for TLS handshake errors.
+| Sunil         | 2018.08.20    | feature/xds-assertion-plugin | Historically, the XDS Public Registry (Pubreg) provided test coverage for SUT-initiated transactions. Since Pubreg is now out of service, test coverage of XDS SUT-initiated transactions is re-introduced through the new XDS Validation Plugin feature. We begin with the XDS DocSrc Actor PnR transaction (DocSrc->RegRep sim) to apply the validation plugin. (Overall work is a generalized approach based on that of a FHIR validation plugin.) 
 
 ## Branches To Be Deleted
 These are branches that have probably outlived their usefulness. They are listed here and should be reviewed to determine if they should actually be deleted and/or merged back in.
