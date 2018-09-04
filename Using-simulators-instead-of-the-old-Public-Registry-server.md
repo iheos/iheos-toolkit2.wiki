@@ -18,3 +18,10 @@ Simulators are controlled through a couple of panels.
 
 Simulators - this is the main control panel where simulators can be created, deleted, configured, and you can view the logs. Each simulator has a unique set of endpoints that are used for its services.  Look in the simulator configuration (the pencil icon) to see its endpoints and the configuration options you can set. An example of a configuration option, on a Document Registry, is whether it accepts Metadata Update transactions.
 
+Simulator Logs - this can also be navigated to through the main Simulators panel.  Every simulator has a private log of the transactions send and received.  Here you can view them as raw messages.  Their content can also be viewed using the Inspector using the buttons on the lower left.
+
+Manage Patient Ids - a Document Registry must be notified of a Patient before documents related to that Patient can be registered.  This tool will send Patient Identity Feed message.  It can be used to send to a simulator or an implementation.
+
+I think the rest of the tools listed are self explanatory.
+
+Note that the Public Registry had tests defined for it for evaluating Document Source and Document Consumer actors.  These tests are being rebuilt for use with simulators and will be released late fall 2018.
