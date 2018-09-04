@@ -1,0 +1,1 @@
+# Using simulators instead of the old Public Registry server
