@@ -1,5 +1,7 @@
 # XDS Toolkit
 
+[[Using simulators instead of the old Public Registry server]]
+
 [[What is XDS Toolkit?|what-is]]
 
 [[Profile Coverage]]
