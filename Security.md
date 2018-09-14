@@ -26,17 +26,23 @@ The attributes that are of interest and need to be configured are:
 | secure         | true   |         |
 | clientAuth     | true   |         |
 | SSLEnabled     | true   |         |
+| sslProtocol    | TLS    |         |
 | ciphers        |        | See notes below |
 | keystoreFile   |        | See notes below |
 | keystorePass   |        | See notes below |
+| sslEnabledProtocols |   | See notes below |
 | truststorePass |        | See notes below |
 
-ciphers: A comma separated list of ciphers accepted by Tomcat. If you do not specify this attribute, you get Tomcat default behavior (not documented here). For example
+**ciphers**: A comma separated list of ciphers accepted by Tomcat. If you do not specify this attribute, you get Tomcat default behavior (not documented here). For example
 `ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384`
 
-keystoreFile: Path to the Java keystore file that contains the certificate used on behalf of Toolkit.
-keystorePass: Plain text string with the password to the keystore file. Typical implementation is to use the Java default of 'changeit', but that is not a required value.
-truststoreFile: Path to the Java truststore file with CA and other certificates that represent the system or systems under test. This might contain only the certificate used to sign any system certificates.
+**keystoreFile**: Path to the Java keystore file that contains the certificate used on behalf of Toolkit.
+
+**keystorePass**: Plain text string with the password to the keystore file. Typical implementation is to use the Java default of 'changeit', but that is not a required value.
+
+**sslEnabledProtocols**: A comma separated list of protocols accepted by Tomcat. As with ciphers, you can get the default Tomcat behavior by omitting this attribute. An example is `sslEnabledProtocols="TLSv1.1,TLSv1.2"`
+
+**truststoreFile**: Path to the Java truststore file with CA and other certificates that represent the system or systems under test. This might contain only the certificate used to sign any system certificates.
 
 
 ## Tomcat HTTPS Configuration Sidenotes
