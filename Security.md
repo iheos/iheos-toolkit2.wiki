@@ -17,8 +17,15 @@ Outbound HTTP and HTTPS transactions are initiated by Toolkit using Java code. T
 ## Configuration Overview
 SSL/TLS configuration for Tomcat is found in the Tomcat conf/server.xml file. There is a <Connector> element that has a number of attributes for configuring an inbound connection. An abbreviated example is:
 `<Connector port="8483" maxThreads="150" ...../>`
-x
 
+The attributes that are of interest and need to be configured are:
+
+| Attribute | Value | Comment |
+|-----------|-------|---------|
+|scheme     |https  |         |
+|secure     | true  |         |
+| clientAuth | true |         |
+| SSLEnabled | true |         |
 
 
 ## Tomcat HTTPS Configuration Sidenotes
