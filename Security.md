@@ -20,12 +20,24 @@ SSL/TLS configuration for Tomcat is found in the Tomcat conf/server.xml file. Th
 
 The attributes that are of interest and need to be configured are:
 
-| Attribute | Value | Comment |
-|-----------|-------|---------|
-|scheme     |https  |         |
-|secure     | true  |         |
-| clientAuth | true |         |
-| SSLEnabled | true |         |
+| Attribute      | Value  | Comment |
+|----------------|--------|---------|
+| scheme         | https  |         |
+| secure         | true   |         |
+| clientAuth     | true   |         |
+| SSLEnabled     | true   |         |
+| ciphers        |        | See notes below |
+| keystoreFile   |        | See notes below |
+| keystorePass   |        | See notes below |
+| truststorePass |        | See notes below |
+
+ciphers: A comma separated list of ciphers accepted by Tomcat. If you do not specify this attribute, you get Tomcat default behavior (not documented here). For example
+`ciphers="TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384`
+
+keystoreFile: Path to the Java keystore file that contains the certificate used on behalf of Toolkit.
+keystorePass: Plain text string with the password to the keystore file. Typical implementation is to use the Java default of 'changeit', but that is not a required value.
+truststoreFile: Path to the Java truststore file with CA and other certificates that represent the system or systems under test. This might contain only the certificate used to sign any system certificates.
 
 
 ## Tomcat HTTPS Configuration Sidenotes
+The documentation for Tomcat7 describes the attributes that control TLS connections. Experience showed that the configuration described by the documentation did not work. After some trial and error, we managed to get the TLS connections working using the configuration described above.
