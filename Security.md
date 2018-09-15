@@ -14,7 +14,8 @@ Toolkit is designed to both initiate and accept HTTPS transactions. Inbound HTTP
 
 Outbound HTTP and HTTPS transactions are initiated by Toolkit using Java code. That Java code uses different methods of creating the HTTPS connection internally, but the configuration remains the same. The internal differences are due to the library used to manage SOAP connections that is not used for the WADO transactions. As mentioned, both types of outbound HTTPS connections use the same configuration mechanism to control TLS socket parameters.
 
-## Configuration Overview
+## Configuration
+### Inbound Connections (Tomcat)
 SSL/TLS configuration for Tomcat is found in the Tomcat conf/server.xml file. There is a <Connector> element that has a number of attributes for configuring an inbound connection. An abbreviated example is:
 `<Connector port="8483" maxThreads="150" ...../>`
 
@@ -43,6 +44,8 @@ The attributes that are of interest and need to be configured are:
 **sslEnabledProtocols**: A comma separated list of protocols accepted by Tomcat. As with ciphers, you can get the default Tomcat behavior by omitting this attribute. An example is `sslEnabledProtocols="TLSv1.1,TLSv1.2"`
 
 **truststoreFile**: Path to the Java truststore file with CA and other certificates that represent the system or systems under test. This might contain only the certificate used to sign any system certificates.
+
+### Outbound Connections (Java Code)
 
 
 ## Tomcat HTTPS Configuration Sidenotes
