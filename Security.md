@@ -46,6 +46,17 @@ The attributes that are of interest and need to be configured are:
 **truststoreFile**: Path to the Java truststore file with CA and other certificates that represent the system or systems under test. This might contain only the certificate used to sign any system certificates.
 
 ### Outbound Connections (Java Code)
+Prior to version 6.5, Toolkit used one shared file for both the Java keystore and Java truststore. It also defaulted to whatever the JRE used for CipherSuites and SSL Protocols.
+
+Starting with version 6.5.0, Toolkit allows you to have separate keystore and truststore files or continue to share one file. It also allows you to configure specific values for CipherSuites and SSL Protocols.
+
+**keystore**: The Java keystore for outbound connections is stored in the external cache under the current test session. Look in the folder $EXTERNAL_CACHE/environment/$TESTING_SESSION/keystore. That folder contains two files that contain the keystore (file = `keystore`) and the password to the keystore (`keystore.properties`). This is the configuration supported by Toolkit for some time. If the keystore files are not present, outbound TLS connections are not possible.
+
+**truststore**: If you want to use a shared file for both the keystore and truststore, you include the files described above in the keystore folder and nothing else. If you want a separate truststore, add a file called `truststore` to that folder and a separate file called truststore.properties with the password for the truststore file. If these truststore files are not included, Toolkit will use the same behavior that was implemented before the 6.5.0 release.
+
+**CipherSuites**: There is a toolkit property called Client_Cipher_Suites. This is a comma separated list of CipherSuites that are accepted by Java network software. For example, you can specify `TLS_RSA_WITH_AES_128_CBC_SHA`. If you leave the value for this property empty, Toolkit will default to what the JRE implements.
+
+**SSLProtcols**: The Toolkit proper Clilent_SSL_Protocols is a comma separated list that controls the SSL Protocols used when making a network connection. If you leave the value for this property empty, Toolkit will default to what is implemented by the JRE. An example of such a list would be: `TLSv1.1,TLSv1.2`.
 
 
 ## Tomcat HTTPS Configuration Sidenotes
