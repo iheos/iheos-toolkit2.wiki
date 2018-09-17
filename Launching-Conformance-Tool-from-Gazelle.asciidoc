@@ -58,10 +58,10 @@ These parameters are optional.
 
 **profile** is the profile code. Examples are xds, mhd, xca-i, xds-i. 
 Default value: If no profile code value is provided or if the parameter is altogether unspecified, xds is the default (with the assumption that xds profile is configured for the given actor). If no such profile is configured, it is required to pass the profile parameter with the correct code.
-These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/client/IheItiProfile.java
+These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/shared/IheItiProfile.java.
 
 **option** is the option code. Examples are Required, Metadata Update, XUA.  
-These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/client/OptionType.java
+These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/shared/OptionType.java.
 
 **systemId** is the system name. 
 
