@@ -190,8 +190,10 @@ Here are some example calls:
 
 ## Installing a validator
 
-Validators are stored in the environment area of the External Cache. They are private
-to an environment.  The directory holding validators on my system is
+Validators are stored in the environment area of the External Cache. They are defined
+within an Environment and a TestSession.
+The directory holding validators on my system for the default Environment and the
+default TestKit is
 
 ----
     /home/bill/ExternalCache/environment/default/testkits/default/plugins/RegistryValidator
@@ -220,3 +222,39 @@ Testkit Structure function located in Toolkit Configuration.
 
 These directories and files must be readable by the account in which Tomcat runs (the
 Tomcat that hosts Toolkit).
+
+## Installing a validator in a Registry simulator
+
+Open the *Simulators* tool and edit the configuration (select simulator and click on the
+pencil icon below).
+
+Fill in the *Register Metadata Validator Class Name* parameter with the class name
+of your validator.  For the above example the name is FooFoo.
+
+Save the configuration.
+
+It will run when the next Register transaction is received.
+
+## Error reporting and issues with a validator
+
+If a validator fails because of invalid code (bad variable name for example) here are
+some possible messages that will be returned and what they mean.  These messages will
+appear in the RegistryResponse message.
+
+*Validation Fails - message did not meet the criteria*
+
+Error Code: message
+
+*Validator does not extend AbstractServerValidater*
+
+SOAP Fault: startup failed:
+ /Users/bill/tmp/toolkit2a/environment/default/testkits/default/plugins/RegistryValidator/ConfCode.groovy: 18: Method 'run' from class 'ConfCode' does not override method from its superclass or interfaces but is annotated with @Override.
+ @ line 18, column 5.
+
+In this message the validator in question is ConfCode.groovy.
+
+*Code does not compile*
+
+SOAP Fault: startup failed:
+/Users/bill/tmp/toolkit2a/environment/default/testkits/default/plugins/RegistryValidator/ConfCode.groovy: 21: unexpected token: Iterator @ line 21, column 9.
+Iterator it = docEntry.getChildrenWithLocalName('Classification')
