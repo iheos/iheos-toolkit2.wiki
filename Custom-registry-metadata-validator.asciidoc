@@ -258,3 +258,12 @@ In this message the validator in question is ConfCode.groovy.
 SOAP Fault: startup failed:
 /Users/bill/tmp/toolkit2a/environment/default/testkits/default/plugins/RegistryValidator/ConfCode.groovy: 21: unexpected token: Iterator @ line 21, column 9.
 Iterator it = docEntry.getChildrenWithLocalName('Classification')
+
+*Unknown validator*
+
+SOAP Fault: Unknown validater ConfCode1 in default/default
+[/Users/bill/tmp/toolkit2a/environment/default/testkits/default/plugins/RegistryValidator, /Users/bill/Library/Caches/IntelliJIdea2018.1/gwt/develop.47685b4e/xdstools2.cf8becc6/run/www/toolkitx/testkit/plugins/RegistryValidator]
+
+default/default shows the Environment/TestSession
+
+The list is the search path through the available TestKits.
