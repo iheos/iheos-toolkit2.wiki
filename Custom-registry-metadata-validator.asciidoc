@@ -26,6 +26,7 @@ class FooFoo extends AbstractServerValidater {
     */
    @Override
    void run(Metadata metadata, ErrorRecorder er) {
+      // every Register is declared to have an invalid code
 	  er.err('No Code', 'Invalid code', null, null, null)
    }
 }
@@ -138,11 +139,13 @@ in the log output.
 
 ## Where does logging information go
 
+Errors and warnings
+are reported in the RegistryResponse message returned from the Register
+transaction and in the simulator log.
+
 All logging information described above goes into the log associated with the
 simulator and can be viewed through the New Simulator Logs tab - look in the [Log]
-inner tab. Errors and warnings
-are also reported in the RegistryResponse message returned from the Register
-transaction.
+inner tab.
 
 ## Using the Metadata class
 
@@ -184,3 +187,36 @@ Here are some example calls:
             er.err('No Code', 'Unacceptable Confidentiality code', null, null, null)
     }
 ----
+
+## Installing a validator
+
+Validators are stored in the environment area of the External Cache. They are private
+to an environment.  The directory holding validators on my system is
+
+----
+    /home/bill/ExternalCache/environment/default/testkits/default/plugins/RegistryValidator
+----
+
+where
+
+*/home/bill/ExternalCache* is the ExternalCache
+
+*environment* holds all information for environments
+
+*default* is the default environment
+
+*testkits* is the collection of testkits defined for this environment
+
+*default* is the TestKit for the default TestSession of the default environment
+
+*plugins* is the plugins container
+
+*RegistryValidator* holds the groovy code for all Registry validators
+
+The above validator would be in this directory in a file FooFoo.groovy.
+
+Most of this directory structure can be created automatically using the Create
+Testkit Structure function located in Toolkit Configuration.
+
+These directories and files must be readable by the account in which Tomcat runs (the
+Tomcat that hosts Toolkit).
