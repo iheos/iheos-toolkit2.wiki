@@ -1,5 +1,7 @@
 # XDS Toolkit
 
+[[Custom registry metadata validator]]
+
 [[Creating custom Conformance Tool test collection]]
 
 [[Using simulators instead of the old Public Registry server]]
