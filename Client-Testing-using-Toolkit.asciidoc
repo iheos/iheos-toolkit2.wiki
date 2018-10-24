@@ -1,0 +1,27 @@
+:toc:
+
+This page describes validation of client testing with Toolkit. 
+
+== Background
+Historically, the XDS Public Registry service was used to support client-initiated testing for actors such as the Document Source. The newer version of Toolkit is a direct replacement for the old XDS Public Registry. 
+
+== Overview
+== Using Toolkit
+=== Creating a Test Session
+=== Selecting an Actor/Profile/Option from the Conformance Overview page
+**Supported Actors**
+
+**Supported Profiles**
+
+=== Setting up the Test Environment
+=== Configuring your system to send requests to a Toolkit simulator
+=== Validating a Test
+=== Troubleshooting
+
+**Viewing Logs**
+
+		
+	
+
+
+
