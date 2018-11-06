@@ -3,24 +3,84 @@
 This page describes validation of client testing with Toolkit. 
 
 == Background
-Historically, the XDS Public Registry service was used to support client-initiated testing for actors such as the Document Source. The newer version of Toolkit is a direct replacement for the old XDS Public Registry. 
+Historically, the XDS Public Registry service was used to support client-initiated testing for actors such as a Document Administrator (DocAdmin). The newer version of Toolkit is a direct replacement for the old XDS Public Registry. 
+
+See this https://github.com/usnistgov/iheos-toolkit2/wiki/Using-simulators-instead-of-the-old-Public-Registry-server[page] for the announcement on End-of-Life for the Public Registry.
 
 == Overview
+This page describes Client Testing using Toolkit: How to Setup the Testing Environment, Receive messages, and Validate those messages. 
+
+A the moment, there are three applicable XDS actors to which this article applies. As an example for this article, the *Document Administrator* actor will be used. All other actors follow a similar approach.
+
 == Using Toolkit
 === Creating a Test Session
+A https://github.com/usnistgov/iheos-toolkit2/wiki/Test-Session[Test Session] is required isolate your test messages from other test activity.
+
+To create a new Test Session in Multiuser Toolkit mode, see https://github.com/usnistgov/iheos-toolkit2/wiki/Managing-Test-Sessions-in-Multiuser-Toolkit#create-a-test-session[this] page. 
+
+* See https://github.com/usnistgov/iheos-toolkit2/wiki/Managing-Test-Sessions-in-Multiuser-Toolkit[this] page for general information on Test Session in Multiuser mode.
+
+To create a new Test Session in Single user Toolkit mode follow the instructions below.
+
+. On the top area of Toolkit, you will find a text box labelled "Test Session:." Enter a name for Test Session in the text box.
+. Click Add.
+
 === Selecting an Actor/Profile/Option from the Conformance Overview page
+
 **Supported Actors**
 
-**Supported Profiles**
+.XDS Profile
+* Document Administrator
+* Document Source
+* Integrated Source/Repository
+
+
+
+=== About the Document Administrator Test
+.The test contains three sections:
+* Init: In the role of an Integrated Source Repository, Toolkit initializes the supporting simulator with a Document Entry. The 'confidentialityCode' is initially set to 'U' (Unrestricted).
+
+* MetadataUpdate: The Document Administrator SUT performs an ITI-57 Update document Set, against the Document Entry submitted in the Init section, to update confidentialityCode to 'R' (Restricted).
+
+* Query: In the role of a Document Consumer, Toolkit queries the Registry to validate confidentialityCode was updated successfully.
 
 === Setting up the Test Environment
+
+. Use the Conformance Tests link on the left-hand side Toolkit Menu to open the https://github.com/usnistgov/iheos-toolkit2/wiki/Conformance-Test-Tool[Conformance Test Tool] page. (Clicking on the link takes you to an Overview page.)
+.. If you are not familiar with the Conformance Test Tool page, please take a moment to review the components of the https://github.com/usnistgov/iheos-toolkit2/wiki/Conformance-Test-Tool[Conformance Test Tool].
+. Click the Document Administrator actor label to open the Document Administrator Actor Conformance Test Tool.
+.. You will notice an XDS Document Registry supporting simulator is automatically created for you. This will serve the purpose to receive messages from your system under test. 
+.. If the Supporting Environment Configuration area's Test 15817 is not displayed in green color code, re-initialize the Testing Environment by the following steps: 
+... Checking the Reset checkbox.
+... Click the Initialize Testing Environment button.
+. Click on Test XdsDocAdminTest-1111 to open its Test Sections.
+. Click the Run button on Section: Init.
+.. This action will deposit a test Document Entry that is the target for your system to perform a ITI-57 Metadata update.
+.. The Section should be green when it is completed successfully.
+. Click the Init Section bar to open/view the Section details.
+.. Note important details such as the Patient Id, and the Document Entry's "LID", and "Document01_uuid."
+. The Test Environment is now ready for your system to send an ITI-57 for the Document Entry submitted in the Init section.
+
 === Configuring your system to send requests to a Toolkit simulator
+. Configure your system to send the Metadata update to the "Update" endpoint as listed in the XDS Document Registry
+simulator endpoint table.
+. Send an ITI-57 that updates the Init Section's Document Entry's confidentialityCode to 'R' (Restricted). 
+
 === Validating a Test
+
+. Click the Magnifying-glass-with-a-Checkmark icon to Validate your message.
+. Click the Run button on the Section: Query section.
+.. When the entire Test is marked in green, your test is passed.
+
+
 === Troubleshooting
 
 **Viewing Logs**
 
-		
+* You can view the Request/Response messages from a transaction using the Simulator Log link under the XDS Document Registry heading.
+
+* The MetadataUpdate Section will display a list of failed assertions in the Non-Validating Messages
+Failed Validations Table. The first column is link to the request/response message that failed the validation. Use the error messages in the log to help identify the cause of the problem.
 	
 
 
