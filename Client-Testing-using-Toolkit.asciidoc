@@ -5,12 +5,12 @@ This page describes validation of client testing with Toolkit.
 == Background
 Historically, the XDS Public Registry service was used to support client-initiated testing for actors such as a Document Administrator (DocAdmin). The newer version of Toolkit is a direct replacement for the old XDS Public Registry. 
 
-See this https://github.com/usnistgov/iheos-toolkit2/wiki/Using-simulators-instead-of-the-old-Public-Registry-server[page] for the announcement on End-of-Life for the Public Registry.
+See https://github.com/usnistgov/iheos-toolkit2/wiki/Using-simulators-instead-of-the-old-Public-Registry-server[this] page for the announcement on End-of-Life for the Public Registry.
 
 == Overview
 This page describes Client Testing using Toolkit: How to Setup the Testing Environment, Receive messages, and Validate those messages. 
 
-A the moment, there are three applicable XDS actors to which this article applies. As an example for this article, the *Document Administrator* actor will be used. All other actors follow a similar approach.
+At the moment, there are three applicable XDS actors to which this article applies. As an example for this article, the *Document Administrator* actor will be used. Each actor has a specific Test Environment setup instructions. You should read instructions on its Conformance Test Tool page. The Validation steps described in this page are common to all actors in the sense that the click-to-validate approach is the same. Validation runs a set of assertion plugins on each message of interest. Viewing the Testplan XML will display the set of plugins in use for the Test. If any one of the plugin fails, the test is marked as Failed, and the error messages will be displayed in the appropriate Test Section Detail table. The Troubleshooting section has some hints on how to identify the issue.
 
 == Using Toolkit
 === Creating a Test Session
@@ -35,7 +35,6 @@ To create a new Test Session in Single user Toolkit mode follow the instructions
 * Integrated Source/Repository
 
 
-
 === About the Document Administrator Test
 .The test contains three sections:
 * Init: In the role of an Integrated Source Repository, Toolkit initializes the supporting simulator with a Document Entry. The 'confidentialityCode' is initially set to 'U' (Unrestricted).
@@ -51,7 +50,7 @@ To create a new Test Session in Single user Toolkit mode follow the instructions
 . Click the Document Administrator actor label to open the Document Administrator Actor Conformance Test Tool.
 .. You will notice an XDS Document Registry supporting simulator is automatically created for you. This will serve the purpose to receive messages from your system under test. 
 .. If the Supporting Environment Configuration area's Test 15817 is not displayed in green color code, re-initialize the Testing Environment by the following steps: 
-... Checking the Reset checkbox.
+... Check the Reset checkbox.
 ... Click the Initialize Testing Environment button.
 . Click on Test XdsDocAdminTest-1111 to open its Test Sections.
 . Click the Run button on Section: Init.
@@ -70,7 +69,7 @@ simulator endpoint table.
 
 . Click the Magnifying-glass-with-a-Checkmark icon to Validate your message.
 . Click the Run button on the Section: Query section.
-.. When the entire Test is marked in green, your test is passed.
+.. When the entire Test is marked in green, your test passed.
 
 
 === Troubleshooting
