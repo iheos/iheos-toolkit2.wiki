@@ -4,9 +4,11 @@ The Conformance Test tool can be launched via URL.  This is intended to be used 
 
 In the URL is specified:
 
-* Environment
+* Environment 
+** NOTE: CAS user mode does not allow changes to the Environment selector. The +env+ URL paramater is ignored in CAS mode. 
 * Test Session
 * Actor Type
+* System Id
 
 These concepts are nested.  Test Session is defined within the context of an Environment and an Actor implementation is tested within a Test Session. 
 
@@ -63,7 +65,7 @@ These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/mast
 **option** is the option code. Examples are Required, Metadata Update, XUA.  
 These codes are defined in https://github.com/usnistgov/iheos-toolkit2/blob/master/actor-transaction/src/main/java/gov/nist/toolkit/actortransaction/shared/OptionType.java.
 
-**systemId** is the system name. 
+**systemId** is the system name not including the test session prefix. 
 
 
 == URL Syntax (Deprecated)
@@ -118,10 +120,13 @@ which is the Patient ID used by the orchestration module to test this Repository
 
 == Launching Other Tools
 
-Example of launching a Tool using the Tool place and the toolId token
+Example of launching the SimConfig Tool using the Tool place and the toolId token
 
-    http://127.0.0.1:8888/Xdstools2.html#Tool:toolId=SimConfig;testSession=default;systemId=ig;
+    http://127.0.0.1:8888/Xdstools2.html#Tool:toolId=SimConfig;env=myenv;testSession=private;systemId=ig;
 
+Example of launching other Tools such as FindDocuments
+
+    http://127.0.0.1:8888/Xdstools2.html#Tool:toolId=FindDocuments;env=default;testSession=dev;
 
 == Retrieving test status via the Toolkit API (TBD)
 
