@@ -6,7 +6,11 @@ There are several independent configuration issues.
 
 Instructions are available [here](https://gazelle.ihe.net/content/11100-obtain-digital-certificate-tls-testing) in Gazelle.
 
-This certificate must include the FQDN for the host running Toolkit.  If you are using both the Conformance tool (client) and the simulators (server) one certificate is adequate.
+This certificate must include the FQDN for the host running Toolkit.  If you are using both the Conformance tool (client) and the simulators (server) one certificate is adequate. On the Test Floor in January Toolkit will be installed with a proper certificate.  If you bring a private copy of Toolkit on one of your machines make sure to generate a new certificate reflecting the hostname at Connectathon.
+
+### Toolkit ships with a certificate included
+
+Toolkit ships (offered as a download) with a certificate loaded inside as always.  This is only a place holder.  IT WILL NOT WORK.  The FQDN will be wrong for your machine.  You must replace it.
 
 ### Configure the TLS version in Toolkit client
 
