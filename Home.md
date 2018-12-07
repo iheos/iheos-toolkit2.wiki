@@ -1,5 +1,7 @@
 # XDS Toolkit
 
+[[TLS Configuration for TLS 1.2]]
+
 [[Custom registry metadata validator]]
 
 [[Creating custom Conformance Tool test collection]]
