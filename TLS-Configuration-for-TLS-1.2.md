@@ -2,6 +2,8 @@ Starting at the 2019 NA Connectathon TLS 1.2 will be [required](https://gazelle.
 
 There are several independent configuration issues.
 
+These instructions have been tested on Tomcat 9.
+
 ### Generating an acceptable certificate
 
 Instructions are available [here](https://gazelle.ihe.net/content/11100-obtain-digital-certificate-tls-testing) in Gazelle.
