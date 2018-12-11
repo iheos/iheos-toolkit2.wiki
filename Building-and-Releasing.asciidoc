@@ -80,14 +80,22 @@ Before running Integration Tests the External Cache directory must exist, be wri
 
 ### Running UI Tests
 
-UI Tests are run by a separate Maven invocation.  They depend on having the project already built.  The test run finds the WAR file under xdstools2/target and uses that in the testing process.
+UI Tests are run by a separate Maven invocation.  They depend on having the project already built.  The test run finds the WAR file under xdstools2/target and uses that in the testing process. Since the build and run are independent we must assure through configuration that they are aligned.  The most critical parameter is the web server port.
 
 These tests operate by poking at the various UI elements (buttons, list boxes etc.) to simulate a user thus test the project from an all-encompassing point of view.
 
-To run:
+To build a compatible WAR with
 
-1) Build the project with a valid toolkit.properties that points to a real External Cache which should be empty before the test is run.
-2) 
+    clean install -D skipTests -P UbuntuUITestsBill
+
+This sets the expected port number to 8888 which is the configuration used in Jetty in the next step.
+
+Clear the External Cache so it is built from the WAR - as configured the EC is at /home/bill/ec.  You will likely have to change this for your system.
+
+    cd /home/bill/ec
+    rm -r *
+
+Run the WEB UI tests:
 
     cd webui-tests
     mvn clean install 
@@ -96,9 +104,11 @@ If this fails the detail messages can be found in
 
     webui-tests/*stderrout.log
 
-I run the UI tests before preparing the release since the release contains an obvious bogus External Cache location.
+typically the last entry in the log indicates the failure but the prior entries indicate why it failed.
 
-## Preparing a release
+Run the UI tests before preparing the release since we insert an obvious bogus External Cache location into the toolkit.properties file as part of the release build.
+
+## Update the version for the release
 
 All new release material is on the develop branch.  Merge onto master.  Back on develop advance version number to the
 next SNAPSHOT version number.  Do this with
@@ -111,9 +121,6 @@ This is run in the project root directory.  This updates all POM files. Commit t
 
 On the master branch also run update-version but with the release version.  This will usually just remove the -SHAPSHOT.
 Commit these changes.
-
-Re-run all unit and integration tests and manually test the user interface.  Commit any changes.  If any fixes were made
-determine whether they belong on develop.  If they do merge, cherry pick the change set back to develop.
 
 ## Making a release
 
