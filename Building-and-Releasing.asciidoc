@@ -15,7 +15,7 @@ MAJOR.MINOR.BUGFIX so a bugfix release increases the BUGFIX element of the versi
 ## Develop
 
 New development work is focused on the develop branch.  But little actual work is done here.  New features are worked on
-feature branch named with the prefix feature/.  These are merged onto develop only when they individually pass
+feature branches named with the prefix feature/.  These are merged onto develop only when they individually pass
 Integration Tests.  The "merge to develop" process is:
 
 * Complete new feature development work on feature/* branch.
@@ -23,6 +23,80 @@ Integration Tests.  The "merge to develop" process is:
 * Merge onto develop and delete the feature/* branch.
 * Rerun the unit and integration tests.
 * Push merge to GitHub.
+
+## Directory to operate in
+
+All command line commands below are to be run in the root of the project unless otherwise indicated.
+
+## Build profiles
+
+Maven allows for the collection of parameters for a build into a profile.  Project profiles are collected into the module tk-deps.  Under
+
+    src/main/filters
+
+are various copies of toolkit.properties. The selection of a named profile in the build chooses the filter applied to toolkit.properties thus customizing the build.  This is done by updating toolkit.properties with the contents of the profile file. A typical update is the location of the External Cache which is unique for each developer on their private machine. 
+
+An example is the profile Bill represented in src/main/filters by Bill.properties.  It contains
+
+    External_Cache=/Users/bill/tmp/toolkit2a
+    Enable_SAML=true
+    Toolkit_Port=8888
+    Listener_Port_Range=5000,5020
+
+This works in the build by starting with the toolkit.properties file under xdstools2/src/resources and overwriting the above properties.  Note that the properties that can be updates are controlled by the xdstools2/pom.xml configuration.
+
+New profiles can be created by simply adding them to this directory.  They are referenced in the build as
+
+    mvn clean install -P MyProfileName
+
+where MyProfileName is the filter file name without the .properties suffix.
+
+## Running unit tests
+
+Unit tests are built into the maven process.  Our typical build is
+
+    mvn clean install
+
+which cleans out all results from prior builds and finishes by updating the local Maven repository.  In between the clean and install the unit tests are run.  If the unit tests fail then the entire build fails. This is usually run with the External Cache used during development. Note that the External Cache is controlled by selected profile as discussed above.
+
+## Running Integration Tests
+
+Integration tests are global tests run by building the entire project and launching it under the web server Jetty.  Where as unit tests are very local in nature, integration tests operate on the entire project. Integration tests are run by
+
+    mvn clean install -P Integration-Tests
+
+The Integration-Tests profile does not specify an External Cache location to use so it must be specified by an addition profile (you can specify more than one) or the default will be used.
+
+In my development work I use UbuntuIdeaBill which specifies
+
+    External_Cache=/home/tomcat/ec
+    Toolkit_Port=8080
+    Enable_SAML=true
+    Listener_Port_Range=5000,5020
+    Client_Cipher_Suites=TLS_RSA_WITH_AES_128_CBC_SHA
+    Client_SSL_Protocols=TLSv1.2
+
+Before running Integration Tests the External Cache directory must exist, be writable by the account you are using, and should be empty so that Toolkit will initialize it at startup.
+
+### Running UI Tests
+
+UI Tests are run by a separate Maven invocation.  They depend on having the project already built.  The test run finds the WAR file under xdstools2/target and uses that in the testing process.
+
+These tests operate by poking at the various UI elements (buttons, list boxes etc.) to simulate a user thus test the project from an all-encompassing point of view.
+
+To run:
+
+1) Build the project with a valid toolkit.properties that points to a real External Cache which should be empty before the test is run.
+2) 
+
+    cd webui-tests
+    mvn clean install 
+
+If this fails the detail messages can be found in
+
+    webui-tests/*stderrout.log
+
+I run the UI tests before preparing the release since the release contains an obvious bogus External Cache location.
 
 ## Preparing a release
 
@@ -46,11 +120,15 @@ determine whether they belong on develop.  If they do merge, cherry pick the cha
 Run the script
 
 ----
-    sh build-relese.sh <type>
+    sh build-release.sh <type>
 ----
 
 Where type is a name found in the properties directory.  Each sub-directory under properties/ holds a toolkit.properties
 file.  This selection will cause this configuration file to be placed in the resulting WAR file.
+
+For typical release which are to be uploaded to GitHub I use
+
+    sh build-release.sh release
 
 If this script fails complaining about Offline mode and not having access to updates then.
 
@@ -71,3 +149,5 @@ This will produce
 ----
 
 This file can be uploaded to GitHub as part of the release process.
+
+
