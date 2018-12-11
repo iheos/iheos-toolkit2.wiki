@@ -2,26 +2,36 @@
 
 * Register transaction
 
+	See this Register request message example for reference purposes: ftp://ftp.ihe.net/TF_Implementation_Material/ITI/examples/XDS.b/RegisterOnDemandDocumentEntryRequest_SOAP.xml
+
+	For additional information on ITI-61 Register request, see [this link](http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf) and navigate to Section 3.61 Register On-Demand Document Entry (Rev. 13 Pg. 374).
+
+	But here are a few key details that differ from the normal Stable Document Entry Register request.
+
+	- SOAP Action
+
+        `urn:ihe:iti:2010:RegisterOnDemandDocumentEntry`
+
+	- objectType
+
+        ExtrinsicObject's objectType should be `urn:uuid:34268e47-fdf5-41a6-ba33-82133c465248`
+
+
 	DocumentEntry Metadata slots:
 
  	a) `creationTime` – Not Applicable; shall not be specified in a Register On-Demand Document Entry Request
 
 	b) `hash` – Not Applicable; shall not be specified in a Register On-Demand Document Entry Request.
 
-	See this example for reference purposes: ftp://ftp.ihe.net/TF_Implementation_Material/ITI/examples/XDS.b/RegisterOnDemandDocumentEntryRequest_SOAP.xml
-
-	For additional information on ITI-61 Register request, see [this link](http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf) and navigate to Section 3.61 Register On-Demand Document Entry (Rev. 13 Pg. 374).
-
         
 
-
-* Stored Query
+* Stored Query transaction
 	- objectType
 
 	A FindDocuments stored query response should return an ExtrinsicObject with its objectType attribute value set to `objectType="urn:uuid:34268e47-fdf5-41a6-ba33-82133c465248"`
 
-* Retrieve request
-	- Example:
+* Retrieve transaction 
+	- Request Message Example:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <soapenv:Envelope xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope">
@@ -41,8 +51,8 @@
 </soapenv:Envelope>
 ```
 
-* Non-persistence Retrieve response:
-	- Example:
+* Non-persistence Retrieve transaction:
+	- Response Message Example:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <S:Envelope xmlns:S="http://www.w3.org/2003/05/soap-envelope">
@@ -66,7 +76,7 @@
    </S:Body>
 </S:Envelope>
 ```
-* Persistence response
+* Retrieve with Persistence response message
 	- Example: 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
