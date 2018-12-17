@@ -71,11 +71,16 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    * Select Inspect Results after the query is complete. That will open the Inspector pane for this query.
    * Select "Action: Get Full Metadata for next 1". If this shows more than one document, an error has occurred during the orchestration step. There should be a single KOS object for this patient ID.
    * Expand "Documents" and then "DocumentEntry" and then retrieve the document (KOS).
+
 ## Imaging Document Source
+These instructions assume you know where to place a folder in the external cache to define a new test or override an
+existing test. We are adding a new test for the Imaging Document Source that simulates the system under test by sending Provide and Register transactions with KOS objects to the Document Repository.
+
 1. This first step will require you to restart the Tomcat server that is hosting the XDSTools software. This is needed to signal the toolkit to read a folder with repository data that simulates the Imaging Document Source sending KOS objects to the repository simulator.
-   * The file IDS-SelfTest.zip (look in /opt/Steve-files) contains KOS files and submission set data for two imaging studies.
-   * In the Tomcat server, find the folder webapps/xdstools4/toolkitx/testkit/testdata-repository. Unzip IDS-SelfTest.zip here. It should create a folder named IDS-SelfTest.
-   * Stop/restart the Tomcat server. The toolkit will locate this folder and allow you to use it to send test data to the Document Repository simulator.
+   * The file ids_2018-4800-regression.zip one folder (ids_2018-4800-regression) with sub folders and files to execute a conformance test for an Imaging Document Source.
+   * Find the folder environment/default/testkits/default/tests in the external cache. This folder allows you add/overwrite conformance tests. Unzip ids_2018-4800-regression.zip in this folder to create the new folder environment/default/testkits/default/tests/ids_2018-4800-regression.
+   * There are three subfolders that each contain a testplan.xml file. That testplan.xml file hardcodes the URL to submit data to the Document Repository as follows: http://localhost:9280/toolkit/sim/epsilon__rr/rep/prb. Assuming that you used the session epsilon as directed, you will only need to review/change the port number (9280) and first part of the path in the URL (toolkit) to match your environment. Make this correction for all three transactions.
+   * Stop/restart the Tomcat server. The toolkit will locate this folder add it to the set of conformance tests for the Imaging Document Source actor.
 1. Create a Test Session (epsilon).
    * Do not create any simulators by hand.
 1. Select the Conformance Tests control and then Imaging Document Source from the pane that is displayed.
@@ -85,27 +90,15 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    * When the testing environment is created, an IDS simulator is automatically created. The name is $session__simulator_ids.
    * For the System Under test, select the IDS simulator that was automatically created (e.g., epsilon__simulator_ids).
    * Close the ConfTests tab.
-1. You now have to simulate having an Imaging Document Source submit KOS objects for two separate imaging studies. This is where you will use the files extracted into the testdata-repository folder:
-   * In the left flap of toolkit, select XDS Provide & Register.
-   * When you are presented with the RepData tab:
-      * Select Test Data Set: IDS-SelfTest
-      * Patient ID: Enter X. The value is ignored.
-      * SAML: Off.
-      * use TLS: Not enabled.
-      * Document Repository: Choose the simulator for your testing. This should be epsilon_rr.
-   * Activate the Run button. You should see that this runs to success.
-1. You should have closed the Conformance Tests tab in one of the steps above. Select that function again (Conformance Tests in the lower left flap) and then select Imaging Document Source. Do not perform any resets or initialize the testing environment; that would delete the contents of the Document Repository, including the KOS objects you sent.
-1. Run Imaging Document Source conformance test 4801. The step Validate KOS should succeed, and the step Validate Metadata should fail. Click on the (red) assertions link for this test and examine the assertion details. The one assertion that fails should complain with a message like this:
-
-   ```error KOS Metadata: incorrect Unique ID value found-[1.42.20170619222448.2] expected-[2.25.88856373888700706054397126014870969868] (stepId=ValidateMetadata)```  
-
-   That means that the Imaging Document Source is supposed to use the DICOM SOP Instance UID of the KOS as the Unique Id in the metadata for the KOS. In the case of our example, we did not do that.  
-1. Assuming that you see only a single error for test 4801, run test 4802 in the same fashion and examine the results. You should see a single error.
-1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession. Tests 4801 and 4802 will indicate errors; all other tests should run successfully and show a green bar.
-1. After completing these tests, you should remove the report test data you added above. If this data is exposed to someone using the system, they could in theory use that data and claim that they sent it.
-   * In the Tomcat server, find the folder webapps/xdstools4/toolkitx/testkit/testdata-repository.
-   * Remove the folder named IDS-SelfTest.
-   * Stop/restart the Tomcat server; I do this by rebooting the VM.
+1. You should have closed the Conformance Tests tab in one of the steps above. Select that function again (Conformance Tests in the lower left flap) and then select Imaging Document Source.
+1. You now have to simulate having an Imaging Document Source submit KOS objects for three separate imaging studies. This is where you will use the files extracted into the external cache:
+   * Execute test ids_2018-4800-regression. This sends three Provide and Register transactions to the Document Repository. Each transaction contains one KOS object.
+   * If this step fails, the first place to look is a the three testplan.xml files under this test. Make sure the URL for the Document Repository is correct.
+1. Run Imaging Document Source conformance test ids_2018-4801a. It evaluates the KOS object and metadata for the first imaging study and should succeed.
+1. Assuming the test above runs correctly, run tests ids_2018-4801b and ids_2018-4801c in the same fashion and examine the results. You should see no errors.
+1. Assuming the step above worked, activate the button to run all of the tests. Each test will run in succession, including the setup test for regression testing.
+1. After completing these tests, you should remove test ids_2018-4800-regression. If this test remains in the system, it will be exposed to organizations testing the Imaging Document Source actor and will be confusing. It may also give them the opportunity to use this test to send or review the metadata that they are responsible to create.
+   * After you have removed the ids_2018-4800-regression from the external cache, you will need to restart the tomcat server.
 
 ## Initiating Imaging Gateway
 1. Create a Test Session (zeta).
