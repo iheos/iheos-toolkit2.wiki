@@ -1,5 +1,7 @@
 # XDS Toolkit
 
+[[Testplan Design Patterns]]
+
 [[TLS Configuration for TLS 1.2]]
 
 [[Custom registry metadata validator]]
