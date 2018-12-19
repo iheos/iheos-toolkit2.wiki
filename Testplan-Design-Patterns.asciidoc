@@ -7,7 +7,7 @@ Test, Section, Step
 
 == Basic transaction
 
-The simplest testing role is to send a single transaction such as Provide and Register, we look at 11966 which is a Provide and Register to a Repository SUT. The test plan is:
+The simplest testing role is to send a single transaction such as Provide and Register, we look at 11966/submit which is a Provide and Register to a Repository SUT. The test plan is:
 
     <TestPlan> 
       <Test>11966/submit</Test> 
@@ -72,3 +72,91 @@ The same content is published using the Report/UseReport mechanism.  The UseId m
          <Report
                name="$patientid$">P1219090236.2^^^&1.3.6.1.4.1.21367.13.20.1000&ISO</Report>
       </Reports>
+
+=== UseId
+
+This instruction makes reference to an automatically published value from a previous test step.  Continuing with the focus on test 11966 this Test Plan is the second section named eval
+
+  <TestPlan> 
+   <Test>11966/eval</Test> 
+   <TestStep 
+      id="eval"> 
+      <Goal>Query the Registry simulator with a GetSubmissionSetandContents Stored Query       to verify the metadata containing a single DocumentEntry was forwarded in a       Register transaction.    </Goal> 
+      <ExpectedStatus>Success</ExpectedStatus> 
+      <StoredQueryTransaction> 
+         <XDSb/> 
+         <UseId 
+            testdir="../submit" 
+            id="SubmissionSet01" 
+            symbol="$ssuid$" 
+            step="submit" 
+            section="AssignedUids"/> 
+         <MetadataFile>query.xml</MetadataFile> 
+         <ExpectedContents> 
+            <SSwithOneDoc/> 
+            <DocApp/> 
+         </ExpectedContents> 
+      </StoredQueryTransaction> 
+   </TestStep> 
+  </TestPlan> 
+
+The UseId references the submit section of this test (via filesystem relative reference) and identifies the test step.  Here section refers to the Assigned* sections of the log (not the test section - bad choice of label).  The reference is to the AssignedUids as opposed to AssignedPatientId.  Symbol indicates the variable that has been coded into the metadata file.  These variables are always code with the $ prefix and suffix so they can be found easily by our scanner. In this case the metadata file is the body of the query transaction. The id part of the UseId targets a particular ID published under AssignedUids.
+
+=== ExpectedStatus
+
+Test 11981/submit_bad_hash demonstrates the expectation of an error:
+
+  <TestPlan> 
+   <Test>11981/submit_bad_hash</Test> 
+   <TestStep 
+      id="submit"> 
+      <ExpectedStatus>Failure</ExpectedStatus> 
+      <ExpectedErrorCode>XDSRepositoryMetadataError</ExpectedErrorCode> 
+      <ProvideAndRegisterTransaction> 
+         <XDSb/> 
+         <MetadataFile>single_doc.xml</MetadataFile> 
+         <Document 
+            id="Document01">my_document.txt</Document> 
+      </ProvideAndRegisterTransaction> 
+   </TestStep> 
+  </TestPlan> 
+
+An expected status of Failure means that for the test to pass the transaction must fail.  More specifically it must fail with the error code XDSRepositoryMetadataError.
+
+=== AssignUuids
+
+Test 11983/submit_no_doc uses the AssignUuids to make the test client translate the symbolic ids coded in the metadata template into real UUIDs (newly generated) before sending the transaction.  The test plan is:
+
+  <TestPlan> 
+   <Test>11983/submit_no_doc</Test> 
+   <TestStep 
+      id="doc_missing"> 
+      <ExpectedStatus>Failure</ExpectedStatus> 
+      <ExpectedErrorMessage>XDSMissingDocument</ExpectedErrorMessage> 
+      <ProvideAndRegisterTransaction> 
+         <XDSb/> 
+         <AssignUuids/> 
+         <MetadataFile>single_doc.xml</MetadataFile> 
+      </ProvideAndRegisterTransaction> 
+   </TestStep> 
+  </TestPlan> 
+
+=== NoPatientId
+
+Test 11986/submit has a hard-coded Patient ID that is to be sent so the automatic updating of the Patient ID from the Orchestration is turned off for this transaction:
+
+  <TestPlan> 
+   <Test>11986/submit</Test> 
+   <TestStep 
+      id="submit"> 
+      <ExpectedStatus>Failure</ExpectedStatus> 
+      <ExpectedErrorMessage>XDSPatientIdDoesNotMatch</ExpectedErrorMessage> 
+      <ProvideAndRegisterTransaction> 
+         <XDSb/> 
+         <NoPatientId/> 
+         <MetadataFile>single_doc.xml</MetadataFile> 
+         <Document 
+            id="Document01">my_document.txt</Document> 
+      </ProvideAndRegisterTransaction> 
+   </TestStep> 
+  </TestPlan> 
