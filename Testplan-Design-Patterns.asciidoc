@@ -39,7 +39,7 @@ The simplest testing role is to send a single transaction such as Provide and Re
 
 Now this TestStep is as simple as it gets but there is some automatic stuff going on behind the scenes.  First the Orchestration phase almost always generates one or more Patient ID Reports.  A Report is half of a Report/UseReport pair which is a Publish/Subscribe mechanism for sharing data between TestSteps.  A TestStep reports a parameter/value pair.  Another later TestStep uses the report.  The UseReport statement identifies a Report of interest by specifying the Test/Section/Step/Name of the Report and assigning a local parameter name which can be coded in the Metadata template file.
 
-Back to the Orchestration.  It defines a Report named $patientid$ which is the default Patient ID for the test.  This default is built into the processing of the metadata templates.  If no further instructions are given, all Patient ID references will be updated to the value contained in $patientid$.  Note that this only happens for ebRIM transactions with all the defaults in place.  Other technologies will need a more manual approach. This automatic updating does not depend on the use of the $patientid$ variable.  The test client knows the ebRIM structure and just does it.
+Back to the Orchestration.  It defines a Report named $patientid$ which is the default Patient ID for the test.  This default is built into the processing of the metadata templates.  If no further instructions are given, all Patient ID references will be updated to the value contained in $patientid$.  Note that this only happens for ebRIM transactions with all the defaults in place.  Other technologies will need a more manual approach. This automatic updating does not depend on the use of the $patientid$ variable.  The test client knows the ebRIM structure and just does it. This simplistic mechanism really only works on the simplest tests.  Usually a more advanced approach is needed where we specify exactly where the Patient ID comes from.
 
 After the transaction is run various details are published to the log file.  The automatically assigned IDs come first:
 
@@ -160,3 +160,82 @@ Test 11986/submit has a hard-coded Patient ID that is to be sent so the automati
       </ProvideAndRegisterTransaction> 
    </TestStep> 
   </TestPlan> 
+
+=== Reusing Orchestration tests
+
+Orchestration tests, the Test Plans used to create and submit Patient Ids and the test data that follows SHOULD NOT be reused.  If say test 99999 is used in the Orchestration of actor X then it should not be reused in actor Y.  If these actor types are both tested in the same Test Session then the test logs, our mechanism for preserving state about the running of tests, will overlap and something is going to break. If you need to reuse an real test or a step in orchestration then give it a new name.
+
+=== Report/UseReport
+
+Here we focus on the Registry tests specifically 11992/submit.  In the Registry section of the Conformance Tool several tests are used to setup the environment of Patient Ids and test data. 11992/submit looks like
+
+  <TestPlan> 
+   <Test>11992/rplc</Test> 
+   <TestStep 
+      id="rplc"> 
+      <Goal>Replace original DocumentEntry</Goal> 
+      <ExpectedStatus>Success</ExpectedStatus> 
+      <Rule> 
+         <Transaction>R</Transaction> 
+         <Assertion>Issue RPLC</Assertion> 
+      </Rule> 
+      <RegisterTransaction> 
+         <XDSb/> 
+         <NoPatientId/> 
+         <UseReport 
+            reportName="$patientid$" 
+            test="15817"                
+            section="pif" 
+            step="step" 
+            useAs="$patientid$"/> 
+         <UseReport 
+            reportName="docid" 
+            section="submit"                
+            step="submit" 
+            useAs="$rplc_doc_uuid$"/> 
+         <MetadataFile>metadata.xml</MetadataFile> 
+         <Report 
+            name="ssuid" 
+            section="InputMetadata">//*[local-name()='RegistryPackage']/*[local-name()='ExternalIdentifier'][@identificationScheme='urn:uuid:96fdda7c-d067-4183-912e-bf5ee74998a8']/@value</Report> 
+      </RegisterTransaction> 
+   </TestStep> 
+  </TestPlan> 
+
+Note the use of the <NoPatientId/> instruction.  This cancels the automatic Patient ID processing mentioned above and relies on specific linkage to set the proper Patient Id.  
+
+Seen is this Test Plan, the UseReport
+
+    <UseReport 
+            reportName="$patientid$" 
+            test="15817"                
+            section="pif" 
+            step="step" 
+            useAs="$patientid$"/>
+
+uses the $patientid$ report out of test 15817/pif/step and applies it to the variable (useAs) $patientid$ in the metadata template.  Test 15817 was run as part of Orchestration to establish a Patient in the Registry. In this case the variable $patientid$ must be specifically coded in the correct place in the metadata template. This UseReport matches up with 
+
+  <TestPlan> 
+   <Test>15817/pif</Test> 
+   <Rule>Patient Identity Feed</Rule> 
+   <TestStep 
+      id="step"> 
+      <Rule> 
+         <Transaction>Patient Identity Feed</Transaction> 
+      </Rule> 
+      <ExpectedStatus>Success</ExpectedStatus> 
+      <PatientIdentityFeedTransaction> 
+         <XDSb/> 
+         <NoMetadata/> 
+      </PatientIdentityFeedTransaction> 
+   </TestStep> 
+  </TestPlan> 
+
+which you may note does not have an explicit Report.  Transaction processing automatically publishes the Patient ID used in a Report named $patientid$. You know it was published because in the results displayed for 15817 it is shown.
+
+=== Why are there multiple ways of communicating between test steps?
+
+Basically, evolution (why do we have tailbones?).  Originally the UseId mechanism was the only cross test communication device.  It was tied to things automatically published and it would not work in the more general case.  Also it was tied to using relative filesystem paths which are tough to get right and fail if you move something. Report/UseReport was created as a more flexible mechanism.  But, there were so many tests already in the default test kit (several hundred) so that an easy path forward was needed so some automatic Reports were generated.  Newer test all use plainly coded Report/UseReport.  It would be wonderful to update all tests to use the latest mechanism but there  has never been that opportunity.
+
+=== NoMetadata
+
+The above TestPlan uses the <NoMetadata/> instruction.  The metadata file (there is one - it's just generated automatically and not shown) has no ebRIM metadata so trying to parse and update it to XDS.b standards is not possible.  NoMetadata is frequently used when processing non-ebRIM content for this reason.
