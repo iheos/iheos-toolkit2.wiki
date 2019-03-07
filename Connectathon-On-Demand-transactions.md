@@ -4,9 +4,7 @@
 
 	See this Register request message example for reference purposes: ftp://ftp.ihe.net/TF_Implementation_Material/ITI/examples/XDS.b/RegisterOnDemandDocumentEntryRequest_SOAP.xml
 
-	For additional information on ITI-61 Register request, see [this link](http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf) and navigate to Section 3.61 Register On-Demand Document Entry (Rev. 13 Pg. 374).
-
-	But here are a few key details that differ from the normal Stable Document Entry Register request.
+	In comparison to a Stable DocumentEntry Register request, the following are some differences:
 
 	- SOAP Action
 
@@ -23,6 +21,7 @@
 
 	b) `hash` – Not Applicable; shall not be specified in a Register On-Demand Document Entry Request.
 
+	For additional information on ITI-61 Register request, see [this link](http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2b.pdf) and navigate to Section 3.61 Register On-Demand Document Entry for a complete list message semantics.
         
 
 * Stored Query transaction
