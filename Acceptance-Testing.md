@@ -113,10 +113,10 @@ Using a terminal emulator:
 
 where
 
- ** cache is the folder of the external cache. The external cache will contain the folder ImageCache. Do not point to ImageCache directly.
- ** toolkit_URL is just that. It will be something like http://localhost:8080/toolkit
- ** IDS_session is the test session you created for the IDS tests. This value should be epsilon.
- ** IDC_session is the test session you created for the IDC tests. This value should be theta.
+* **cache** is the folder of the external cache. The external cache will contain the folder ImageCache. Do not point to ImageCache directly.
+* **toolkit_URL** is just that. It will be something like http://localhost:8080/toolkit
+* **IDS_session** is the test session you created for the IDS tests. This value should be epsilon.
+* **IDC_session** is the test session you created for the IDC tests. This value should be theta.
 
 The tests execute in three phases. The first phase looks through the images in the external cache for the Imaging Document Source tests and makes certain that all files (DICOM and JPEG) can be retrieved.  You should make sure that 47 files are processed successfully.
 
