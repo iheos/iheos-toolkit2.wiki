@@ -124,10 +124,10 @@ The second phase looks through the images for the Imaging Document Consumer test
 
 The third phase executes for exception cases (#101, 102, 103, 104). These are tests of the Imaging Document Source simulator where the client application has sent the wrong parameter or has excluded a required parameter. Each of these cases should be executed with no error messages.
 
-> Exception case number: 101, Description: Request image/jpeg where no representation exists; expect 404 error
-> Exception case number: 102, Description: Omit object UID; expect 400 error
-> Exception case number: 103, Description: Omit series UID; expect 400 error
-> Exception case number: 104, Description: Omit study UID; expect 400 error
+`Exception case number: 101, Description: Request image/jpeg where no representation exists; expect 404 error`
+`Exception case number: 102, Description: Omit object UID; expect 400 error`
+`Exception case number: 103, Description: Omit series UID; expect 400 error`
+`Exception case number: 104, Description: Omit study UID; expect 400 error`
 
 
 ## Initiating Imaging Gateway
