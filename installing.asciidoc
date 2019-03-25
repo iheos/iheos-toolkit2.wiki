@@ -117,19 +117,25 @@ Environment.
 See link:Tomcat-SSL-configuration-for-HTTPS[here] for instructions.
 
 ## Upgrade Toolkit from Prior Version
-With no extra configuration, Toolkit maintains a properties file under the Tomcat folder structure in .../WEB-INF/classes/toolkit.properties.
+With no extra configuration, Toolkit maintains a properties file under the Tomcat folder structure in *.../WEB-INF/classes/toolkit.properties*.
+
 If you install a new version of Toolkit, it will write over your existing properties file. You will have to manually edit the properties or keep a copy of the file and drop it into the proper folder after Tomcat has expanded the new war file.
 
-Starting with version 7.1.2 it is easier to manage the toolkit.properties file that contains configuration parameters.
-Toolkit now looks for a system property called TOOLKIT_PROPERTIES. If it finds this property, Toolkit uses the string in this property as the absolute path to your toolkit.properties file.
+Starting with *version 7.1.2* it is easier to manage the toolkit.properties file that contains configuration parameters.
+Toolkit now looks for a system property called *TOOLKIT_PROPERTIES*.
+If it finds this property, Toolkit uses the string in this property as the absolute path to your properties file.
 It does not point to a folder. It does point directly to a file. That means you do not have to use toolkit.properties as the filename. 
-In the Tomcat structure, you can modify bin/catalina.sh (or bin/catalina.bat) by modifying JAVA_OPTS. For example:
-+JAVA_OPTS="$JAVA_OPTS $JSSE_OPTS -DTOOLKIT_PROPERTIES=/opt/xds/master-environment/properties/toolkit.properties+
+In the Tomcat structure, you can modify *bin/catalina.sh* (or *bin/catalina.bat*) by modifying JAVA_OPTS. For example:
 
-If you do not include the system property, Toolkit then looks for the file named /etc/toolkit/toolkit.properties.
+----
+JAVA_OPTS="$JAVA_OPTS $JSSE_OPTS -DTOOLKIT_PROPERTIES=/opt/xds/master-environment/properties/toolkit.properties
+----
+
+
+If you do not include the system property, Toolkit then looks for the file named */etc/toolkit/toolkit.properties*.
 Yes, this is aimed at the Linux crowd.
 If it finds that file, Toolkit uses it as the properties file.
 Note that it is up to you to make sure that file is writable by Tomcat.
 This might help for you running Toolkit in Docker.
 
-Finally, if Toolkit does not find the properties file using either of those methods, it returns to the standard behavior of using the file .../WEB-INF/classes/toolkit.properties to hold those properties.
+Finally, if Toolkit does not find the properties file using either of those methods, it returns to the standard behavior of using the file *.../WEB-INF/classes/toolkit.properties* to hold those properties.
