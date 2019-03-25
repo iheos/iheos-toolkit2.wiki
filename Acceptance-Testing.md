@@ -100,6 +100,34 @@ existing test. We are adding a new test for the Imaging Document Source that sim
 1. After completing these tests, you should remove test ids_2018-4800-regression. If this test remains in the system, it will be exposed to organizations testing the Imaging Document Source actor and will be confusing. It may also give them the opportunity to use this test to send or review the metadata that they are responsible to create.
    * After you have removed the ids_2018-4800-regression from the external cache, you will need to restart the tomcat server.
 
+## Imaging Document Consumer and Imaging Document Source
+
+There are extra tests of the Imaging Document Source simulator in the context of both IDS and IDC testing that are not handled well by manual button pushing. These tests were introduced in March of 2019 to make sure the Imaging Document Source simulator could respond to requests for JPEG files. These extra tests are both a test of the software changes as well as you having the proper JPEG files in place in the external cache.
+
+After you have completed the manual acceptance testing for the Imaging Document Consumer and Imaging Document Source tests, you will have test sessions epsilon and theta with appropriate simulators. The Toolkit software distribution has a folder: 
+bin/src/main/imaging-regression
+
+Using a terminal emulator:
+* cd bin/src/main/imaging-regression
+* ./imaging_regression.sh <cache> <toolkit URL> <IDS session> <IDC session>
+where
+** cache is the folder of the external cache. The external cache will contain the folder ImageCache. Do not point to ImageCache directly.
+** toolkit URL is just that. It will be something like http://localhost:8080/toolkit
+** IDS session is the test session you created for the IDS tests. This value should be epsilon.
+** IDC session is the test session you created for the IDC tests. This value should be theta.
+
+The tests execute in three phases. The first phase looks through the images in the external cache for the Imaging Document Source tests and makes certain that all files (DICOM and JPEG) can be retrieved.  You should make sure that 47 files are processed successfully.
+
+The second phase looks through the images for the Imaging Document Consumer tests and makes certain that all files can be retrieved. You should make certain that 257 files are processed successfully.
+
+The third phase executes for exception cases (#101, 102, 103, 104). These are tests of the Imaging Document Source simulator where the client application has sent the wrong parameter or has excluded a required parameter. Each of these cases should be executed with no error messages.
+
+> Exception case number: 101, Description: Request image/jpeg where no representation exists; expect 404 error
+> Exception case number: 102, Description: Omit object UID; expect 400 error
+> Exception case number: 103, Description: Omit series UID; expect 400 error
+> Exception case number: 104, Description: Omit study UID; expect 400 error
+
+
 ## Initiating Imaging Gateway
 1. Create a Test Session (zeta).
    * Do not create any simulators by hand.
