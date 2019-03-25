@@ -72,7 +72,7 @@ There should be no reason for the XDSTools software to receive an external HL7 V
    * Select "Action: Get Full Metadata for next 1". If this shows more than one document, an error has occurred during the orchestration step. There should be a single KOS object for this patient ID.
    * Expand "Documents" and then "DocumentEntry" and then retrieve the document (KOS).
 
-## Imaging Document Source
+## Imaging Document Source (epsilon)
 These instructions assume you know where to place a folder in the external cache to define a new test or override an
 existing test. We are adding a new test for the Imaging Document Source that simulates the system under test by sending Provide and Register transactions with KOS objects to the Document Repository.
 
@@ -110,7 +110,9 @@ bin/src/main/imaging-regression
 Using a terminal emulator:
 * cd bin/src/main/imaging-regression
 * ./imaging_regression.sh <cache> <toolkit URL> <IDS session> <IDC session>
+
 where
+
 ** cache is the folder of the external cache. The external cache will contain the folder ImageCache. Do not point to ImageCache directly.
 ** toolkit URL is just that. It will be something like http://localhost:8080/toolkit
 ** IDS session is the test session you created for the IDS tests. This value should be epsilon.
