@@ -57,13 +57,13 @@ You must execute one of the two options below.
 
 Stored Query endpoints
 
-    http://xds1:8080/toolkit/sim/cat__ig/ig/igq
-    https://xds1:8443/toolkit/sim/cat__ig/ig/igq
+    http://nist1:8080/xdstools/sim/cat__ig/ig/igq
+    https://nist1:8443/xdstools/sim/cat__ig/ig/igq
 
 Retrieve Document Set endpoints
 
-    http://xds1:8080/toolkit/sim/cat__ig/ig/igr
-    https://xds1:8443/toolkit/sim/cat__ig/ig/igr
+    http://nist1:8080/xdstools/sim/cat__ig/ig/igr
+    https://nist1:8443/xdstools/sim/cat__ig/ig/igr
 
 These endpoints are present in Toolkit with the system name **cat__ig**.
 
