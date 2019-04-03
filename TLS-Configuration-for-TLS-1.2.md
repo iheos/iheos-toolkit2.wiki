@@ -63,3 +63,14 @@ This is installed in the default environment of Toolkit which is shown in the ab
 Yours will reflect the password you choose for the keystore.
 
 Note that it is now possible to have separate keystore and truststores for Toolkit.  See [here](https://github.com/usnistgov/iheos-toolkit2/wiki/Security) for details.
+
+## Slow startup of Tomcat
+
+According to https://wiki.apache.org/tomcat/HowTo/FasterStartUp Tomcat tries to develop entropy and sometimes this can delay startup. The fix that worked for me, detailed in this page, was to add the file
+
+    bin/setenv.sh
+
+with content
+
+    JAVA_OPTS="$JAVA_OPTS -Djava.security.egd=file:/dev/./urandom"
+
