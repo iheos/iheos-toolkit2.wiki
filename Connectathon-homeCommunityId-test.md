@@ -111,3 +111,12 @@ where it is coded as a HomeCommunityId element. This content will be at the end 
 
 If the home/homeCommunityID attribute is present then the test passes.
 
+## Building the test environment
+
+The Red (cat__red), Green (cat__green), Blue (cat__blue) systems are already built as described at [[Building the Simulators for Connectathon]].  They contain Registry, Repository, and Responding Gateway.  The only missing element is cat__ig, an Initiating Gateway that forwards requests to only cat__red. This forwarding is established in the cat__ig simulator config.
+
+Next use the Manage PIDs tool to send the above Patient ID to cat__red. This is done by entering the above PID into the Add Existing PIDs box and pressing Add to Favorites.  Select it in Favorites. Use the Send To facility at the bottom to send to the cat__red simulator ONLY.
+
+While this Patient ID is on the Favorites list, use the XDS Provide and Register tool to send a single transaction to cat__red. This is the test data vendors are looking for when they query.
+
+Now go back to Manage PIDs tool and remove this PID from the Favorites list. It is not needed there anymore.
