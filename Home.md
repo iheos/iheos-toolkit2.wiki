@@ -1,5 +1,7 @@
 # XDS Toolkit
 
+[[Configuring Toolkit for Connectathon]]
+
 [[Testplan Design Patterns]]
 
 [[TLS Configuration for TLS 1.2]]
