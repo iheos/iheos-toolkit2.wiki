@@ -22,9 +22,27 @@ If the query returned homeCommunityId in the ExtrinsicObject then the Retrieve D
 
 You will test against two specific endpoints listed below - one for query and one for retrieve. You can use either TLS or non-TLS for this test. These two endpoints point to an Initiating Gateway simulator running in the XDS Toolkit.
 
-You must execute one of the two options below.
+### Endpoints
 
-### Option 1 - Start with FindDocuments returning ObjectRef
+Stored Query endpoints
+
+    http://nist1:8080/xdstools/sim/cat__ig/ig/igq
+    https://nist1:8443/xdstools/sim/cat__ig/ig/igq
+
+Retrieve Document Set endpoints
+
+    http://nist1:8080/xdstools/sim/cat__ig/ig/igr
+    https://nist1:8443/xdstools/sim/cat__ig/ig/igr
+
+These endpoints are present in Toolkit with the system name **cat__ig**.
+
+Test with this patient ID:   
+
+    P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
+
+**You must execute one of the two options below.**
+
+### Procedure - Option 1 - Start with FindDocuments returning ObjectRef
 
 **The endpoints and Patient ID to use are shown at the bottom of this page**
 
@@ -43,7 +61,7 @@ You must execute one of the two options below.
     Retrieve event: http://xds1:8080/toolkit/Xdstools2.html#SimLog:default__ig/ig/igr/2017_01_18_21_20_42_605
 
 
-### Option 2 - Start with FindDocuments returning LeafClass
+### Procedure - Option 2 - Start with FindDocuments returning LeafClass
 
 **The endpoints and Patient ID to use are shown at the bottom of this page**
 
@@ -62,23 +80,7 @@ You must execute one of the two options below.
     Retrieve event: http://xds1:8080/toolkit/Xdstools2.html#SimLog:default__ig/ig/igr/2017_01_18_21_20_42_605
 
 
-## Endpoints
 
-Stored Query endpoints
-
-    http://nist1:8080/xdstools/sim/cat__ig/ig/igq
-    https://nist1:8443/xdstools/sim/cat__ig/ig/igq
-
-Retrieve Document Set endpoints
-
-    http://nist1:8080/xdstools/sim/cat__ig/ig/igr
-    https://nist1:8443/xdstools/sim/cat__ig/ig/igr
-
-These endpoints are present in Toolkit with the system name **cat__ig**.
-
-Test with this patient ID:   
-
-    P20170106143728.2^^^&1.3.6.1.4.1.21367.2005.13.20.1000&ISO
 
 ## Monitors - how to evaluate this test
 
