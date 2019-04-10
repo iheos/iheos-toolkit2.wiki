@@ -125,7 +125,7 @@ where it is coded as a HomeCommunityId element. This content will be at the end 
 
 If the home/homeCommunityID attribute is present then the test passes.
 
-## Building the test environment
+## Building the test environment (for Test Event Managers)
 
 The Red (cat__red), Green (cat__green), Blue (cat__blue) systems are already built as described at [[Building the Simulators for Connectathon]].  They contain Registry, Repository, and Responding Gateway.  The only missing element is cat__ig, an Initiating Gateway that forwards requests to only cat__red. This forwarding is established in the cat__ig simulator config.
 
