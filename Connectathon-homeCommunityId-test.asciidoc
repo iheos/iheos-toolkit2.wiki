@@ -1,3 +1,6 @@
+:TOC:
+
+
 This test has been redesigned to use the XDS Toolkit instead of the Public Registry.  The vendor requirements are unchanged.
 
 ## Background
