@@ -3,15 +3,16 @@
 :toc:
 
 The Filter Proxy is a Toolkit simulator that filters the request and/or response of the messages that pass through
-it. It is called a Proxy since it always filters content for another system, referred to below as the target system.
+it. It is called a Proxy since it always filters content for another system, referred to below as the System 
+Under Test (SUT).
 
 ## Filters
 
-It contains a single filter that repairs SOAP headers that employ some advanced security headers. Toolkit uses the Axis2
+It currently contains a single filter that repairs SOAP headers that employ some advanced security headers. Toolkit uses the Axis2
 SOAP library which depends on the Axiom SOAP parser/handler.  This filter manipulates the XML in the SOAP header to work
 around a bug in Axiom.
 
-The example we developed the filter from link:Filter-Proxy-Example[this example].
+The example we developed the filter from is shown in link:Filter-Proxy-Example[this example].
 
 ## General operation
 
@@ -29,20 +30,21 @@ The actual configuration steps are easier than the general description implies.
 
 1. Configure the System Under Test (SUT) as a system in Toolkit.
 2. At the bottom of the System Configuration editor is a check box labeled
-**Enable Filter Proxy**. When the configuration saved (Save Changes button) with
+**Enable Filter Proxy**. When the configuration is saved (**Save Changes** button) with
 this box checked, the Filter Proxy is generated and configured automatically.
 3. If the SUT configuration is edited, the Filter Proxy is updated.
 4. If the SUT configuration is deleted, the Filter Proxy is deleted.
+5. If the **Enable Filter Proxy** box is unchecked, the Filter Proxy is deleted.
 
-If you check the **Show Sims** box you can observe this operation. The Filter Proxy will
+If you check the **Show Sims** box you can observe this operation.
 
 ## Naming conventions
 
 The generation of the Filter Proxy follows some simple naming conventions. If the
 SUT system is named **sut** and the Test Session is **default** then the Filter Proxy
-will be named **default__sut_filterproxy**. In this tool, when the display of
+will be named **default\__sut_filterproxy**. In this tool, when the display of
 simulators is enabled, they are displayed with the Test Session name prefix (so
-the default__ prefix to the name).  By convention the Filter Proxy for system **sut**
+the **default__** prefix is shown at front of the name).  By convention the Filter Proxy for system **sut**
 is named **sut_filterproxy** (so the suffix).
 
 ## Test and Tool operation
