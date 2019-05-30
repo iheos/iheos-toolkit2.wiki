@@ -1,5 +1,7 @@
 # XDS Toolkit
 
+[[Using the Filter Proxy]]
+
 [[Configuring Toolkit for Connectathon]]
 
 [[Testplan Design Patterns]]
