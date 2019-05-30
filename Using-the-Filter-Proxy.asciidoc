@@ -68,3 +68,14 @@ with a prefix of **Relay To*.
 5. When you send to the simulator, Toolkit picks up the normal endpoints (which point to the
 Filter Proxy). As the simulator operates, it uses the **Relay To** endpoints to
 reference the system behind the proxy.
+
+## Configuration
+
+Like the normal internal HTTP Client, the Filter Proxy relies on some configuration in toolkit.properties.  The 
+properties that it is sensitive to are:
+
+Client_SSL_Protocols - comma separated list of protocols.  For Connectathon we use TLSv1.2
+
+Client_Cipher_Suites - comma separated list of cipher suites.  For Connectathon we use TLS_RSA_WITH_AES_128_CBC_SHA
+
+Note - this client always validates IP addresses against host names (DNS or local host table) where the default client does not (see https://github.com/usnistgov/iheos-toolkit2/issues/493).
