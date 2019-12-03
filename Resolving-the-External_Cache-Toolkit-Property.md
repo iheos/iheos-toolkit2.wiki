@@ -1,3 +1,5 @@
+The following only applies XDS Toolkit.
+
 Resolving the External Cache uses the following logic:
 
 | EcExists   |      SP1      |  SP2   |   Result |
