@@ -6,7 +6,7 @@ The following properties are managed through the Toolkit configuration tool.
 
 **Toolkit_TLS_Port** - port (TLS) where toolkit is installed. Used to generate URLs for simulator endpoints.
 
-**External_Cache** - absolute file path of [[External Cache]].
+**External_Cache** - absolute file path of [[External Cache]]. See also: [[Resolving the External_Cache Toolkit Property]].
 
 **Default_Environment** - the default [[Environment]].
 
@@ -45,26 +45,26 @@ This property must be configured when using multi user mode or CAS mode.  Toolki
 will not launch properly otherwise.  The launch will fail early with the
 error message
 
-----
+`
 ToolkitRuntimeException: In toolkit.properties: Multiuser_mode is true therefore Default_Test_Session must be set.
-----
+`
 
 **Default_Test_Session_is_Protected** - 
 
 **Cas_mode** - special restrictive mode for CAS operations. Value is true/false.  If set to true then Multiuser_mode must be true.
 
-**Client_Cipher_Suites ** - comma separated list of cipher suites that toolkit will use when initiating a TLS connection. If nothing is specified in this property, toolkit software defaults to whatever the Java Runtime Environment uses when it creates a socket connection. An example is: TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA
+**Client_Cipher_Suites** - comma separated list of cipher suites that toolkit will use when initiating a TLS connection. If nothing is specified in this property, toolkit software defaults to whatever the Java Runtime Environment uses when it creates a socket connection. An example is: TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA
 
-**Enable_all_ciphers ** - 
+**Enable_all_ciphers** - 
 
-**Ignore_internal_testkit ** - This should be set to false for production environments. When set to true, the toolkit will ignore test cases that are distributed with the toolkit WAR and will only include test cases that are added to the external cache.
+**Ignore_internal_testkit** - This should be set to false for production environments. When set to true, the toolkit will ignore test cases that are distributed with the toolkit WAR and will only include test cases that are added to the external cache.
 
-**Bypass_SecurityHeaderMuOnIncomingResponse ** -
+**Bypass_SecurityHeaderMuOnIncomingResponse** -
 
 **Using_SSL** - set to true if the UI is running on SSL (true/false)
 
-**SSL_Port ** - if the UI is running on SSL this is the SSL port. Used to generate external HTTP references.
+**SSL_Port** - if the UI is running on SSL this is the SSL port. Used to generate external HTTP references.
 
-**Sts_ActorName ** -
+**Sts_ActorName** -
 
-**Sts_TpName ** -
+**Sts_TpName** -
