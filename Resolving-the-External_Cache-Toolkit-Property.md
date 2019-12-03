@@ -17,4 +17,4 @@ Resolving the External Cache uses the following logic:
 |EcExists |  Toolkit.properties ExternalCache Java File Path exists (could be either of the toolkit.properties file from SP1, if present, or the default toolkit.properties)|
 |SP1| Java System Property -DTOOLKIT_PROPERTIES is Present|
 |SP2| Java System Property -DEXTERNAL_CACHE is Present|
-|SP2 N|  Existing case, no need for updates.|
+
