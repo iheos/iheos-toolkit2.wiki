@@ -1,4 +1,4 @@
-The following only applies XDS Toolkit.
+The following only applies to XDS Toolkit.
 
 Resolving the External Cache uses the following logic:
 
