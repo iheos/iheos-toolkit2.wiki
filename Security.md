@@ -58,6 +58,9 @@ Starting with version 6.5.0, Toolkit allows you to have separate keystore and tr
 
 **SSLProtcols**: The Toolkit proper Clilent_SSL_Protocols is a comma separated list that controls the SSL Protocols used when making a network connection. If you leave the value for this property empty, Toolkit will default to what is implemented by the JRE. An example of such a list would be: `TLSv1.1,TLSv1.2`.
 
+## Gazelle STS
+See this [link](https://github.com/usnistgov/iheos-toolkit2/wiki/SAML-Validation-against-Gazelle#communicating-with-gazelle-sts).
+
 
 ## Tomcat HTTPS Configuration Sidenotes
 The documentation for Tomcat7 describes the attributes that control TLS connections. Experience showed that the configuration described by the documentation did not work. After some trial and error, we managed to get the TLS connections working using the configuration described above.
