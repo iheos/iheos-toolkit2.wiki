@@ -71,7 +71,9 @@ If a SAML header is received in the SOAP header of a transaction the STS service
 
 All Simulators corresponding to SOAP messages will have added a new configuration parameter, _SAML_Required_.  If true and no SAML header is present then an error is returned. The default value of this configuration parameter is false.
 
-## Communicating with Gazelle
+## Communicating with Gazelle STS
+
+The Gazelle STS service endpoint certificate is required to be trusted by toolkit for the SAML Assertion feature. A copy of the truststore that ships with toolkit is located in <xdstoolkit-webapp-dir>\WEB-INF\classes\gazelle\gazelle_sts_cert_truststore.jks. By default, the store password is "changeit" and it contains the certificate that is to be used at a Connectathon. Another alternative is to use the -Djavax.net.ssl.trustStore Java system property that points to a truststore of your choice.
 
 Gazelle offers a Web Service (SOAP) interface for requesting/validating SAML Assertions.  We will not be using Axis2 for this.  Instead we will use raw HTTP but include the necessary SOAP stuff as content in the HTTP request. 
 
