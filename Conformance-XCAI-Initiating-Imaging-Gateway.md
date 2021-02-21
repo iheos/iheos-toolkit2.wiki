@@ -15,6 +15,28 @@ There are tests where the Initiating Imaging Gateway needs to distribute a singl
 
 ## Instructions
 
+### Configuration
+Your Initiating Imaging Gateway will be sent requests for three separate communities, A, B, and C. You are asked to configure information for A and B but not C. Requests for community C will test error conditions. The table below shows identifiers for actors in these communities.
+
+
+| Community | Entity             | Identifier Type      | Identifier Value
+|-----------|--------------------|----------------------|-----------------
+| A         | Community          | homeCommunityID      | urn:oid:1.3.6.1.4.1.21367.13.70.101
+| A         | Imaging Doc Source | Repository Unique ID | 1.3.6.1.4.1.21367.13.71.101
+| A         | Imaging Doc Source | Repository Unique ID | 1.3.6.1.4.1.21367.13.71.101.1
+| B         | Community          | homeCommunityID      | urn:oid:1.3.6.1.4.1.21367.13.70.102
+| B         | Imaging Doc Source | Repository Unique ID | 1.3.6.1.4.1.21367.13.71.102
+| C         | Community          | homeCommunityID      | Do not configure. Testing an error condition.
+| C         | Imaging Doc Source | Repository Unique ID | Do not configure. Testing an error condition.
+
+### Simulator Endpoints
+
+The endpoints of the simulator actors are tied to the session name you defined. When you create the test environment in the Conformance Test pane, it will tell you the URLs of the simulated actors.
+
+**Notes on Simulator Endpoints**
+* March, 2021: All traffic to the simulators is routed through a proxy. The URL of all simulator endpoints should begin with http://tools.iheusa.org/xds-imaging.
+* March, 2021: No TLS configuration is available.
+
 ### Before Test Execution
 1. Access the XDSToolkit server that is designated for testing imaging actors.
 
@@ -47,10 +69,6 @@ We recommend that you run the _Single Image, Single Gateway_ test as the first s
 Once you have successfully completed the _Single Image, Single Gateway_ test, you can run the remaining tests individually or you can run all of the tests as a batch.
 
 Each time you run a test, the test software does remove the prior result and sends a new request to your Initiating Imaging Gateway. Running test A should not disturb the results from test B.
-
-## Endpoints
-
-The endpoints of the simulator actors are tied to the session name you defined. When you create the test environment in the Conformance Test pane, it will tell you the URLs of the simulated actors.
 
 ## Test Validation
 
