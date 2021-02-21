@@ -1,30 +1,21 @@
 # XDS Toolkit
 
-[[Using the Filter Proxy]]
+## Download
 
-[[Configuring Toolkit for Connectathon]]
+[Downloads/Releases](https://github.com/usnistgov/iheos-toolkit2/releases)
 
-[[Testplan Design Patterns]]
-
-[[TLS Configuration for TLS 1.2]]
-
-[[Custom registry metadata validator]]
-
-[[Creating custom Conformance Tool test collection]]
-
-[[Using simulators instead of the old Public Registry server]]
-
+## Introduction
 [[What is XDS Toolkit?|what-is]]
 
 [[Profile Coverage]]
 
 [[Testing Methodology]]
 
-[[Toolkit Structure]]
+## For End Users
 
-[[Security]]
+[[Conformance Testing]]
 
-[[Tool Descriptions|tooldocs]]
+## Deployment Information
 
 [Downloads/Releases](https://github.com/usnistgov/iheos-toolkit2/releases)
 
@@ -32,7 +23,44 @@
 
 [[Configuring|Toolkit-properties-help]]
 
+[[TLS Configuration for TLS 1.2]]
+
+[[Configuring Toolkit for Connectathon]]
+
+## For Developers
+
+[[Testplan Design Patterns]]
+
+[[Toolkit Structure]]
+
+[[Test Writing Guide]]
+
 [[Code System Management]]
+
+[[Branch usage]]
+
+[[Building and Releasing]]
+
+[[Developer's blog|blog]]
+
+
+
+## Other
+
+[[Using the Filter Proxy]]
+
+
+
+
+[[Custom registry metadata validator]]
+
+[[Creating custom Conformance Tool test collection]]
+
+[[Using simulators instead of the old Public Registry server]]
+
+[[Security]]
+
+[[Tool Descriptions|tooldocs]]
 
 [[Operating Modes]]
 
@@ -42,24 +70,15 @@
 
 [[Testing Capabilities]]
 
-[[Test Writing Guide]]
-
 [[FAQ]]
-
 
 [[FHIR Work]]
 
 [[MHD Testing Architecture]]
 
-
 [Home page/Internet installation](https://ihexds.nist.gov)
-
-[[Developer's blog|blog]]
 
 [[Plans]]
 
 [[Release Schedule]]
 
-[[Branch usage]]
-
-[[Building and Releasing]]
