@@ -15,12 +15,37 @@ There are tests where the Responding Imaging Gateway needs to distribute a singl
 
 ## Instructions
 
+### Configuration
+Your Responding Imaging Gateway will retrieve data from three Imaging Document Source simulators: E, F and G. Your system will also be sent requests for a fourth Imaging Document Source as an error condition. Do configure your Responding Imaging Gateway to recognize simulators E, F and G per the table below.
+
+| Community | Entity                 | Identifier Type      | Identifier Value
+|-----------|------------------------|----------------------|------------------
+|     D     | Community              | homeCommunityID      | urn:oid:1.3.6.1.4.1.21367.13.70.201
+|     D     | Imaging Doc Source (E) | Repository Unique ID | 1.3.6.1.4.1.21367.13.71.201.1
+|     D     | Imaging Doc Source (F) | Repository Unique ID | 1.3.6.1.4.1.21367.13.71.201.2
+|     D     | Imaging Doc Source (G) | Repository Unique ID | 1.3.6.1.4.1.21367.13.71.201.3
+
+
+
+### Simulator Endpoints
+
+The endpoints of the simulator actors are tied to the session name you defined. When you create the test environment in the Conformance Test pane, it will tell you the URLs of the simulated actors.
+
+**Notes on Simulator Endpoints**
+
+* March, 2021: All traffic to the simulators is routed through a proxy. The URL of all simulator endpoints should begin with http://tools.iheusa.org/xds-imaging.
+* March, 2021: No TLS configuration is available.
+
 ### Before Test Execution
 1. Access the XDSToolkit server that is designated for testing imaging actors.
 
-    + For Connectathons, use http://xds-imaging-tools
+    + For Connectathons, use http://tools.iheusa.org/xds-imaging
 
     + For other testing, contact the testing manager for the proper URL
+
+1. Define a test session for your system. Follow the naming convention: **organization**-rig where **organization** is a short name. Do not use any spaces in the test session. 
+
+    ![](https://github.com/stl-steve-moore/screen-captures/blob/master/gamma-rig_session.png)
 
 1. Define your Responding Imaging Gateway as a system in the test software.
 
@@ -28,9 +53,6 @@ There are tests where the Responding Imaging Gateway needs to distribute a singl
 xxxx!
 Follow the naming convention: **organization**-sut__rig where **organization** is a short name.
 Do not use any spaces in the test session.
-1. Define a test session for your system. Follow the naming convention: **organization**-rig where **organization** is a short name. Do not use any spaces in the test session. 
-
-    ![](https://github.com/stl-steve-moore/screen-captures/blob/master/gamma-rig_session.png)
 
 1. Select the Conformance Tests link in the toolkit.
 1. In the selection widget at the top right part of the Conformance Test pane, make sure you select the proper test session and your system as the system under test.
@@ -47,10 +69,6 @@ We recommend that you run the _Single Image, Single IDS_ test as the first step.
 Once you have successfully completed the _Single Image, Single IDS_ test, you can run the remaining tests individually or you can run all of the tests as a batch.
 
 Each time you run a test, the test software does remove the prior result and sends a new request to your Responding Imaging Gateway. Running test A should not disturb the results from test B.
-
-## Endpoints
-
-The endpoints of the simulator actors are tied to the session name you defined. When you create the test environment in the Conformance Test pane, it will tell you the URLs of the simulated actors.
 
 ## Test Validation
 
