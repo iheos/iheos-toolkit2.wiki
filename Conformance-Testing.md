@@ -16,5 +16,7 @@ The XDS Toolkit supports conformance testing for IHE Actos listed below. A tutor
 
  - Imaging Document Consumer
  - Imaging Document Source
- - Initiating Imaging Gateway
- - Responding Imaging Gateway
+ - [Initiating Imaging Gateway](Conformance-XCAI-Initiating-Imaging-Gateway)
+   - XCA-I
+ - [Responding Imaging Gateway](Conformance-XCAI-Responding-Imaging-Gateway)
+   - XCA-I
