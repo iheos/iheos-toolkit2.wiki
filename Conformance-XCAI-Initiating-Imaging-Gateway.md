@@ -18,17 +18,19 @@ There are tests where the Initiating Imaging Gateway needs to distribute a singl
 ### Before Test Execution
 1. Access the XDSToolkit server that is designated for testing imaging actors.
 
-    + For Connectathons, use http://xds-imaging-tools
+    + For Connectathons, use http://tools.iheusa.org/xds-imaging
 
     + For other testing, contact the testing manager for the proper URL
+
+1. Define a test session for your system. Follow the naming convention: **organization**-iig where **organization** is a short name. Do not use any spaces in the test session.
+
+    ![](https://github.com/stl-steve-moore/screen-captures/blob/master/delta-iig_session.png)
+
 
 1. Define your Initiating Imaging Gateway as a system in the test software. Use following naming convention: **organization**-sut__iig.
 
     ![](https://github.com/stl-steve-moore/screen-captures/blob/master/delta-sut__iig.png)
 
-1. Define a test session for your system. Follow the naming convention: **organization**-iig where **organization** is a short name. Do not use any spaces in the test session.
-
-    ![](https://github.com/stl-steve-moore/screen-captures/blob/master/delta-iig_session.png)
 
 1. Select the Conformance Tests link in the toolkit.
 1. In the selection widget at the top right part of the Conformance Test pane, make sure you select the proper test session and your system as the system under test.
