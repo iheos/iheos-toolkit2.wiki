@@ -14,7 +14,7 @@ Java version 8 and Tomcat version 7 or later. We run on Tomcat 8.
 
 **Version 4**: If you are testing SAML then Java 8 is required. See [[Issue with Java 7 and Toolkit 4]] for details.
 
-Java 9 is not yet supported. We have tested with it and Toolkit will not run correctly.
+**Version 7.7.0**: Java 9 is supported. 
 
 ## Install the WAR
 
