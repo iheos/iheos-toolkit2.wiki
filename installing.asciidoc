@@ -8,11 +8,11 @@ The downloads are found at https://github.com/usnistgov/iheos-toolkit2/releases.
 
 ## System set up
 
-Java version 8 and Tomcat version 7 or later. We run on Tomcat 8.
+Java version 8 and Tomcat version 7 or later. We run on Tomcat 9.
 
-**Version 4**: As of Version 4 our development environment is Oracle Java 8 and Tomcat 7.
+**Version 4**: Development environment was Oracle Java 8 and Tomcat 7.
 
-**Version 4**: If you are testing SAML then Java 8 is required. See [[Issue with Java 7 and Toolkit 4]] for details.
+**Version 4**: If you are testing SAML then Java 8 is required. See link:../Issue-with-Java-7-and-Toolkit-4[Issue with Java 7 and Toolkit 4]  for details. 
 
 **Version 7.7.0**: Java 9 is supported. 
 
@@ -50,7 +50,7 @@ When toolkit is opened it will complain about not finding the External Cache.  T
 
 ## Configure
 
-When Toolkit starts for the first time it is likely that the configured External Cache location will not exist on your machine.  The exact error message will vary since it is coming from your system.  Either way the error will be displayed in a dialog box.  Hit *Ok* to get rid of the error and continue below.
+When Toolkit starts for the first time it is likely that the configured External Cache location will not exist on your machine. The exact error message will vary since it is coming from your system.  Either way the error will be displayed in a dialog box.  Hit *Ok* to get rid of the error and continue below.
 
 At the top of the window is a link labeled Toolkit Configuration.  Open it.  It will challenge you for a password.  It is *easy*.  
 
@@ -87,7 +87,11 @@ it is also necessary to configure Tomcat.
 ## Configuring Tomcat
 
 If you are not using TLS then Tomcat requires no configuration. Just update toolkit.properties with the non-TLS
-port from Tomcat.
+port from Tomcat. Usually the Tomcat default non-TLS port is `8080`. The XDS Toolkit web application GUI can be used to update `toolkit.properties`.
+
+If the XDS Toolkit you downloaded was configured with Toolkit Port `9770` and Tomcat non-TLS is configured for `8080`, update Toolkit Port to match Tomcat non-TLS port. Click the Toolkit Configuration link on the left menu, change the Toolkit Port to `8080`, and click Save. (Default admin password is *easy*.) Tomcat or the XDS Toolkit web application should be restarted for the change to take effect. Upon restart, existing simulator ports are automatically updated.
+
+In future XDS Toolkit releases, the Toolkit_Port may change to port 8080 to align with the Tomcat default HTTP port.
 
 ## Configuring for TLS
 
@@ -114,7 +118,7 @@ Environment.
 
 ### Server TLS configuration
 
-See link:Tomcat-SSL-configuration-for-HTTPS[here] for instructions.
+See link:../Tomcat-SSL-configuration-for-HTTPS[here] for instructions.
 
 ## Upgrade Toolkit from Prior Version
 With no extra configuration, Toolkit maintains a properties file under the Tomcat folder structure in *.../WEB-INF/classes/toolkit.properties*.
