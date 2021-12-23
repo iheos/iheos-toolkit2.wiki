@@ -86,12 +86,11 @@ it is also necessary to configure Tomcat.
 
 ## Configuring Tomcat
 
-If you are not using TLS then Tomcat requires no configuration. Just update toolkit.properties with the non-TLS
-port from Tomcat. Usually the Tomcat default non-TLS port is `8080`. The XDS Toolkit web application GUI can be used to update `toolkit.properties`.
+Toolkit releases prior to v7.7.1 may have used a default port 9770. Check if non-TLS Tomcat Connector port is the same as Toolkit non-TLS port. If the XDS Toolkit you downloaded was configured with Toolkit Port 9770 and Tomcat non-TLS is configured for port 8080, update Toolkit Properties Toolkit Port to match Tomcat non-TLS port. In XDS Toolkit, click the Toolkit Configuration link on the left menu, change the Toolkit Port to 8080, and click Save. (Default admin password is easy.) Tomcat or the XDS Toolkit web application should be restarted for the change to take effect. Upon restart, existing simulator ports are automatically updated.
+	
+In Toolkit Release v7.7.1 and above, The default Toolkit non-TLS port 8080 matches the default Tomcat port 8080.
 
-If the XDS Toolkit you downloaded was configured with Toolkit Port `9770` and Tomcat non-TLS is configured for `8080`, update Toolkit Port to match Tomcat non-TLS port. Click the Toolkit Configuration link on the left menu, change the Toolkit Port to `8080`, and click Save. (Default admin password is *easy*.) Tomcat or the XDS Toolkit web application should be restarted for the change to take effect. Upon restart, existing simulator ports are automatically updated.
-
-In future XDS Toolkit releases, the Toolkit_Port may change to port 8080 to align with the Tomcat default HTTP port.
+If you are not using TLS then Tomcat requires no configuration.
 
 ## Configuring for TLS
 
