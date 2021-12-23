@@ -33,7 +33,7 @@ With Java Logging, previous Log4j Logger method calls across the entire Toolkit 
 
 ## Logging Properties Configuration
 
-In the expanded contents of the XDS Toolkit web application, the logging properties can be configured through the `xdstools/WEB-INF/classes/logging.properties` file. In the source code, this file is located in `iheos-toolkit/xdstools2/src/main/resources/logging.properties`.
+In the expanded contents of the XDS Toolkit web application, the logging properties can be configured through the `xdstools/WEB-INF/classes/logging.properties` file. In the source code, this file is located in `iheos-toolkit/xdstools2/src/main/resources/logging.properties`. A copy of this file can be viewed [here](https://github.com/usnistgov/iheos-toolkit2/blob/master/xdstools2/src/main/resources/logging.properties).
 
 If XDS Toolkit is running in Tomcat, logging.properties from the web application classpath is automatically loaded. Changes can be made to this file but the web application needs to be restarted for the logging parameters to take effect.
 
