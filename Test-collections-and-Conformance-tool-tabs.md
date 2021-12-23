@@ -93,7 +93,7 @@ To map test plans to the MHD profile use:
 Notice how the actorCode is the same for both actors.
 
 ### Unit test:
-Xdstools2 module has a unit test ToolTabConfigVerifyTcCodesTest#'Verify if Tc codes in ToolTabConfig match values in ActorType' which can be run to verify if all codes are valid in the ConfTestsTabs.xml file.
+Xdstools2 module has a unit test ToolTabConfigVerifyTcCodesTest#'Verify if Tc codes in ToolTabConfig match values in ActorType' which can be run to verify if all codes are valid in the ConfTestsTabs.xml file. The xdstools2 Maven module declares in its POM.xml file a Java system property that is used to pass the file path to the tab configuration XML file in the Java src folder. 
 
 Sample output of the unit test is shown below.
 
