@@ -39,4 +39,4 @@ If XDS Toolkit is running in Tomcat, logging.properties from the web application
 
 If XDS Toolkit is not running Tomcat, the Logging Properties Java System Property `java.util.logging.config.file` must be set to the absolute file path leading to the loggging.properties in the web application classpath.
 
-Contents of the Java Logging logging.properties file can be viewed from the XDS Toolkit Toolkit Configuration user interface. Although there is no sensitive information in the logging.properties, the unadvertised link is only available through the Toolkit Configuration admin user tool link menu.
+Contents of the Java Logging logging.properties file can be viewed from the XDS Toolkit Toolkit Configuration user interface. Although there is no sensitive information in the logging.properties, the [unadvertised link](http://localhost:8080/xdstools/sim/loggingProperties) is only available through the Toolkit Configuration admin user tool link menu.
