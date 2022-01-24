@@ -117,3 +117,17 @@ The toolkit web.xml located in WEB-INF must have this element added to direct th
         </user-data-constraint>
     </security-constraint>
 ----
+
+### Toolkit Properties Update
+These toolkit.properties are required when https GUI is used. Update these toolkit.properties:
+[source]
+Using_SSL=true
+SSL_Port=12094
+
+These properties are used when navigating to Simulators, Logs, or the using the Copy log link URL feature.
+
+SSL_Port is used to build a link like this: 
+SimResource Link:
+https://cat-nist-tools.ihe-europe.net.example.com:12094/xdstools/Xdstools2.html#SimMsgViewer:default__test1/reg/rb/2020_11_01_15_59_12_836
+
+Port connector 12094 uses a different cert only for the web browser https UI. This is not to be confused with the certificate configured with Tomcat TLS connector Port (example 12091) that uses a Gazelle-issued cert for XDS Toolkit TLS testing purpose.
