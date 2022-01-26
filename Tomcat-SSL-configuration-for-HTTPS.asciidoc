@@ -40,22 +40,22 @@ This port is defined in toolkit.properties as Toolkit_TLS_Port
 ----
     <Connector
            port="12091"
-	       protocol="org.apache.coyote.http11.Http11NioProtocol"
-	       SSLEnabled="true"
+	   protocol="org.apache.coyote.http11.Http11NioProtocol"
+	   SSLEnabled="true"
            maxHttpHeaderSize="8192"
-	       maxThreads="150"
-	       enableLookups="true"
-	       disableUploadTimeout="true"
-	       acceptCount="100"
-	       scheme="https"
-	       secure="true"
+	   maxThreads="150"
+	   enableLookups="true"
+	   disableUploadTimeout="true"
+	   acceptCount="100"
+	   scheme="https"
+	   secure="true"
            ciphers="TLS_RSA_WITH_AES_128_CBC_SHA,SSL_RSA_WITH_3DES_EDE_CBC_SHA"
-	       clientAuth="true"   <!-- 1 ->
+	   clientAuth="true"   <!-- 1 ->
            keystoreFile="/home/bmpaws/ec/environment/default/keystore/keystore"  <!-- 2 ->
            keystorePass="changeit"
            truststoreFile="/home/bmpaws/ec/environment/default/keystore/keystore"
            truststorePass="changeit"
-	       />
+    />
 ----
 <1> Mutual TLS
 <2> The External Cache is at /home/bmpaws/ec
@@ -75,22 +75,22 @@ To operate the UI on https the follow element must be added to config/server.xml
     <Connector
            port="12094"
            protocol="HTTP/1.1"
-	       SSLEnabled="true"
+           SSLEnabled="true"
            maxHttpHeaderSize="8192"
-	       maxThreads="150"
-	       enableLookups="true"
-	       disableUploadTimeout="true"
-	       acceptCount="100"
-	       scheme="https"
-	       secure="true"
-	       clientAuth="false"  <!-- 1 ->
+	   maxThreads="150"
+	   enableLookups="true"
+	   disableUploadTimeout="true"
+	   acceptCount="100"
+	   scheme="https"
+	   secure="true"
+	   clientAuth="false"  <!-- 1 ->
            SSLProtocol="TLSv1+TLSv1.1+TLSv1.2"
            sslEnabledProtocols="TLSv1.2"
            SSLCipherSuite="HIGH:!ADH"
            SSLCertificateFile="/sites/www/certs/hit-dev.crt"   <!-- 2 -->
            SSLCertificateKeyFile="/sites/www/certs/hit-dev.key"
            SSLCertificateChainFile="/sites/www/certs/chain.crt"
-	       />
+       />
 ----
 <1> Browser does not do mutual TLS
 <2> This should be a cert from a well known CA that your browser recognizes or you will have to install the Root CA
