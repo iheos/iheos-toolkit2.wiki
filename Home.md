@@ -43,7 +43,7 @@
 
 [[Developer's blog|blog]]
 
-
+[[Debugging Xdstools2 GWT Client Code]]
 
 ## Other
 
