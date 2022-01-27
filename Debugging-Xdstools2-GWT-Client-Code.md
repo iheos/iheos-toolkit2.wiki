@@ -26,7 +26,14 @@ According to [Thomas Broyer](https://github.com/gwtproject/gwt/issues/9693#issue
 My TL;DR would be: DevMode is deprecated, use CodeServer instead.
 
 ## Approach: Use CodeServer
-Reference page: http://www.gwtproject.org/doc/latest/DevGuideCompilingAndDebugging.html#using_an_ide_with_dev_mode
+
+Using my own server in development mode instead of GWT’s built-in Jetty instance
+
+Reference: 
+    http://www.gwtproject.org/doc/latest/DevGuideCompilingAndDebugging.html#use_my_own_server_in_development_mode_instead_of_GWT
+
+Reference:
+    http://www.gwtproject.org/articles/superdevmode.html
 
 ## Fix
 In `Xdstools2.gwt.xml`
