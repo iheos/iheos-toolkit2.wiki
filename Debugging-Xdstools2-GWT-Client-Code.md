@@ -2,9 +2,11 @@
 
 ## Environment and Tool Requirements
 * Java 8 JDK Development Environment
-* IntelliJ (IJ) Ultimate was used, this method was not tested in the IntelliJ Community edition or other IDEs.
+* IntelliJ (IJ) Ultimate 
 * Tomcat 9.0.26
 * Chrome Web Browser
+
+This debugging method was not tested in the IntelliJ Community edition or other IDEs.
 
 ## Why these instructions?
 GWT 2.8.2 is used in Toolkit to support Java 9+ Runtime, and some Toolkit jars were updated like jackson-annotations-2.11.3.jar, but the Jetty web server inside of GWT SuperDevMode startup failed to start. There is no debugging support.
@@ -27,7 +29,7 @@ My TL;DR would be: DevMode is deprecated, use CodeServer instead.
 
 ## Approach: Use CodeServer
 
-Using my own server in development mode instead of GWT’s built-in Jetty instance
+Instead of GWT’s built-in Jetty server, this approach is to use a separate web application server for development mode.
 
 Reference: 
     http://www.gwtproject.org/doc/latest/DevGuideCompilingAndDebugging.html#use_my_own_server_in_development_mode_instead_of_GWT
@@ -111,7 +113,7 @@ xdstools2
 Click "Dev Mode On" to start development mode.
 ```
 
-Create a new Dev Mode On bookmark in the Chrome browser bookmarks bar.
+Create a new Dev Mode On bookmark in the Chrome browser bookmarks bar. *Note*: This is a one-time setup, once the bookmark is made, it not necessary to re-create the bookmark.
 
 This web browser tab should already be open, if not, open:
 
