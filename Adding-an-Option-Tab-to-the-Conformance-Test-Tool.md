@@ -9,7 +9,7 @@ Actor Options are configured in a actor's orchestration builder class. For examp
                 new ActorAndOption("rg", XUA_OPTION, "XUA Option", false));
     }
 
-If no other Options besides the Required tests tab is desired, the ACTOR_OPTIONS list can be omitted. 
+If no other Options besides the Required Tests Tab is desired, the ACTOR_OPTIONS list can be omitted. 
 
 In the event an ACTOR_OPTIONS list is defined for the first time in an orchestration builder class, it must be registered in the ActorOptionManager class by adding it to the actorOptions map as a key/value pair as pointed out below:
 
@@ -36,6 +36,6 @@ When a single test is run, through the Play button at the test level, a new SAML
 (For information on SAML using other tools such as FindDocuments and Simulator configuration, see [SAML Validation using Gazelle](https://github.com/usnistgov/iheos-toolkit2/wiki/SAML-Validation-against-Gazelle).)
 
 ### SAML for the XUA Option
-Tests that use other types of Gazelle STS usernames such as Xuabad, see this page [Gazelle STS Xua usernames](https://docs.google.com/spreadsheets/d/18dG9yKJizxOBQl8JKiTr2_OPHGhgRd-4Ue0NBNHWC60/edit#gid=0), are grouped by the `xua` test collection. For example, XUA Option tests for the RG actor are tagged by the `rg_xua` text value in the `collections.txt` file in the Toolkit's [test kit](https://github.com/usnistgov/iheos-toolkit2/wiki/Managing-Multiple-Test-Kits#what-is-a-test-kit) test plan folder.
+Tests that use other types of Gazelle STS usernames such as Xuabad, see this page [Gazelle STS Xua usernames](https://docs.google.com/spreadsheets/d/18dG9yKJizxOBQl8JKiTr2_OPHGhgRd-4Ue0NBNHWC60/edit#gid=0), are grouped by the `xua` test collection. For example, XUA Option Tests for the RG actor are tagged by the `rg_xua` text value in the `collections.txt` file in the Toolkit's [test kit](https://github.com/usnistgov/iheos-toolkit2/wiki/Managing-Multiple-Test-Kits#what-is-a-test-kit) test plan folder.
 
-The XUA Option tests follow a special naming convention that is easier to maintain than embedding instructions within the test plan. The username is coded as the last part of the test instance name separated by an underscore character. For example `15808_Xuabad` implies Xuabad SAML assertion is used for all step transactions, in the all sections, within a test plan. This convention only applies to the XUA Option and has no effect on other actor options.
+XUA Option Tests follow a special naming convention that is easier to maintain than embedding instructions within the test plan. The username is coded as the last part of the test instance name separated by an underscore character. For example `15808_Xuabad` implies Xuabad SAML assertion is used for all step transactions, in the all sections, within a test plan. This convention only applies to the XUA Option and has no effect on other actor options.
