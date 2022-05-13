@@ -9,7 +9,7 @@
 This debugging method was not tested in the IntelliJ Community edition or other IDEs.
 
 ## Why these instructions?
-GWT 2.8.2 is used in Toolkit to support Java 9+ Runtime, and some Toolkit jars were updated like jackson-annotations-2.11.3.jar, but the Jetty web server inside of GWT SuperDevMode startup failed to start. There is no debugging support.
+GWT 2.8.2 is used in Toolkit to support Java 9+ Runtime. In addition, some Toolkit jars were updated, like jackson-annotations-2.11.3.jar, but the Jetty web server inside of GWT SuperDevMode startup failed to start. There is no debugging support.
 
 Example of Jetty startup error
 ```
@@ -20,7 +20,7 @@ MultiException[java.lang.RuntimeException: Error scanning entry module-info.clas
 ```
 
 ### Cause:
-The cause is documented here, with no official support, but walk-arounds.
+The cause is documented here, with no official support, but a walk-around.
 https://github.com/gwtproject/gwt/issues/9606
  Update jetty-9.2.14.v20151106 in gwt-dev to more recent version 9.4+ #9606 
 
@@ -29,7 +29,7 @@ My TL;DR would be: DevMode is deprecated, use CodeServer instead.
 
 ## Approach: Use CodeServer
 
-Instead of GWT’s built-in Jetty server, this approach is to use a separate web application server for development mode.
+Instead of using GWT’s built-in Jetty server, this approach is to use a separate web application server for development mode.
 
 Reference: 
     http://www.gwtproject.org/doc/latest/DevGuideCompilingAndDebugging.html#use_my_own_server_in_development_mode_instead_of_GWT
