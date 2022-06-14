@@ -20,7 +20,7 @@ Java version 8 and Tomcat version 7 or later. We run on Tomcat 9.
 
 The above download is for the WAR file for toolkit.  This should be installed in Tomcat by copying it to the webapps directory. Tomcat should open it immediately.  If not then restart Tomcat.
 
-If manual extraction of the WAR file contents is needed, do not use `unzip` to extract contents, as this likely corrupts some file names in the `xdstools\toolkitx\datasets\CAT\Patients` folder. Use `jar -xf xdstools.war` to extract contents manually if needed.
+If manual extraction of the WAR file contents is needed, do not use `unzip` to extract contents, as this likely corrupts some international language file names if there were used. Use `jar -xf xdstools.war` to extract contents manually if needed.
 
 Multiple versions of toolkit can be run at the same time from the same instance of Tomcat.  If you name the downloaded WAR file xdstools2.war then it will run from that name (http://host:port/xdstools2).  Change the filename (before you move it to Tomcat's webapps directory) and the URL will follow. Technically this name is the App Context. 
 
