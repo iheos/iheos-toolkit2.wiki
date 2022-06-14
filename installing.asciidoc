@@ -20,11 +20,13 @@ Java version 8 and Tomcat version 7 or later. We run on Tomcat 9.
 
 The above download is for the WAR file for toolkit.  This should be installed in Tomcat by copying it to the webapps directory. Tomcat should open it immediately.  If not then restart Tomcat.
 
+If manual extraction of the WAR file contents is needed, do not use `unzip` to extract contents, as this likely corrupts some file names in the `xdstools\toolkitx\datasets\CAT\Patients` folder. Use `jar -xf xdstools.war` to extract contents manually if needed.
+
 Multiple versions of toolkit can be run at the same time from the same instance of Tomcat.  If you name the downloaded WAR file xdstools2.war then it will run from that name (http://host:port/xdstools2).  Change the filename (before you move it to Tomcat's webapps directory) and the URL will follow. Technically this name is the App Context. 
 
 If you run multiple copies they must each have their own private external cache.
 
-**Version 4**: As of Version 4 the download will be named xdstools4.X.Y.war and should be renamed to xdstools4.war before installing it in Tomcat.  Actually this is only our convention.  It can be installed under any name you like.  See [[Renaming Toolkit]] for details.
+**Version 4**: As of Version 4 the download will be named xdstools4.X.Y.war and should be renamed to xdstools4.war before installing it in Tomcat.  Actually this is only our convention.  It can be installed under any name you like.  See link:../Renaming-Toolkit[Renaming Toolkit] for details.
 
 ## Create the External Cache
 
@@ -32,7 +34,7 @@ The External Cache is an area on local disk that Toolkit uses for saving generat
 
 ### Optional: Add Files for Testing Imaging Functions
 
-If you are testing XDS-I.b or XCA-I.b, there is additional configuration required. You can find those instructions here: [[Configuring Toolkit for Imaging Tests]]. If you are only concerned with the traditional XDS.b, XCA, ... tests, you can ignore this.
+If you are testing XDS-I.b or XCA-I.b, there is additional configuration required. You can find those instructions here: link:../Configuring-Toolkit-for-Imaging-Tests[Configuring Toolkit for Imaging Tests]. If you are only concerned with the traditional XDS.b, XCA, ... tests, you can ignore this.
 
 ## Launch Toolkit
 
