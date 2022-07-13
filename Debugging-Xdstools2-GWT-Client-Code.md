@@ -8,7 +8,7 @@
 
 This debugging method was not tested in the IntelliJ Community edition or other IDEs.
 
-## Why these instructions?
+## Purpose
 GWT 2.8.2 is used in Toolkit to support Java 9+ Runtime. In addition, some Toolkit jars were updated, like jackson-annotations-2.11.3.jar, but the Jetty web server inside of GWT SuperDevMode startup failed to start. There is no debugging support.
 
 Example of Jetty startup error
