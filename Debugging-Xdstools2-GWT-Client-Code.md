@@ -71,7 +71,7 @@ Enable [x] with JavaScript debugger
 ```
 
 ### In IntelliJ, Create a new Tomcat Run/Debug configuration
-Use a dedicated Tomcat web server directory for XdsToolkit development
+Use a dedicated Tomcat web server directory for XdsToolkit development by creating a new Tomcat Home directory, for example, `apache-tomcat-9.0.26_testxdsdev`.
 
 Settings
 
