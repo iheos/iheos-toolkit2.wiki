@@ -9,7 +9,7 @@
 This debugging method was not tested in the IntelliJ Community edition or other IDEs.
 
 ## Purpose
-GWT 2.8.2 is used in Toolkit to support Java 9+ Runtime. In addition, some Toolkit jars were updated, like jackson-annotations-2.11.3.jar, but the Jetty web server inside of GWT SuperDevMode startup failed to start. There is no debugging support.
+GWT 2.8.2 is used in Toolkit to support Java 9+ Runtime. In addition, some Toolkit jars were updated, like jackson-annotations-2.11.3.jar, but the Jetty web server inside of GWT SuperDevMode startup failed to start. There is no GWT client code debugging support through the IntelliJ IDE. In the past, breakpoints could be set directly from the IDE but now with these instructions, the place to set breakpoints changes from the IDE to the Chrome Web Browser.
 
 Example of Jetty startup error
 ```
@@ -56,6 +56,7 @@ New Run/Debug IntelliJ configurations are required.
 Settings
 ```
 Enable Use Super Dev Mode
+Module: xdstools
 GWT modules to load: all
 VM options: -Xmx768m
 Dev Mode parameters: -noserver -war /C:/Users/sunil/myprojects/iheos-toolkit2/xdstools2/target/xdstools2-7.8.0-SNAPSHOT
@@ -101,6 +102,9 @@ You should see
 In IntelliJ, Click the Debug icon on the Tomcat configuration first, then after it starts up, click Debug on the GWT configuration (Jetty).
 
 After both servers complete the startup,
+Check the Debug window tool output of Xdstools2 (client only)
+Notice the print out
+`The code server is ready at http://127.0.0.1:9876/`
 
 Open http://127.0.0.1:9876/
 You should see:
@@ -130,15 +134,17 @@ Choose a module to recompile:
 
 Click Compile
 
+### Setting breakpoints
 
-Go to Chrome Inspector, `Ctrl+Shift+I`
+In the Chrome browser tab, Open Chrome Inspector or use keyboard shortcut `Ctrl+Shift+I`
 
-Navigate to Sources, 127.0.0.1:9876 
-You should see
+Navigate to Sources, open `xdstools2 (Xdstools2.html)\127.0.0.1:9876`
+
+Under this tree node item, you should see
 
 `sourcemaps/xdstools2`
 
-Open the desired Client code (Java sourcemap).
+Open the desired Client code (Java sourcemap) in `gov/nist/toolkit`.
 
 Set a breakpoint.
 
