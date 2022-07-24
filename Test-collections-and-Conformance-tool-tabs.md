@@ -111,8 +111,10 @@ Checking actor Responding Imaging Gateway... 1 xca-i option(s) verified using Ac
 
 Process finished with exit code 0
 ```
+### Conformance tests display logic
+See ConformanceTestTab#displayTestCollection
 
-### TestSorter
+#### TestSorter
 Conformance test names are sorted through the front-end client code using a Java class named TestSorter.
 
 ### History behind some uses of the ActorType#shortName:
