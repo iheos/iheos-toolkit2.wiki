@@ -6,7 +6,7 @@ There are three parts to the Conformance tool tab configuration.
 
 ## The Collections.txt file
 The `collections.txt` file in a test definition tells which actor/profile/option(s) to link the test to. 
-The annotations in collections.txt' follow a strict naming convention.
+The annotations in `collections.txt` follow a strict naming convention.
 There are three parts to this convention. Actor, profile, and 
 option. Actor is always required but the profile and option are optional. If they are 
 excluded, profile will default to XDS, and option will default to Required. 
@@ -112,7 +112,8 @@ Checking actor Responding Imaging Gateway... 1 xca-i option(s) verified using Ac
 Process finished with exit code 0
 ```
 
-
+### TestSorter
+Conformance test names are sorted through the front-end client code using a Java class named TestSorter.
 
 ### History behind some uses of the ActorType#shortName:
 
