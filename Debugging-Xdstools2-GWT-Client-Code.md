@@ -9,7 +9,7 @@
 This debugging method was not tested in the IntelliJ Community edition or other IDEs.
 
 ## Purpose
-GWT 2.8.2 is used in Toolkit to support Java 9+ Runtime. In addition, some Toolkit jars were updated, like jackson-annotations-2.11.3.jar, but the Jetty web server inside of GWT SuperDevMode startup failed to start. There is no GWT client code debugging support through the IntelliJ IDE. In the past, breakpoints could be set directly from the IDE but now with these instructions, the place to set breakpoints changes from the IDE to the Chrome Web Browser.
+GWT 2.8.2 is used in Toolkit to support Java 9+ Runtime. In addition, some Toolkit Maven project dependencies (JARs) were updated, like jackson-annotations-2.11.3.jar, but the Jetty web server inside of GWT SuperDevMode startup failed to start. There is no GWT client code debugging support through the IntelliJ IDE. In the past, breakpoints could be set directly from the IDE but now with these instructions, the place to set breakpoints changes from the IDE to the Chrome Web Browser.
 
 Example of Jetty startup error
 ```
