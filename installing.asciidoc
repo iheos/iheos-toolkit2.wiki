@@ -119,7 +119,7 @@ Environment.
 
 ### Server TLS configuration
 
-See link:../Tomcat-SSL-configuration-for-HTTPS[here] Security for background information link:Security[here] and TLS configuration link:/Tomcat-SSL-configuration-for-HTTPS[here] and for instructions.
+See Toolkit security background information link:Security[here] and TLS configuration link:Tomcat-SSL-configuration-for-HTTPS[here] and for instructions.
 
 ## Upgrade Toolkit from Prior Version
 With no extra configuration, Toolkit maintains a properties file under the Tomcat folder structure in *.../WEB-INF/classes/toolkit.properties*.
