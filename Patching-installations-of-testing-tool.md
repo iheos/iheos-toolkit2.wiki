@@ -1,0 +1,1 @@
+A toolkit release war file can be uploaded to the server and the contents can be extracted to the respective `webapps` directory. In the case of FTK, the serviceProperties.json must be manually backed up and restored after the patch.
