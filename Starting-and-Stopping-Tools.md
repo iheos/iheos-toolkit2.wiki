@@ -7,7 +7,7 @@ export FTK_BASE=$CATALINA_HOME/Toolkits/FhirToolkit
 export EC_DIR=$CATALINA_HOME/Toolkits/ExternalCache 
 ```
 
-## Starting a toolkit base 
+## Starting a toolkit Tomcat base 
 -----------------------
 ```
 export CATALINA_BASE=$XTK_BASE
@@ -16,6 +16,13 @@ mkdir $CATALINA_BASE/logs
 cd $CATALINA_HOME/bin
 ./startup.sh
 ```
-## Stopping Tomcat
+## Stopping a toolkit Tomcat base
 ---------------
 `./shutdown.sh`
+
+## Starting XDS Toolkit, FHIR Toolkit, and HAPI FHIR server 
+`cd $CATALINA_HOME/bin`
+`./start.sh jre1.8` (jre1.8 is required only if Java 8 is used)
+
+## Stopping all tools
+`./stop.sh`
