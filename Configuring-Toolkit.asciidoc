@@ -131,11 +131,11 @@ When Toolkit is linked to Gazelle for Connectathon or CAS environments, this is 
 
 ### Using_SSL=false
 
-Ignored. Do not change.
+Used only for the HTTPS GUI.
 
 ### SSL_Port=9443
 
-Ignored.  Do not change.
+Used only for the HTTPS GUI link generation.
 
 ### Default_Test_Session
 
@@ -149,4 +149,16 @@ Normally set to true for Multi-user mode.  When true no tools may be opened in d
 Wiki_Base_URL=https://github.com/usnistgov/iheos-toolkit2/wiki
 
 Pointer to the project wiki.  Wiki references in code use this base address.
+
+### Bypass_SecurityHeaderMuOnIncomingResponse=true
+Bypasses the must understand directive on an incoming response SOAP security header.
+
+### Sts_ActorName=GazelleSts
+The Actor site name which contains the endpoints.
+
+### Sts_TpName=GazelleSts
+The Test Plan name that executes a Gazelle SAML request.
+
+### Sts_RemoveWhitespace=true
+If false, white space is not removed from the SAML assertion.
 
