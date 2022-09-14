@@ -7,3 +7,4 @@
 6. [[Managing System Configurations at Connectathon]]
 7. [[Managing system configurations]]
 8. [[Connectathon-specific Post-Installation Tasks]]
+9. [[Starting and Stopping Tools]]
