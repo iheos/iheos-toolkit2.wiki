@@ -6,3 +6,4 @@
 5. [[TLS Configuration for TLS 1.2]]
 6. [[Managing System Configurations at Connectathon]]
 7. [[Managing system configurations]]
+8. [[Connectathon-specific Post-Installation Tasks]]
