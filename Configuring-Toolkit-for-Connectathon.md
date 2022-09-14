@@ -8,3 +8,4 @@
 7. [[Managing system configurations]]
 8. [[Connectathon-specific Post-Installation Tasks]]
 9. [[Starting and Stopping Tools]]
+10. [[Patching installations of testing tool]]
