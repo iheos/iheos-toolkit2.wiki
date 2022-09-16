@@ -7,7 +7,7 @@
 1. [[Managing System Configurations at Connectathon]]
 1. [[Managing system configurations]]
 1. [[Connectathon-specific Post-Installation Tasks]]
-1. [Shell environment variables]]
+1. [[Shell environment variables]]
 1. [[Starting and Stopping Tools]]
 1. [[Patching installations of testing tool]]
 1. [[Making a backup of installation]]
