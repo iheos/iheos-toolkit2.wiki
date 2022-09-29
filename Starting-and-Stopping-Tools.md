@@ -8,7 +8,7 @@ mkdir $CATALINA_BASE/logs
 cd $CATALINA_HOME/bin
 ./startup.sh
 ```
-## Stopping a toolkit Tomcat base
+## Stopping a Toolkit base
 ---------------
 `./shutdown.sh`
 
