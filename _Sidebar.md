@@ -20,4 +20,5 @@
 [[Renaming Toolkit]]<br />
 [[Toolkit API|toolkit_api]]<br />
 [[Managing system configurations]]<br />
+[[Configuring Toolkit for Connectathon]]<br />
 [[Developer's blog|blog]]
