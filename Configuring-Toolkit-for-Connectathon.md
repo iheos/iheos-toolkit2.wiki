@@ -9,5 +9,6 @@
 1. [[Connectathon-specific Post-Installation Tasks]]
 1. [[Toolkit Base (Tomcat CATALINA_BASE) shell environment variables]]
 1. [[Starting and Stopping Tools]]
+1. [[Publishing CAT home page links]]
 1. [[Patching installations of testing tool]]
 1. [[Making a backup of installation]]
