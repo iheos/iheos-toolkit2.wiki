@@ -13,3 +13,5 @@ At this point the Patient IDs should already have been loaded into toolkit.  Now
 You will see a large collection of Patient IDs in the Favorite Patient IDs list. Below that is the Generate V2 Patient Identity Feed section. In Patient ID to Send select All in Favorites. Then select cat__red (later cat__blue and cat__green) as the system to send to.  Press Run.  This will take a while if the list is long.  Repeat for blue and green.
 
 If you open the Simulator Manager you can see the update number of Patient IDs on each of these simulators.
+
+Create the simulator for the homeCommunityId test [here](https://github.com/usnistgov/iheos-toolkit2/wiki/Connectathon-homeCommunityId-test#building-the-test-environment-for-test-event-managers).
