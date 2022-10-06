@@ -99,6 +99,7 @@ You should see
     `C:\Users\sunil\myprojects\iheos-toolkit2\xdstools2\target\xdstools2-7.8.0-SNAPSHOT`
 
 ### Start Debugging
+Make sure only the main maven user build profile is selected in IntelliJ but not Integration-Tests profile or WebUI-Tests profile.
 In IntelliJ, Click the Debug icon on the Tomcat configuration first, then after it starts up, click Debug on the GWT configuration (Jetty).
 
 After both servers complete the startup,
