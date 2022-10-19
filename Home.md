@@ -72,9 +72,6 @@
 
 [[FAQ]]
 
-[[FHIR Work]]
-
-[[MHD Testing Architecture]]
 
 [Home page/Internet installation](https://ihexds.nist.gov)
 
