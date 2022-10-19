@@ -38,7 +38,7 @@ Cross-Enterprise User Assertion (XUA)
 
 (ATNA) (excluding Audit)
 
-Mobile Health Documents (MHD)
+Mobile Health Documents (MHD) coverage is superseded by NIST FHIR Toolkit
 
 Remove Metadata and Documents (RMD)
 
