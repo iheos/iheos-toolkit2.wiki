@@ -1,5 +1,15 @@
 # Development Plans
 
+# First Quarter 2023
+https://github.com/usnistgov/iheos-toolkit2/milestone/6[Release v7.9.0]
+
+XCDR ITI-80 (New transaction support may be implemented by Steve Moore)
+
+# 2022
+MHD support in XDS Toolkit is now superseded by NIST FHIR Toolkit
+
+Bug fix releases
+
 # Summer of 2018
 
 Here are things we are starting work on this summer.
