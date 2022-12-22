@@ -61,6 +61,9 @@ when toolkit is first launched.
 
 The password needed to configure toolkit.  Toolkit is delivered with the password easy.
 
+### Client_Cipher_Suites 
+comma separated list of cipher suites that toolkit will use when initiating a TLS connection. If nothing is specified in this property, toolkit software defaults to whatever the Java Runtime Environment uses when it creates a socket connection. An example is: TLS_RSA_WITH_AES_128_CBC_SHA, SSL_RSA_WITH_3DES_EDE_CBC_SHA
+
 ### Enable all ciphers=false
 
 This must always be false
@@ -164,3 +167,5 @@ The Test Plan name that executes a Gazelle SAML request.
 ### Sts_RemoveWhitespace=true
 If false, white space is not removed from the SAML assertion.
 
+### Wiki_Base_URL
+Location of wiki holding toolkit documentation. If wiki is moved all links from within toolkit can be updated by changing this setting. See https://github.com/usnistgov/iheos-toolkit2/wiki/Documentation-references-from-toolkit[Documentation references from toolkit].
