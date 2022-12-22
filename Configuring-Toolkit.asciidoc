@@ -31,7 +31,7 @@ As an example of what will not work, /home/bill/temp dir/ec.  This will not work
  *temp dir* directory name with the embeded space character.
 * This directory should start empty.  Toolkit will initialize it.
 
-For more detail on the External Cache see [here](../facilities/external_cache.html)
+For more detail on the External Cache see https://github.com/usnistgov/iheos-toolkit2/wiki/External-Cache[here] and https://github.com/usnistgov/iheos-toolkit2/wiki/Resolving-the-External_Cache-Toolkit-Property[this].
 
 ### Toolkit Host
 
@@ -98,12 +98,14 @@ Automatically run the orchestration provided for each actor type in the Conforma
 
 These properties control the respective fields in the V2 Patient Identity Feed
 
-————
+[source]
+--
 MSH_3=XDSTOOLS
 MSH_4=TK
 MSH_5=UNKNOWN
 MSH_6=UNKNOWN
-————
+--
+
 
 ### Archive_Logs=false
 
