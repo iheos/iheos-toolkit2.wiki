@@ -53,10 +53,12 @@ In `xdstools2\pom.xml`
 New Run/Debug IntelliJ configurations are required.
 ### In IntelliJ, Create a new GWT Configuration "Xdstools2 (client only)" Run/Debug configuration 
 
+Open 'Edit Run/Debug configurations' dialog, select GWT Configuration, click the Plus icon to Add New Configuration. (IntelliJ Ultimate edition supports GWT Configuration.)
+
 Settings
 ```
 Enable Use Super Dev Mode
-Module: xdstools
+Module: xdstools2
 GWT modules to load: all
 VM options: -Xmx768m
 Dev Mode parameters: -noserver -war /C:/Users/sunil/myprojects/iheos-toolkit2/xdstools2/target/xdstools2-7.8.0-SNAPSHOT
