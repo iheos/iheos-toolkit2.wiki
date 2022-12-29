@@ -15,3 +15,7 @@ Gazelle defines system names for use at Connectathon. When they are loaded into 
 - ODDS - On Demand Document Source
 
 The name assigned to your system in Gazelle will be used as a toolkit system name to hold all other configurations.
+
+Bug(s):
+
+ Query or Retrieve tool transaction selection [Bug #566](https://github.com/usnistgov/iheos-toolkit2/issues/566)
