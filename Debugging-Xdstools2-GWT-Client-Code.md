@@ -1,7 +1,7 @@
 # How-to Debug Xdstools2 GWT Client Code
 
 ## Environment and Tool Requirements
-* Java 8 JDK Development Environment
+* Java 8 JDK Development Environment (verifyy that JAVA_HOME *and* the Project JDK are both set to 1.8) 
 * IntelliJ (IJ) Ultimate 
 * Tomcat 9.0.26
 * Chrome Web Browser
@@ -66,7 +66,7 @@ Dev Mode parameters: -noserver -war /C:/Users/sunil/myprojects/iheos-toolkit2/xd
 working directory: none
 Environment variables: none
 Server: Default
-Start page: Xdstools2.html
+Start page: xdstools2_war_exploded/Xdstools2.html
 JRE: default 1.8
 Open in browser: Chrome
 Enable [x] with JavaScript debugger
@@ -95,6 +95,9 @@ Before launch
 Build
 Build 'xdstools2:war exploded' artifact
 ```
+
+The TOOLKIT_PROPERTIES  Java system property allows you to point to an external toolkit.properties file instead of using the default toolkit.properties file that is shipped with Toolkit. The default toolkit.properties file is in WEB-INF/classes/toolkit.properties.
+
 In the Configuration Deployment tab, if the Pencil icon is clicked on 'exploded artifact')
 
 You should see
