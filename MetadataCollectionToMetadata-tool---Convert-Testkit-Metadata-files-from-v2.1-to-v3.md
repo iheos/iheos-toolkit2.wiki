@@ -57,5 +57,5 @@ Example
 `\myprojects\iheos-toolkit2\xdstools2\src\main\webapp\toolkitx\testkit\tests\16103b\submit\single_doc.xml  1`
 Where the argument is the absolute path to the metadata file and the input MetadataType integer code 
 
-Output is selected by the program and uses a v3 MetadataType code, change this code before running the tool. 
+Output is selected by the program and uses a v3 MetadataType code, change this code and other job specific behavior such as tagging the output file with a tracer comment before running the tool. 
 
