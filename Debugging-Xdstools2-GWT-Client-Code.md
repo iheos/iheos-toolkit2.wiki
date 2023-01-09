@@ -1,7 +1,7 @@
 # How-to Debug Xdstools2 GWT Client Code
 
 ## Environment and Tool Requirements
-* Java 8 JDK Development Environment (verifyy that JAVA_HOME *and* the Project JDK are both set to 1.8) 
+* Java 8 JDK Development Environment (verify that JAVA_HOME *and* the Project JDK are both set to 1.8) 
 * IntelliJ (IJ) Ultimate 
 * Tomcat 9.0.26
 * Chrome Web Browser
