@@ -1,4 +1,4 @@
-Use the gov.nist.toolkit.testengine.engine.ErrorScan main method to identify metadata schema validator issues or testplan errors. 
+Use the gov.nist.toolkit.testengine.engine.ErrorScan Java class main method to identify metadata schema validator issues or testplan errors. Program may require some static variable adjustments to limit the scope of the tool.
 
 The tool is run from a IJ IDE run configuration with the xdstools2 module as its classpath.
 
