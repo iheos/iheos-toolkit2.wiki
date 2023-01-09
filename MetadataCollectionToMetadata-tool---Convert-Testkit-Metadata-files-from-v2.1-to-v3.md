@@ -14,7 +14,7 @@ Metadata v2.1 XML namespaces:
    <rim:LeafRegistryObjectList xmlns:rim="urn:oasis:names:tc:ebxml-regrep:rim:xsd:2.1">
 `
 
-Changing the namespace to v3 is not sufficient, the structures need to be converted. Using this tool, this process is automated except the XML comments from the source file are not preserved. When XML comments are desired to be present in the converted file, use the manual approach. The manual approach involves running this tool against a single metadata file instead of using the bulk parameter input mode. The output of the converted file is kept separately, use this file to compare the differences, and copy the XML comments.
+Changing the namespace to v3 is not sufficient, the structures need to be converted. Using this tool, this process is automated except the XML comments from the source file are not preserved. When XML comments are desired to be present in the converted file, use the manual approach. The manual approach involves running this tool against a single metadata file instead of using the bulk parameter input mode. The output of the converted file is kept separately, use this file to compare the differences, and copy the XML comments. Use the [ErrorScan tool](https://github.com/usnistgov/iheos-toolkit2/wiki/ErrorScan-tool) to identify metadata files with schema errors.
 
 
 ## Program arguments manual method
@@ -41,8 +41,8 @@ See `gov.nist.toolkit.commondatatypes.client.MetadataTypes`
 Example
 5
 
-## Program arguments bulk parameter input method
-Each metadata is converted and the source file is replaced with the converted contents. 
+## Program arguments - bulk parameter input method
+Each metadata is converted and the source file is replaced with the converted contents. The conversion only happens for a specific target case, when the schema validation output contains a specific string. See code for details.
 
 ## Input file
 `temp\bulkParameters.txt`
