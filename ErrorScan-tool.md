@@ -20,4 +20,4 @@ ImagingDocSetRetrieveTransaction,FhirCreatePatientTransaction,HttpTransaction,WA
 ### Create input file for the MetadataCollectionToMetadata with program parameters 
 \temp\bulkParameters.txt
 
-Metadata files that have schema problems can be fixed using the gov.nist.toolkit.xdstools2.server.MetadataCollectionToMetadata main method tool supplying this file as its input parameters.
+Metadata files that have schema problems can be fixed using the [gov.nist.toolkit.xdstools2.server.MetadataCollectionToMetadata main method tool](https://github.com/usnistgov/iheos-toolkit2/wiki/MetadataCollectionToMetadata-tool---Convert-Testkit-Metadata-files-from-v2.1-to-v3) supplying this file as its input parameters.
