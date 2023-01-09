@@ -1,4 +1,4 @@
-Use the gov.nist.toolkit.xdstools2.server.MetadataCollectionToMetadata main method tool to upgrade v2.1 metadata files to v3.
+Use the gov.nist.toolkit.xdstools2.server.MetadataCollectionToMetadata Java class main method tool to upgrade v2.1 metadata files to v3.
 
 The MetadataCollectionToMetadata tool is run from a IJ IDE run configuration with the xdstools2 module as its classpath.
 
