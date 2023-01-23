@@ -1,3 +1,4 @@
+These instructions use shell variables described [here](https://github.com/usnistgov/iheos-toolkit2/wiki/Toolkit-Base-%28Tomcat-CATALINA_BASE%29-shell-environment-variables).
 
 ## Starting a Toolkit base 
 -----------------------
