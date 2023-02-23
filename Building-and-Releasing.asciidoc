@@ -86,7 +86,7 @@ These tests operate by poking at the various UI elements (buttons, list boxes et
 
 To build a compatible WAR with
 
-    clean install -D skipTests -P UbuntuUITestsBill
+    mvn clean install -D skipTests -P UbuntuUITestsBill
 
 This sets the expected port number to 8888 which is the configuration used in Jetty in the next step.
 
