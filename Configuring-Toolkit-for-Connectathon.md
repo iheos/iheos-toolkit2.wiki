@@ -6,6 +6,7 @@
 1. [[TLS Configuration for TLS 1.2]]
 1. [[Managing System Configurations at Connectathon]]
 1. [[Managing system configurations]]
+1. [[Gazelle System Configuration at Connectathon]]
 1. [[Connectathon-specific Post-Installation Tasks]]
 1. [[Toolkit Base (Tomcat CATALINA_BASE) shell environment variables]]
 1. [[Starting and Stopping Tools]]
