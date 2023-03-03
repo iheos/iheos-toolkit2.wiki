@@ -26,7 +26,7 @@ Multiple versions of toolkit can be run at the same time from the same instance 
 
 If you run multiple copies they must each have their own private external cache.
 
-**Version 4**: As of Version 4 the download will be named xdstools4.X.Y.war and should be renamed to xdstools4.war before installing it in Tomcat.  Actually this is only our convention.  It can be installed under any name you like.  See link:../Renaming-Toolkit[Renaming Toolkit] for details.
+**Version 4**: As of Version 4 the download will be named xdstools4.X.Y.war and should be renamed to xdstools4.war before installing it in Tomcat.  Actually this is only our convention.  It can be installed under any name you like.  See link:../wiki/Renaming-Toolkit[Renaming Toolkit] for details.
 
 ## Create the External Cache
 
@@ -34,7 +34,7 @@ The External Cache is an area on local disk that Toolkit uses for saving generat
 
 ### Optional: Add Files for Testing Imaging Functions
 
-If you are testing XDS-I.b or XCA-I.b, there is additional configuration required. You can find those instructions here: link:../Configuring-Toolkit-for-Imaging-Tests[Configuring Toolkit for Imaging Tests]. If you are only concerned with the traditional XDS.b, XCA, ... tests, you can ignore this.
+If you are testing XDS-I.b or XCA-I.b, there is additional configuration required. You can find those instructions here: link:../wiki/Configuring-Toolkit-for-Imaging-Tests[Configuring Toolkit for Imaging Tests]. If you are only concerned with the traditional XDS.b, XCA, ... tests, you can ignore this.
 
 ## Launch Toolkit
 
