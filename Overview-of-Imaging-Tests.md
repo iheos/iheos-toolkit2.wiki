@@ -4,7 +4,7 @@ This page provides an index to other wiki pages of interest.
 
 # Installation
 1. Install the toolkit using the normal installation instructions. In the right flap, you should see a link for _Installing Toolkit_.
-1. Follow the configuration instructions at this link: _Configuring Toolkit for Imaging Tests_.
+1. Follow the configuration instructions at this link: [Configuring Toolkit for Imaging Tests](Configuring-Toolkit-for-Imaging-Tests).
 
 # Testing
 The links below are to wiki pages that describe Connectathon tests for certain combinations. The Connectathon tests are conformance tests that are executed against the tools in the XDS Toolkit.
