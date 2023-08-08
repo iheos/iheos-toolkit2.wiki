@@ -1,5 +1,12 @@
 # Development Plans
 
+* Docker image - This will be useful for toolkit users who want to install Toolkit in their local environment without knowing about how to setup Java on their machine. Not all vendors or developers use Java and some want to use existing Docker setup on their local machine. We have a NIST Docker account to which we can publish images.
+
+* Need to identify toolkit core components to update. One example is as Axis2 (Apache Axis2 is a open-source JAX-WS implementation). It will be better to replace this with newer components part of Java standard since the Java Maven dependencies may be out of date.
+
+* Add more automated integration tests and/or UI tests.
+
+
 # Second Quarter 2023
 https://github.com/usnistgov/iheos-toolkit2/releases/tag/v7.10.0-fixed[Release v7.10.0]
 
