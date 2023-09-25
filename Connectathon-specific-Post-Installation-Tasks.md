@@ -4,7 +4,7 @@
 `/asbestos/tomcat/Toolkits/XdsToolkit/webapps/xdstools/toolkitx/tool-tab-configs/ConfTestsTabs.xml`
 
 2. Create the `cat` test session using the following command (Toolkit must be started the first time to create the default test session)
-`cp -r $EC_DIR/TestSessionMgmt/default $EC_DIR/TestSessionMgmt/precat`
+`cp -r $EC_DIR/TestSessionMgmt/default $EC_DIR/TestSessionMgmt/cat`
 
 ### XDS Toolkit Properties
 $XTK_BASE/webapps/WEB-INF/classes/toolkit.properties
