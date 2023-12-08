@@ -1,4 +1,17 @@
-# Release Schedule
+# Release Schedule 
+
+March Release
+- Bug fixes
+
+# Release Schedule (2021-2023)
+
+March Release
+- Bug fixes
+
+June Release
+- Bug fixes
+
+# Release Schedule (Until 2021)
 
 Our main releases are:
 
