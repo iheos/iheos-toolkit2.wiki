@@ -1,4 +1,4 @@
-# Development Plans
+# Future Development Plans
 
 * Docker image - This will be useful for toolkit users who want to install Toolkit in their local environment without knowing about how to setup Java on their machine. Not all vendors or developers use Java and some want to use existing Docker setup on their local machine. We have a NIST Docker account to which we can publish images.
 
@@ -6,6 +6,11 @@
 
 * Add more automated integration tests and/or UI tests.
 
+# First Quarter 2024
+
+* Update build configuration and code to support newer Java compilers such as JDK 17+
+
+* Bug fixes
 
 # Second Quarter 2023
 https://github.com/usnistgov/iheos-toolkit2/releases/tag/v7.10.0-fixed[Release v7.10.0]
