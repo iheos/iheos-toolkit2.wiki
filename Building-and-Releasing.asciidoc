@@ -28,6 +28,21 @@ Integration Tests.  The "merge to develop" process is:
 
 All command line commands below are to be run in the root of the project unless otherwise indicated.
 
+## Maven
+ 
+### Compiling XDS Toolkit on Ubuntu
+Starting with XDS Toolkit Release 7.11.0 and JDK 17 or above, a shell environment variable needs to be set on some operating systems such as Ubuntu for the mvn command to work properly.
+
+Use the following shell variable for Maven 3.6.0 and JDK 17+ on Ubuntu.
+
+`export JDK_JAVA_OPTIONS="--add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED"`
+
+### Compiling on Windows
+On Windows, usage of the JDK_JAVA_OPTIONS shell environment variable should not be necessary.
+
+### Note
+Previous XDS Toolkit Releases 7.7.0 to 7.10.0 required a Java JDK 8 compiler.
+
 ## Build profiles
 
 Maven allows for the collection of parameters for a build into a profile.  Project profiles are collected into the module tk-deps.  Under
@@ -107,6 +122,11 @@ If this fails the detail messages can be found in
 typically the last entry in the log indicates the failure but the prior entries indicate why it failed.
 
 Run the UI tests before preparing the release since we insert an obvious bogus External Cache location into the toolkit.properties file as part of the release build.
+
+### Single command to build with all Maven profiles specified on a single line
+
+mvn clean install -P YourProfileName,Integration-Tests,WebUI-Tests
+
 
 ## Update the version for the release
 
