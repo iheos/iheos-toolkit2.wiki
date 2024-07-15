@@ -43,6 +43,9 @@ On Windows, usage of the JDK_JAVA_OPTIONS shell environment variable should not 
 ### Note
 Previous XDS Toolkit Releases 7.7.0 to 7.10.0 required a Java JDK 8 compiler.
 
+You may encounter an issue with a failed test while building / compiling the sim-proxy module.  The issue may involved an error such as: "Condition not satisfied: bparts[1].content == part2.bytes".  In that case you will need to refresh your local repository with the git configuration setting core.autocrlf=false.
+
+
 ## Build profiles
 
 Maven allows for the collection of parameters for a build into a profile.  Project profiles are collected into the module tk-deps.  Under
