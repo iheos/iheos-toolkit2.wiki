@@ -1,6 +1,9 @@
 # Detailed Items for Level 2 Support
 These should not require reviewing, writing or debugging Java code.
 
+## Configuration
+* [[Toolkit Properties List|Toolkit-properties-help]]
+
 ## Test Organization, SAML, TLS
 
 * What tabs are available under conformance tests

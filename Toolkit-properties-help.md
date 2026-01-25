@@ -68,3 +68,22 @@ ToolkitRuntimeException: In toolkit.properties: Multiuser_mode is true therefore
 **Sts_ActorName** -
 
 **Sts_TpName** -
+
+## Added to this document 2026.01.25
+
+**Gazelle_Authorization_String** - in an API key used for authorization with the Gazelle EVS. Of the form: Gazelle_Authorization_String=GazelleAPIKey XYZ where 'GazelleAPIKey ' is literal and XYZ is the key created for an authorized user.
+
+**Gazelle_EVS_URL**- URL of the Gazelle EVS to be used by this instance of Toolkit. If you are using Gazellel EVS, you will also need to set Gazelle_Authorization_String
+
+**Sign_in_label**- Value replaces the label 'You are not signed in' in the sign-in area (upper right corner). A suggested value is "Admin Sign In"
+
+**Sign_out_label**- Value replaces the label when someone has signed in with admin password. Default value is "You are signed-in". A suggested value is "Admin is Signed In".
+
+**Signed_in**- Replaces the text on the hyperlink where the user can sign out. Default text is "Sign Out". A suggested value is the same: "Sign Out"
+
+**Signed_out**- Replaces the text on the hyperlink where the user signs in. Default text is "Sign In". A suggested value is "Admin is Not Signed In".
+
+**Connect_Timeout**- Overrides the default timeout value when Toolkit tries to make a socket connection to a target system. Default value is 20 seconds. Express this override value assuming units are seconds (Connection_Timout=30)
+
+**Socket_Timeout**- Overrides the default timeout value when Toolkit invokes an operation on an existing socket. Default value is 20 seconds. Express this override value assuming units are seconds (Socket_Timeout=180)
+
